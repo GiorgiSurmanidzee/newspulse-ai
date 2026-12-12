@@ -38,3 +38,6 @@ frontend/blob-report/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Personal notes (never published)
+docs/interview-prep.md

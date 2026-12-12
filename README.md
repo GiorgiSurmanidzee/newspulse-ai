@@ -174,5 +174,4 @@ and the query parser. Frontend: component tests, plus Playwright smoke tests wit
 ## Docs
 
 [Architecture](docs/architecture.md) · [Sources and compliance](docs/sources.md) ·
-[AI evaluation](docs/ai-evaluation.md) · [Deployment](docs/deployment.md) ·
-[Interview prep](docs/interview-prep.md)
+[AI evaluation](docs/ai-evaluation.md) · [Deployment](docs/deployment.md)

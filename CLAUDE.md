@@ -18,7 +18,7 @@ backend/   FastAPI API, SQLAlchemy models, Alembic migrations, collectors, AI pi
   eval/              AI evaluation set (URLs + labels only) and runner
 frontend/  Vite + React 19 + TS + Tailwind v4 + shadcn/ui; TanStack Query; Recharts
 .github/   CI, deploy (the only place migrations run), scheduled jobs
-docs/      architecture, sources, AI evaluation, deployment, interview prep
+docs/      architecture, sources, AI evaluation, deployment
 ```
 
 ## Commands
