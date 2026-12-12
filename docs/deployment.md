@@ -18,7 +18,8 @@ No paid plan, add-on or API is used anywhere.
 | `VITE_API_URL` | Render → newspulse-web | (the API URL; public, not a secret) |
 | `DATABASE_URL_RW` | GitHub → Settings → Secrets → Actions | `newspulse_rw`, used by the scheduled jobs |
 | `MIGRATION_DATABASE_URL` | GitHub Actions secret, environment `production` | owner role, **direct** (non-pooler) endpoint |
-| `RENDER_DEPLOY_HOOK_URL` | GitHub Actions secret, environment `production` | — |
+| `RENDER_DEPLOY_HOOK_URL` | GitHub Actions secret, environment `production` | — (API service) |
+| `RENDER_WEB_DEPLOY_HOOK_URL` | GitHub Actions secret, environment `production` | — (static site) |
 
 The admin routes stay disabled in production: no `ADMIN_TOKEN` or `DATABASE_URL_RW`
 is set on Render. Use "Run workflow" on the *Pipeline* action for manual runs.

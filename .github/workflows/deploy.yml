@@ -40,9 +40,15 @@ jobs:
         env:
           MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
         run: uv run alembic upgrade head
-      - name: Trigger Render deploy
+      - name: Trigger Render deploys (API, then website)
+        # The services are not connected to GitHub, so Render deploys only through
+        # these hooks, after CI passed and the schema is migrated.
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          RENDER_WEB_DEPLOY_HOOK_URL: ${{ secrets.RENDER_WEB_DEPLOY_HOOK_URL }}
         run: |
-          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then echo "No deploy hook configured"; exit 1; fi
-          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null -w "Render deploy hook: HTTP %{http_code}\n"
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ] || [ -z "$RENDER_WEB_DEPLOY_HOOK_URL" ]; then
+            echo "Deploy hooks are not configured"; exit 1
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null -w "API deploy hook: HTTP %{http_code}\n"
+          curl -fsS -X POST "$RENDER_WEB_DEPLOY_HOOK_URL" -o /dev/null -w "Web deploy hook: HTTP %{http_code}\n"
