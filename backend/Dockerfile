@@ -11,7 +11,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY app ./app
 COPY alembic ./alembic
 COPY alembic.ini ./
-RUN uv sync --frozen --no-dev
+# The project itself is not installed: uvicorn imports `app` from /app.
 
 FROM python:3.12-slim
 RUN useradd --create-home --uid 10001 appuser

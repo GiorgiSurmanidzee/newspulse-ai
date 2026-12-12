@@ -32,7 +32,7 @@ jobs:
         with:
           # Deploy exactly the commit CI tested (a trusted push to main).
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen --no-dev
