@@ -5,6 +5,7 @@ services:
     name: newspulse-api
     runtime: docker
     plan: free
+    region: frankfurt # same region as the Neon database
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
