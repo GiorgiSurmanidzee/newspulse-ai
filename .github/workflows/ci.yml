@@ -46,7 +46,7 @@ jobs:
       - name: Tests
         run: uv run --no-sync pytest -q --cov=app --cov-report=term-missing:skip-covered
       - name: Dependency audit
-        run: uv export --frozen --no-dev --no-hashes --all-extras -o /tmp/req.txt && uv run --no-sync pip-audit -r /tmp/req.txt --strict --disable-pip
+        run: uv export --quiet --frozen --no-dev --no-emit-project --all-extras -o /tmp/req.txt && uv run --no-sync pip-audit -r /tmp/req.txt --strict --disable-pip
 
   frontend:
     runs-on: ubuntu-latest
