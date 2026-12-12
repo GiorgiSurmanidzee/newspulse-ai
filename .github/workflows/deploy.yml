@@ -1,0 +1,48 @@
+name: Deploy
+
+# The ONLY place migrations run. Render has autoDeploy off; it is deployed through
+# its deploy hook after the schema is migrated, so the API never runs against an
+# older schema than it expects.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrate-and-deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Deploy exactly the commit CI tested (a trusted push to main).
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --no-dev
+      - name: Migrate (advisory lock, direct connection)
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+        run: uv run alembic upgrade head
+      - name: Trigger Render deploy
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then echo "No deploy hook configured"; exit 1; fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null -w "Render deploy hook: HTTP %{http_code}\n"

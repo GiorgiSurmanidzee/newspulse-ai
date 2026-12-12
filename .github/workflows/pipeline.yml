@@ -1,0 +1,51 @@
+name: Pipeline (collect + analyze)
+
+on:
+  schedule:
+    # Every 2 hours, off the top of the hour (less queueing). Each run keeps Neon's
+    # compute awake for ~25 min (run + 5 min suspend delay): ~40 CU-h/month at
+    # 0.25 CU, well inside the free 100 CU-h with room for visitors.
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      skip_ai:
+        description: Collect only (no AI analysis)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+env:
+  LLAMA_TAG: b13171
+  LLAMA_SHA256: 9dfd06783e12d2d03db426fa77497f380acea847b8b3ce1c24b9d6b11b401e9b
+  MODEL_FILE: Qwen3.5-4B-Q4_K_M.gguf
+  MODEL_URL: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf
+  MODEL_SHA256: 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+  MODEL_LABEL: qwen3.5-4b-q4_k_m
+  EMBEDDING_KEY: minilm-l12-v2
+  FASTEMBED_CACHE_PATH: /home/runner/.cache/newspulse/fastembed
+  ENVIRONMENT: production
+  PROCESSING_TIME_BUDGET_SECONDS: "1200"
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/ai-runtime
+        with:
+          start-llm: ${{ inputs.skip_ai != true }}
+      - name: Run pipeline
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_RW }}
+          DATABASE_URL_RW: ${{ secrets.DATABASE_URL_RW }}
+          JOB_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+          SKIP_AI: ${{ inputs.skip_ai == true && '--skip-ai' || '' }}
+        run: uv run --no-sync python -m app.jobs.pipeline $SKIP_AI

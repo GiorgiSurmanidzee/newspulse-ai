@@ -1,0 +1,62 @@
+# NewsPulse AI evaluation set: real articles collected on 2026-12-12.
+#
+# Only URLs and gold labels are stored here. Article text is fetched at evaluation
+# time and kept in memory (same content policy as production). Gold labels were
+# drafted by the AI assistant from the article lead and reviewed against the
+# publisher's own section where available; they are subjective for sentiment.
+# `alt` lists other categories a human annotator could reasonably accept.
+# `keywords`: entities/topics a good keyword list should contain (any spelling form).
+items:
+  # ---------------- English (Interpressnews EN) ----------------
+  - {id: en01, lang: en, url: "https://www.interpressnews.ge/en/article/149620-georgias-economy-grew-by-69-year-on-year-in-the-second-quarter-of-2026/", category: economy, sentiment: positive, keywords: [economy, growth]}
+  - {id: en02, lang: en, url: "https://www.interpressnews.ge/en/article/148872-georgias-economy-grew-by-86-in-june-2026/", category: economy, sentiment: positive, keywords: [economy, growth]}
+  - {id: en03, lang: en, url: "https://www.interpressnews.ge/en/article/149002-national-bank-the-entity-sanctioned-by-us-department-of-the-treasurys-office-of-foreign-assets-control-is-not-an-entity-regulated-by-the-nbg/", category: finance, alt: [law], sentiment: neutral, keywords: [National Bank, OFAC]}
+  - {id: en04, lang: en, url: "https://www.interpressnews.ge/en/article/148639-deputy-minister-of-economy-effective-development-of-anaklia-port-depends-on-a-properly-planned-master-plan-which-determines-the-utilization-of-its-full-potential/", category: economy, alt: [business], sentiment: neutral, keywords: [Anaklia, port]}
+  - {id: en05, lang: en, url: "https://www.interpressnews.ge/en/article/151544-datafest-tbilisi-when-technological-knowledge-knows-no-age-or-geography/", category: technology, alt: [society], sentiment: positive, keywords: [DataFest]}
+  - {id: en06, lang: en, url: "https://www.interpressnews.ge/en/article/151538-apm-terminals-poti-middle-corridor-growth-depends-on-ports-rail-shipping-working-together/", category: business, alt: [economy], sentiment: neutral, keywords: [APM Terminals, Middle Corridor]}
+  - {id: en07, lang: en, url: "https://www.interpressnews.ge/en/article/151551-the-pension-fund-of-georgia-publishes-a-new-blog-your-guide-to-the-procedures-for-receiving-and-assigning-a-funded-pension/", category: finance, alt: [society], sentiment: neutral, keywords: [Pension Fund, pension]}
+  - {id: en08, lang: en, url: "https://www.interpressnews.ge/en/article/151366-european-union-renews-mandate-of-its-monitoring-mission-in-georgia-for-another-two-years/", category: politics, alt: [world], sentiment: neutral, keywords: [European Union, Monitoring Mission]}
+  - {id: en09, lang: en, url: "https://www.interpressnews.ge/en/article/142176-the-georgian-national-basketball-team-defeated-france-and-advanced-to-the-eurobasket-quarterfinals/", category: sports, sentiment: positive, keywords: [basketball, France, EuroBasket]}
+  - {id: en10, lang: en, url: "https://www.interpressnews.ge/en/article/140801-ilia-topuria-defeated-oliveira-and-is-the-ufc-lightweight-champion/", category: sports, sentiment: positive, keywords: [Topuria, UFC]}
+  - {id: en11, lang: en, url: "https://www.interpressnews.ge/en/article/125921-prices-for-tickets-of-bruno-mars-concert-to-start-from-gel-125/", category: culture, sentiment: neutral, keywords: [Bruno Mars, concert]}
+  - {id: en12, lang: en, url: "https://www.interpressnews.ge/en/article/151563-comcom-to-publish-tv-ratings-starting-january-2027-under-the-law-on-advertising/", category: society, alt: [business], sentiment: neutral, keywords: [ComCom, ratings]}
+  - {id: en13, lang: en, url: "https://www.interpressnews.ge/en/article/151570-gedevan-popkhadze-intelligence-services-are-at-work-agents-have-been-planted-in-every-party-and-the-main-task-is-to-take-a-united-front-in-the-spring-grigol-vashadzes-statements-are-harmful-and-georgian-dream-is-using-them-as-a-pretext-to-approach-minsk-under-vassal-like-conditions/", category: politics, sentiment: negative, keywords: [Popkhadze, Vashadze]}
+  - {id: en14, lang: en, url: "https://www.interpressnews.ge/en/article/151571-ministry-of-internal-affairs-an-individual-has-been-arrested-in-tbilisi-for-stealing-a-high-voltage-cable-from-the-parking-area-of-a-residential-building/", category: law, sentiment: negative, keywords: [Ministry of Internal Affairs, cable]}
+  - {id: en15, lang: en, url: "https://www.interpressnews.ge/en/article/151557-irakli-kobakhidze-i-warmly-congratulate-gadi-eisenkot-on-becoming-prime-minister-of-israel-i-look-forward-to-further-strengthening-our-bilateral-partnership/", category: politics, alt: [world], sentiment: positive, keywords: [Kobakhidze, Eisenkot, Israel]}
+  - {id: en16, lang: en, url: "https://www.interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence/", category: law, sentiment: negative, keywords: [Malania, conviction]}
+  - {id: en17, lang: en, url: "https://www.interpressnews.ge/en/article/151566-shalva-papuashvili-the-right-of-veto-is-the-main-instrument-for-a-small-country-and-by-taking-this-away-the-eu-simply-turns-into-an-association-dominated-by-a-few-powerful-states-that-will-have-nothing-in-common-with-eu-values/", category: politics, alt: [world], sentiment: negative, keywords: [Papuashvili, veto, EU]}
+
+  # ---------------- Georgian (bm.ge) ----------------
+  - {id: ka01, lang: ka, url: "https://bm.ge/news/tsarmoebis-gafartoeba-da-eqsporti-bakh-is-gegmebi", category: business, sentiment: positive, keywords: [BAKH, ექსპორტი]}
+  - {id: ka02, lang: ka, url: "https://bm.ge/news/noembershi-eleqtromobilebis-globaluri-gayidvebi-rekordul-226-milionamde-gaizarda", category: business, alt: [world, economy], sentiment: positive, keywords: [ელექტრომობილ, გაყიდვები]}
+  - {id: ka03, lang: ka, url: "https://bm.ge/news/porsche-m-51-000-ze-meti-avtomobili-gaitsvia", category: business, sentiment: negative, keywords: [Porsche]}
+  - {id: ka04, lang: ka, url: "https://bm.ge/news/qedashi-maghaziis-iataki-chaingra-arian-dashavebulebi", category: society, sentiment: negative, keywords: [ქედა, დაშავებულ]}
+  - {id: ka05, lang: ka, url: "https://bm.ge/news/batumis-portma-11-tveshi-ufro-meti-tvirti-gadaamushava-vidre-gasul-tsels-jamurad", category: economy, alt: [business], sentiment: positive, keywords: [ბათუმის პორტ, ტვირთ]}
+  - {id: ka06, lang: ka, url: "https://bm.ge/news/sabiujeto-krizisis-fonze-belgiis-mtavroba-gadadga", category: world, sentiment: negative, keywords: [ბელგი, მთავრობ]}
+  - {id: ka07, lang: ka, url: "https://bm.ge/news/dedaqalaqis-mtavari-nadzvis-khe-da-iluminatsiebi-13-dekembers-ainteba", category: society, alt: [culture], sentiment: neutral, keywords: [ნაძვის ხე]}
+  - {id: ka08, lang: ka, url: "https://bm.ge/news/ghvinis-gzis-benefitsiarta-ritskhvi-429-mde-gaizarda-mziskarshi-ki-25-obieqtia-chartuli-turizmis-administratsia", category: economy, alt: [business], sentiment: positive, keywords: [ღვინის გზ, ტურიზმ]}
+  - {id: ka09, lang: ka, url: "https://bm.ge/news/vakis-raionshi-sagzao-infrastruqturis-motsesrigebaze-gel524-atasi-daikharja-meria", category: society, sentiment: neutral, keywords: [ვაკ, მერია]}
+  - {id: ka10, lang: ka, url: "https://bm.ge/news/kibertavdaskhmebis-talghis-gamo-merilendshi-sagangebo-mdgomareoba-gamotskhadda", category: world, alt: [technology], sentiment: negative, keywords: [მერილენდ, კიბერ]}
+  - {id: ka11, lang: ka, url: "https://bm.ge/news/sabanko-informatsia-khelukhlebelia-wizz-air-kiberintsidentze-gantskhadebas-avrtselebs", category: technology, alt: [business], sentiment: negative, keywords: [Wizz Air, კიბერ]}
+  - {id: ka12, lang: ka, url: "https://bm.ge/news/sapensio-fondi-bloomberg-is-terminalis-momsakhurebashi-337-atass-gadaikhdis", category: finance, sentiment: neutral, keywords: [საპენსიო ფონდ, Bloomberg]}
+  - {id: ka13, lang: ka, url: "https://bm.ge/news/sakhifato-narchenebis-nagavsayrelis-msheneblobis-mosamzadeblad-saqartvelo-msoflio-bankisgan-1-mln-mde-grants-miighebs", category: economy, alt: [finance, society], sentiment: positive, keywords: [მსოფლიო ბანკ, ნარჩენ]}
+  - {id: ka14, lang: ka, url: "https://bm.ge/news/bitkoinis-fasi-48000-mde-aghdga", category: finance, sentiment: positive, keywords: [ბიტკოინ]}
+  - {id: ka15, lang: ka, url: "https://bm.ge/news/gamestop-ma-bitkoinis-mteli-rezervi-329-milionad-zaralze-gayida", category: finance, alt: [business], sentiment: negative, keywords: [GameStop, ბიტკოინ]}
+  - {id: ka16, lang: ka, url: "https://bm.ge/news/gwp-2027-2029-tslebshi-363-mln-laris-investitsias-ganakhortsielebs", category: business, alt: [economy], sentiment: positive, keywords: [GWP, ინვესტიცი]}
+  - {id: ka17, lang: ka, url: "https://bm.ge/news/baqo-tbilisi-jeihanit-tsels-14-mln-tona-yazakhuri-navtobi-gadazides", category: energy, alt: [economy], sentiment: neutral, keywords: [ნავთობ, ბაქო-თბილისი-ჯეიჰან]}
+  - {id: ka18, lang: ka, url: "https://bm.ge/news/who-s-ganakhlebuli-statistika-jandatsvis-kharjebis-46-s-mosakhleoba-sakutari-jibidan-ikhdis", category: health, sentiment: negative, keywords: [WHO, ჯანდაცვ]}
+  - {id: ka19, lang: ka, url: "https://bm.ge/news/ushvilo-tsyvilta-gamokvlevis-sapilote-programit-87-bavshvi-daibada-zaza-lominadze", category: health, sentiment: positive, keywords: [ლომინაძე, ბავშვ]}
+  - {id: ka20, lang: ka, url: "https://bm.ge/news/broadcom-ma-chipebis-gayidvebi-245-it-gazarda", category: technology, alt: [business], sentiment: positive, keywords: [Broadcom, ჩიპ]}
+  - {id: ka21, lang: ka, url: "https://bm.ge/news/ram-gamoitsvia-adobe-s-aqtsiebis-70-iani-vardna", category: finance, alt: [business, technology], sentiment: negative, keywords: [Adobe, აქცი]}
+
+  # ---------------- Georgian (Interpressnews KA) ----------------
+  - {id: ka22, lang: ka, url: "https://www.interpressnews.ge/ka/article/887468-irakli-kupraze-kaxa-kalaze-agrzelebs-tbiliselebis-zarcvas-da-kulturuli-memkvidreobis-ganadgurebas-mas-ar-esmis-tbilisis-suli-da-ar-ainteresebs-mosaxleobis-neba-is-unda-gadadges/", category: politics, sentiment: negative, keywords: [კუპრაძე, კალაძე]}
+  - {id: ka23, lang: ka, url: "https://www.interpressnews.ge/ka/article/887466-ekimis-inpormaciit-arasrulclovans-romelic-kedashi-magaziis-saxuravis-chamongrevis-shedegad-dashavda-pexis-travmuli-amputacia-akvs/", category: society, alt: [health], sentiment: negative, keywords: [ქედ, არასრულწლოვან]}
+  - {id: ka24, lang: ka, url: "https://www.interpressnews.ge/ka/article/887459-media-belgradis-maxloblad-momxdari-apetkebis-shedegad-sul-mcire-11-adamiani-daigupa-da-1642-dashavda/", category: world, sentiment: negative, keywords: [ბელგრად, აფეთქებ]}
+  - {id: ka25, lang: ka, url: "https://www.interpressnews.ge/ka/article/887458-rusuli-media-ashsh-shi-dakavebuli-rusetis-pirveli-arxis-zhurnalisti-gaatavisuples/", category: world, sentiment: neutral, keywords: [ჟურნალისტ, აშშ]}
+  - {id: ka26, lang: ka, url: "https://www.interpressnews.ge/ka/article/887456-antonio-koshtam-volodimir-zelenski-briuselshi-samushao-shexvedraze-miicvia/", category: world, sentiment: neutral, keywords: [ზელენსკ, კოშტა]}
+
+  # ---------------- Georgian (Forbes Georgia) ----------------
+  - {id: ka27, lang: ka, url: "https://forbes.ge/nyt-ma-ai-is-tsvrthnisas-saavtoro-uphlebebis-darghvevisthvis-spacexsi-s-uchivla/", category: technology, alt: [law, business], sentiment: negative, keywords: [New York Times, SpaceXSI]}
+  - {id: ka28, lang: ka, url: "https://forbes.ge/italia-msophlios-aphrthkhilebs-rom-teqnologiuri-bushti-2008-tslis-phinansur-kriziss-hgavs/", category: economy, alt: [finance, world], sentiment: negative, keywords: [იტალი, ბუშტ]}
+  - {id: ka29, lang: ka, url: "https://forbes.ge/saqarthvelos-banki-momkhmareblebs-saakhaltslod-teqnikis-0-iani-ganvadebith-shedzenas-sthavazobs/", category: finance, alt: [business], sentiment: positive, keywords: [საქართველოს ბანკ, განვადებ]}

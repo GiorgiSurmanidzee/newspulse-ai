@@ -1,0 +1,45 @@
+name: Daily report + briefings
+
+on:
+  schedule:
+    - cron: "40 20 * * *" # 00:40 Tbilisi (UTC+4): report for the day that just ended
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: Days to (re)build, ending yesterday
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline # shares the LLM budget with the pipeline; never overlaps
+  cancel-in-progress: false
+
+env:
+  LLAMA_TAG: b13171
+  LLAMA_SHA256: 9dfd06783e12d2d03db426fa77497f380acea847b8b3ce1c24b9d6b11b401e9b
+  MODEL_FILE: Qwen3.5-4B-Q4_K_M.gguf
+  MODEL_URL: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf
+  MODEL_SHA256: 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+  MODEL_LABEL: qwen3.5-4b-q4_k_m
+  EMBEDDING_KEY: minilm-l12-v2
+  FASTEMBED_CACHE_PATH: /home/runner/.cache/newspulse/fastembed
+  ENVIRONMENT: production
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/ai-runtime
+      - name: Build report and briefings
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_RW }}
+          DATABASE_URL_RW: ${{ secrets.DATABASE_URL_RW }}
+          JOB_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+          BACKFILL: ${{ inputs.backfill || 1 }}
+        run: uv run --no-sync python -m app.jobs.report --backfill "$BACKFILL"

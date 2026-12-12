@@ -1,0 +1,12 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "n": 46,
+  "category_accuracy_strict": 50.0,
+  "category_accuracy_lenient": 76.1,
+  "lenient_by_language": {
+    "en": 70.6,
+    "ka": 79.3
+  },
+  "ms_per_article": 15.7,
+  "peak_rss_mb": 865.2
+}

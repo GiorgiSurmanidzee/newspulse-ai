@@ -1,0 +1,48 @@
+# Full local stack: Postgres + pgvector, the API, and the web UI.
+#   docker compose up --build
+#   docker compose run --rm migrate      # first time: create the schema and roles
+# Jobs (collection + AI) are normally run by GitHub Actions; locally use `uv run`
+# from backend/ (see README).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: newspulse
+      POSTGRES_PASSWORD: newspulse-local-only
+      POSTGRES_DB: newspulse
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newspulse"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://newspulse:newspulse-local-only@db:5432/newspulse
+    depends_on:
+      db: { condition: service_healthy }
+    profiles: [tools]
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://newspulse:newspulse-local-only@db:5432/newspulse
+      CORS_ORIGINS: http://localhost:8080
+      ENVIRONMENT: development
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports: ["8080:8080"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

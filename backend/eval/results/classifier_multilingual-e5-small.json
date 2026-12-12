@@ -1,0 +1,12 @@
+{
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "n": 46,
+  "category_accuracy_strict": 41.3,
+  "category_accuracy_lenient": 52.2,
+  "lenient_by_language": {
+    "en": 52.9,
+    "ka": 51.7
+  },
+  "ms_per_article": 18.1,
+  "peak_rss_mb": 1188.2
+}

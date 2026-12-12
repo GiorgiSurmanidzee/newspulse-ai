@@ -1,0 +1,63 @@
+name: AI runtime
+description: >
+  Python deps (with the `ai` extra), a pinned llama.cpp llama-server binary and the
+  GGUF + ONNX models, all checksum-verified and cached between runs. Starts
+  llama-server on 127.0.0.1:8088 and exports LLM_BASE_URL / LLM_MODEL.
+
+inputs:
+  start-llm:
+    description: Start llama-server (false = embeddings only)
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10
+      with:
+        enable-cache: true
+
+    - name: Install Python dependencies
+      shell: bash
+      working-directory: backend
+      run: uv sync --frozen --no-dev --extra ai
+
+    - name: Restore model cache
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.cache/newspulse
+        key: ai-runtime-${{ env.LLAMA_TAG }}-${{ env.MODEL_SHA256 }}-${{ env.EMBEDDING_KEY }}
+
+    - name: Download llama-server and model (verified)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p ~/.cache/newspulse/bin ~/.cache/newspulse/models ~/.cache/newspulse/fastembed
+        cd ~/.cache/newspulse
+        tarball="llama-${LLAMA_TAG}-bin-ubuntu-x64.tar.gz"
+        curl -fsSL -o "$tarball" "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/${tarball}"
+        echo "${LLAMA_SHA256}  ${tarball}" | sha256sum -c -
+        tar -xzf "$tarball" -C bin && rm "$tarball"
+        curl -fsSL -o "models/${MODEL_FILE}" "${MODEL_URL}"
+        echo "${MODEL_SHA256}  models/${MODEL_FILE}" | sha256sum -c -
+
+    - name: Start llama-server
+      if: inputs.start-llm == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        server=$(find ~/.cache/newspulse/bin -name llama-server -type f | head -1)
+        chmod +x "$server"
+        export LD_LIBRARY_PATH="$(dirname "$server"):${LD_LIBRARY_PATH:-}"
+        nohup "$server" -m ~/.cache/newspulse/models/${MODEL_FILE} \
+          --host 127.0.0.1 --port 8088 -c 8192 -t "$(nproc)" -ngl 0 --jinja --no-webui \
+          > "$RUNNER_TEMP/llama.log" 2>&1 &
+        for i in $(seq 1 90); do
+          if curl -sf http://127.0.0.1:8088/health > /dev/null; then echo "llama-server ready"; break; fi
+          sleep 2
+        done
+        curl -sf http://127.0.0.1:8088/health > /dev/null || { tail -50 "$RUNNER_TEMP/llama.log"; exit 1; }
+        echo "LLM_BASE_URL=http://127.0.0.1:8088" >> "$GITHUB_ENV"
+        echo "LLM_MODEL=${MODEL_LABEL}" >> "$GITHUB_ENV"

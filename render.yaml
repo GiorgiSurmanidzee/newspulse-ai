@@ -1,0 +1,50 @@
+# Render Blueprint — free plan only. Secrets are `sync: false`: entered in the Render
+# dashboard, never stored in this file.
+services:
+  - type: web
+    name: newspulse-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: false # deployed by .github/workflows/deploy.yml after migrations
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL # read-only role (newspulse_ro), pooled Neon endpoint
+        sync: false
+      - key: CORS_ORIGINS # e.g. https://newspulse-web.onrender.com
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
+
+  - type: web
+    name: newspulse-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: dist
+    autoDeploy: true # static files only; no schema dependency
+    envVars:
+      - key: VITE_API_URL # e.g. https://newspulse-api.onrender.com
+        sync: false
+      - key: NODE_VERSION
+        value: "24"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
