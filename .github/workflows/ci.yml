@@ -38,15 +38,15 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
-      - run: uv sync --frozen
+      - run: uv sync --frozen --extra ai   # tests cover the AI pipeline too
       - name: Lint
         run: |
-          uv run ruff check .
-          uv run ruff format --check .
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
       - name: Tests
-        run: uv run pytest -q --cov=app --cov-report=term-missing:skip-covered
+        run: uv run --no-sync pytest -q --cov=app --cov-report=term-missing:skip-covered
       - name: Dependency audit
-        run: uv export --frozen --no-dev --no-hashes --all-extras -o /tmp/req.txt && uv run pip-audit -r /tmp/req.txt --strict --disable-pip
+        run: uv export --frozen --no-dev --no-hashes --all-extras -o /tmp/req.txt && uv run --no-sync pip-audit -r /tmp/req.txt --strict --disable-pip
 
   frontend:
     runs-on: ubuntu-latest
