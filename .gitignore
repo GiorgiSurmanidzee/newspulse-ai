@@ -20,7 +20,7 @@ backend/eval/.cache/
 # Models / binaries (downloaded, large)
 *.gguf
 *.onnx
-models/
+/models/
 
 # Node / frontend
 node_modules/
