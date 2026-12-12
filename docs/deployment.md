@@ -47,8 +47,13 @@ is set on Render. Use "Run workflow" on the *Pipeline* action for manual runs.
 
 push to `main` → **CI** (lint, tests, builds, audits, secret scan) → **Deploy**
 (`alembic upgrade head` under the `db-migrations` concurrency group and
-`pg_advisory_lock`, then the Render deploy hook). The static site redeploys itself
-(no schema dependency).
+`pg_advisory_lock`, then the Render deploy hooks for the API and the static site).
+
+**Current state:** the deployed version is frozen, so the *Deploy* workflow is
+disabled and no deploy hooks are stored. The scheduled *Pipeline* and *Daily report*
+workflows keep running: they change data, not code. To ship code again, add the
+`RENDER_DEPLOY_HOOK_URL` and `RENDER_WEB_DEPLOY_HOOK_URL` secrets (Render → service →
+Settings → Deploy Hook), then enable *Deploy* in the Actions tab.
 
 ## Free-tier budget
 
