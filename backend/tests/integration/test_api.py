@@ -323,3 +323,36 @@ async def test_rate_limit_cannot_be_bypassed_with_spoofed_forwarded_for(client, 
         )
         codes.append(r.status_code)
     assert codes[-1] == 429
+
+
+async def test_runs_sort_by_allowlisted_columns(client, data, seeded):
+    now = utcnow()
+    async with seeded() as s:
+        for minutes, duration, errors in ((10, 5000, 3), (20, None, 0)):
+            s.add(
+                CollectionRun(
+                    job_type="collect",
+                    trigger="manual",
+                    status=RunStatus.PARTIAL if errors else RunStatus.RUNNING,
+                    started_at=now - timedelta(minutes=minutes),
+                    duration_ms=duration,
+                    error_count=errors,
+                )
+            )
+        await s.commit()
+
+    async def ids(**params):
+        r = await client.get("/api/v1/collection-runs", params=params)
+        assert r.status_code == 200
+        return [(i["duration_ms"], i["error_count"]) for i in r.json()["items"]]
+
+    # default: newest first
+    assert await ids() == [(5000, 3), (None, 0), (1000, 0)]
+    # the sort applies to all runs, not one page; unfinished runs (no duration) come last
+    assert await ids(sort="duration_ms", order="asc") == [(1000, 0), (5000, 3), (None, 0)]
+    assert await ids(sort="duration_ms", order="desc") == [(5000, 3), (1000, 0), (None, 0)]
+    assert (await ids(sort="error_count", page_size=1))[0] == (5000, 3)
+    # anything outside the allowlist is rejected, never passed to SQL
+    bad = await client.get("/api/v1/collection-runs", params={"sort": "message; drop table x"})
+    assert bad.status_code == 422
+    assert (await client.get("/api/v1/collection-runs", params={"order": "up"})).status_code == 422

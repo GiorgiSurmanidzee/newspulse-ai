@@ -141,6 +141,27 @@ async def test_report_with_grounded_llm_summary_and_rebuild_is_idempotent(
     assert report.summary_method == "llm"
     assert report.model_version == "stub|report-v1"
     assert report.payload["ai_developments"] == ["Rates were kept [2]."]
+    # The Georgian overview is produced and validated the same way.
+    assert report.payload["ka"]["overview"].endswith("[2].")
+    assert report.payload["ka"]["developments"] == ["Rates were kept [2]."]
+
+
+async def test_report_georgian_overview_is_omitted_when_ungrounded(seeded, day_with_articles):
+    good = json.dumps(
+        {"overview": "Economic news dominated the day [1].", "developments": ["Rates [2]."]}
+    )
+    bad = json.dumps({"overview": "მოგონილი ამბავი [42].", "developments": []})
+
+    class TwoAnswers(ScriptedLLM):
+        async def complete_json(self, messages, schema, max_tokens=400, temperature=0.2):
+            georgian = "OUTPUT LANGUAGE: Georgian" in messages[-1]["content"]
+            self.content = bad if georgian else good
+            return await super().complete_json(messages, schema, max_tokens, temperature)
+
+    async with seeded() as s:
+        report = await build_daily_report(s, day_with_articles, TwoAnswers(good), "stub")
+    assert report.summary_method == "llm"
+    assert "ka" not in report.payload
 
 
 async def test_report_rejects_ungrounded_summary(seeded, day_with_articles):

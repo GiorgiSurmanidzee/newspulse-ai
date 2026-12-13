@@ -15,7 +15,12 @@ from app.core.config import Settings
 from app.core.time import tbilisi_today
 from app.jobs.common import base_parser, make_llm, run_job
 from app.models import RunStatus
-from app.services.reports import build_daily_report, prune_if_needed, refresh_briefings
+from app.services.reports import (
+    REPORT_PROMPT,
+    build_daily_report,
+    prune_if_needed,
+    refresh_briefings,
+)
 from app.services.runs import RunRecorder
 
 
@@ -36,9 +41,7 @@ def main() -> None:
         try:
             for offset in range(max(1, min(args.backfill, 31)) - 1, -1, -1):
                 day = last - timedelta(days=offset)
-                version = (
-                    f"{llm.model_name}|{load_prompt('daily_report_v1').version}" if llm else None
-                )
+                version = f"{llm.model_name}|{load_prompt(REPORT_PROMPT).version}" if llm else None
                 try:
                     async with sessionmaker() as session:
                         report = await build_daily_report(session, day, llm, version)

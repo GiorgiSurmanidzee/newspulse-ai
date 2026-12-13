@@ -327,20 +327,46 @@ async def report_detail(report_id: Annotated[int, Path(ge=1, le=2**31 - 1)], ses
 
 
 # ---------------------------------------------------------------- automation logs
+# Sortable columns of the Automation Logs table: an allowlist, never a raw column name.
+RunSort = Literal[
+    "started_at",
+    "status",
+    "duration_ms",
+    "articles_inserted",
+    "duplicates_skipped",
+    "analyses_completed",
+    "error_count",
+]
+RUN_SORT_COLUMNS = {
+    "started_at": CollectionRun.started_at,
+    "status": CollectionRun.status,
+    "duration_ms": CollectionRun.duration_ms,
+    "articles_inserted": CollectionRun.articles_inserted,
+    "duplicates_skipped": CollectionRun.duplicates_skipped,
+    "analyses_completed": CollectionRun.analyses_completed,
+    "error_count": CollectionRun.error_count,
+}
+
+
 @router.get("/collection-runs", response_model=Page[RunOut], tags=["automation"])
 async def collection_runs(
     session: Session,
     page: PageNum = 1,
     page_size: PageSize = 20,
     job_type: Literal["pipeline", "collect", "process", "report"] | None = None,
+    sort: RunSort = "started_at",
+    order: Literal["asc", "desc"] = "desc",
 ):
     stmt = select(CollectionRun)
     if job_type:
         stmt = stmt.where(CollectionRun.job_type == job_type)
     total = await session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
+    column = RUN_SORT_COLUMNS[sort]
+    key = column.asc() if order == "asc" else column.desc()
     rows = (
         await session.scalars(
-            stmt.order_by(desc(CollectionRun.started_at))
+            # nulls (runs still going) last either way; id breaks ties so pages are stable
+            stmt.order_by(key.nulls_last(), CollectionRun.id.desc())
             .limit(page_size)
             .offset((page - 1) * page_size)
         )

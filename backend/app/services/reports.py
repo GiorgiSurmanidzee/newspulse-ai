@@ -144,8 +144,18 @@ def build_payload(articles: list[dict], developments: list[dict]) -> dict:
     }
 
 
+REPORT_PROMPT = "daily_report_v2"
+# Output languages of the AI overview: English is stored in the report columns, the
+# others in payload[<code>] = {"overview", "developments"}.
+REPORT_LANGUAGES = {"en": "English", "ka": "Georgian (ქართული)"}
+# Georgian script costs roughly 3-4x the tokens of English for the same text, so a
+# budget sized for English truncates the JSON mid-string.
+SUMMARY_MAX_TOKENS = 700
+SUMMARY_MAX_TOKENS_NON_LATIN = 2400
+
+
 async def summarize_day(
-    llm: LLMProvider, day: date, developments: list[dict]
+    llm: LLMProvider, day: date, developments: list[dict], language: str = "English"
 ) -> ReportSummary | None:
     sources = [d for d in developments if d["summary"]][:LLM_SOURCES]
     if len(sources) < 2:
@@ -153,17 +163,20 @@ async def summarize_day(
     lines = "\n".join(
         f"[{d['index']}] {d['source']}: {d['title']}. {d['summary']}" for d in sources
     )
-    prompt = load_prompt("daily_report_v1")
-    messages = prompt.build_messages(date=day.isoformat(), sources=lines)
+    prompt = load_prompt(REPORT_PROMPT)
+    messages = prompt.build_messages(language=language, date=day.isoformat(), sources=lines)
     try:
-        resp = await llm.complete_json(messages, ReportSummary.model_json_schema(), max_tokens=700)
+        budget = SUMMARY_MAX_TOKENS if language == "English" else SUMMARY_MAX_TOKENS_NON_LATIN
+        resp = await llm.complete_json(
+            messages, ReportSummary.model_json_schema(), max_tokens=budget
+        )
         summary = ReportSummary.model_validate(extract_json(resp.content))
     except (LLMError, ValidationError, ValueError) as exc:
-        log.warning("report.summary_failed", error=str(exc)[:200])
+        log.warning("report.summary_failed", language=language, error=str(exc)[:200])
         return None
     valid = {d["index"] for d in sources}
     if not _cited(summary.overview) or not _cited(summary.overview) <= valid:
-        log.warning("report.summary_ungrounded")
+        log.warning("report.summary_ungrounded", language=language)
         return None
     summary.developments = [
         line for line in summary.developments if _cited(line) and _cited(line) <= valid
@@ -181,7 +194,20 @@ async def build_daily_report(
         return None
     developments = select_developments(articles)
     payload = build_payload(articles, developments)
-    summary = await summarize_day(llm, day, payload["developments"]) if llm else None
+    summary = None
+    if llm:
+        summary = await summarize_day(llm, day, payload["developments"], REPORT_LANGUAGES["en"])
+        # Other languages only when the English overview passed, so the report's
+        # model_version and summary_method describe every language shown.
+        for code, language in REPORT_LANGUAGES.items():
+            if code == "en" or summary is None:
+                continue
+            translated = await summarize_day(llm, day, payload["developments"], language)
+            if translated:  # validated like the English one; omitted when ungrounded
+                payload[code] = {
+                    "overview": translated.overview,
+                    "developments": translated.developments,
+                }
     if summary:
         payload["ai_developments"] = summary.developments
     values = {
