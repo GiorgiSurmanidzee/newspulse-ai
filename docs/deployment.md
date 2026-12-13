@@ -49,8 +49,10 @@ push to `main` → **CI** (lint, tests, builds, audits, secret scan) → **Deplo
 (`alembic upgrade head` under the `db-migrations` concurrency group and
 `pg_advisory_lock`, then the Render deploy hooks for the API and the static site).
 
-**Current state:** the deployed version is frozen, so the *Deploy* workflow is
-disabled and no deploy hooks are stored. The scheduled *Pipeline* and *Daily report*
+**Current state:** deploys are manual and the *Deploy* workflow is disabled (no deploy
+hooks are stored). A manual deploy keeps the same order: `alembic upgrade head` with the
+owner's direct connection, then the push to `main` (so the scheduled jobs never run code
+against an older schema), then the Render deploys of the API and the static site. The scheduled *Pipeline* and *Daily report*
 workflows keep running: they change data, not code. To ship code again, add the
 `RENDER_DEPLOY_HOOK_URL` and `RENDER_WEB_DEPLOY_HOOK_URL` secrets (Render → service →
 Settings → Deploy Hook), then enable *Deploy* in the Actions tab.
