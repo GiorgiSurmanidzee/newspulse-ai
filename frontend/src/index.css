@@ -133,3 +133,32 @@
     *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
+
+/* Keyboard focus for Recharts surfaces (accessibility layer) and tab panels. */
+@layer base {
+  .recharts-surface:focus-visible,
+  [role='tabpanel']:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Tailwind v4 resets buttons to the default cursor; show the hand on everything clickable. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='option']:not([aria-disabled='true']),
+  [role='menuitem'],
+  [role='tab'],
+  [role='combobox'],
+  label[for],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}

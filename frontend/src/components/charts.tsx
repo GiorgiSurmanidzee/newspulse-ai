@@ -1,20 +1,13 @@
-import { Table2 } from 'lucide-react'
+import { ChartLine, Table2 } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { formatDay, formatNumber } from '@/lib/format'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
+import { formatDay, formatNumber, sentimentLabel } from '@/lib/format'
+import { t } from '@/lib/i18n'
 import type { DailyCount, NameCount, SeriesPoint } from '@/lib/types'
 
 /** Fixed categorical order (validated for colour-vision deficiency). Never cycled. */
@@ -34,7 +27,6 @@ export function colorMap(keys: string[]): Record<string, string> {
   return Object.fromEntries([...keys].sort().map((k, i) => [k, SERIES_COLORS[i] ?? 'var(--muted-foreground)']))
 }
 
-const AXIS = { fontSize: 12, fill: 'var(--muted-foreground)' }
 
 export function ChartCard({
   title,
@@ -60,17 +52,22 @@ export function ChartCard({
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {action}
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-pressed={showTable}
-            aria-controls={id}
-            onClick={() => setShowTable((v) => !v)}
-          >
-            <Table2 aria-hidden="true" />
-            {showTable ? 'Chart' : 'Table'}
-            <span className="sr-only"> view of {title}</span>
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 text-muted-foreground"
+                aria-pressed={showTable}
+                aria-controls={id}
+                aria-label={t(showTable ? 'Show chart: {title}' : 'Show table: {title}', { title })}
+                onClick={() => setShowTable((v) => !v)}
+              >
+                {showTable ? <ChartLine aria-hidden="true" /> : <Table2 aria-hidden="true" />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{showTable ? t('Chart') : t('Table')}</TooltipContent>
+          </Tooltip>
         </div>
       </CardHeader>
       <CardContent id={id}>
@@ -110,50 +107,47 @@ function DataTable({ caption, columns, rows }: { caption: string; columns: strin
   )
 }
 
-function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
-  if (!active || !payload?.length) return null
-  return (
-    <div className="rounded-md border bg-popover px-3 py-2 text-xs shadow-md">
-      <p className="mb-1 font-medium">{label ? formatDay(label) : ''}</p>
-      {payload.map((p) => (
-        <p key={p.name} className="flex items-center gap-2">
-          <span className="inline-block size-2 rounded-full" style={{ background: p.color }} aria-hidden="true" />
-          <span className="text-muted-foreground">{p.name}</span>
-          <span className="ml-auto font-medium tabular-nums">{formatNumber(p.value)}</span>
-        </p>
-      ))}
-    </div>
-  )
+/** Recharts needs CSS-safe series keys; names such as "Interpressnews (English)" become s0, s1… */
+function seriesConfig(keys: string[], colors: Record<string, string>, labelFor: (k: string) => string) {
+  const config: ChartConfig = {}
+  keys.forEach((k, i) => (config[`s${i}`] = { label: labelFor(k), color: colors[k] }))
+  return config
+}
+
+const dayLabel = (_: unknown, payload: readonly { payload?: { day?: string } }[]) => {
+  const day = payload?.[0]?.payload?.day
+  return day ? formatDay(day) : ''
 }
 
 /** One series over time (magnitude): a single-hue area. */
-export function VolumeChart({ data, name = 'Articles', height = 220 }: { data: DailyCount[]; name?: string; height?: number }) {
+export function VolumeChart({ data, name, height = 220 }: { data: DailyCount[]; name?: string; height?: number }) {
+  const seriesName = name ?? t('Articles')
   const gradientId = useId().replace(/:/g, '')
+  const config = { count: { label: seriesName, color: 'var(--chart-1)' } } satisfies ChartConfig
   return (
-    <div style={{ height }} role="img" aria-label={`${name} per day, ${data.length} days`}>
-      <ResponsiveContainer width="100%" height="100%">
+    <div role="img" aria-label={t('{name} per day, {days} days', { name: seriesName, days: data.length })}>
+      <ChartContainer config={config} className="aspect-auto w-full" style={{ height }}>
         <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.25} />
-              <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="var(--color-count)" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="var(--color-count)" stopOpacity={0.03} />
             </linearGradient>
           </defs>
-          <CartesianGrid vertical={false} stroke="var(--border)" />
-          <XAxis dataKey="day" tickFormatter={formatDay} tick={AXIS} tickLine={false} axisLine={false} minTickGap={24} />
-          <YAxis allowDecimals={false} tick={AXIS} tickLine={false} axisLine={false} width={40} />
-          <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--muted-foreground)', strokeDasharray: '3 3' }} />
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="day" tickFormatter={formatDay} tickLine={false} axisLine={false} tickMargin={8} minTickGap={28} />
+          <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" labelFormatter={dayLabel} />} />
           <Area
             type="monotone"
             dataKey="count"
-            name={name}
-            stroke="var(--chart-1)"
+            stroke="var(--color-count)"
             strokeWidth={2}
             fill={`url(#${gradientId})`}
             activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--card)' }}
           />
         </AreaChart>
-      </ResponsiveContainer>
+      </ChartContainer>
     </div>
   )
 }
@@ -164,38 +158,40 @@ export function MultiLineChart({
   keys,
   colors,
   height = 260,
+  labelFor = (k) => k,
 }: {
   data: SeriesPoint[]
   keys: string[]
   colors: Record<string, string>
   height?: number
+  labelFor?: (key: string) => string
 }) {
-  const rows = data.map((p) => ({ day: p.day, ...p.values }))
+  const config = seriesConfig(keys, colors, labelFor)
+  const rows = data.map((p) => ({ day: p.day, ...Object.fromEntries(keys.map((k, i) => [`s${i}`, p.values[k] ?? 0])) }))
   return (
     <div>
-      <div style={{ height }} role="img" aria-label={`Daily counts for ${keys.join(', ')}`}>
-        <ResponsiveContainer width="100%" height="100%">
+      <div role="img" aria-label={t('Daily counts for {names}', { names: keys.map(labelFor).join(', ') })}>
+        <ChartContainer config={config} className="aspect-auto w-full" style={{ height }}>
           <LineChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-            <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis dataKey="day" tickFormatter={formatDay} tick={AXIS} tickLine={false} axisLine={false} minTickGap={24} />
-            <YAxis allowDecimals={false} tick={AXIS} tickLine={false} axisLine={false} width={40} />
-            <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--muted-foreground)', strokeDasharray: '3 3' }} />
-            {keys.map((k) => (
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="day" tickFormatter={formatDay} tickLine={false} axisLine={false} tickMargin={8} minTickGap={28} />
+            <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} />
+            <ChartTooltip content={<ChartTooltipContent indicator="line" labelFormatter={dayLabel} />} />
+            {keys.map((_, i) => (
               <Line
-                key={k}
+                key={i}
                 type="monotone"
-                dataKey={k}
-                name={k}
-                stroke={colors[k]}
+                dataKey={`s${i}`}
+                stroke={`var(--color-s${i})`}
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--card)' }}
               />
             ))}
           </LineChart>
-        </ResponsiveContainer>
+        </ChartContainer>
       </div>
-      <Legend items={keys.map((k) => ({ label: k, color: colors[k] }))} />
+      <Legend items={keys.map((k) => ({ label: labelFor(k), color: colors[k] }))} />
     </div>
   )
 }
@@ -218,14 +214,14 @@ export function BarList({
   items,
   format = (s) => s,
   max,
-  emptyText = 'No data in this period.',
+  emptyText,
 }: {
   items: NameCount[]
   format?: (name: string) => string
   max?: number
   emptyText?: string
 }) {
-  if (!items.length) return <p className="py-6 text-center text-sm text-muted-foreground">{emptyText}</p>
+  if (!items.length) return <p className="py-6 text-center text-sm text-muted-foreground">{emptyText ?? t('No data in this period.')}</p>
   const top = max ?? Math.max(...items.map((i) => i.count), 1)
   return (
     <ul className="space-y-2.5">
@@ -245,21 +241,21 @@ export function BarList({
 }
 
 const TONES = [
-  { key: 'positive', label: 'Positive', color: 'var(--positive)' },
-  { key: 'neutral', label: 'Neutral', color: 'var(--neutral-tone)' },
-  { key: 'negative', label: 'Negative', color: 'var(--negative)' },
+  { key: 'positive', color: 'var(--positive)' },
+  { key: 'neutral', color: 'var(--neutral-tone)' },
+  { key: 'negative', color: 'var(--negative)' },
 ] as const
 
 /** Diverging composition: positive | neutral (gray midpoint) | negative, with 2px gaps. */
 export function SentimentBar({ counts, label }: { counts: Record<string, number>; label: string }) {
-  const total = TONES.reduce((s, t) => s + (counts[t.key] ?? 0), 0)
-  if (!total) return <div className="h-3 rounded-full bg-muted" aria-label={`${label}: no sentiment data`} />
-  const summary = TONES.map((t) => `${t.label} ${Math.round(((counts[t.key] ?? 0) / total) * 100)}%`).join(', ')
+  const total = TONES.reduce((s, x) => s + (counts[x.key] ?? 0), 0)
+  if (!total) return <div className="h-3 rounded-full bg-muted" aria-label={t('{label}: no sentiment data', { label })} />
+  const summary = TONES.map((x) => `${sentimentLabel(x.key)} ${Math.round(((counts[x.key] ?? 0) / total) * 100)}%`).join(', ')
   return (
     <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`${label}: ${summary}`} title={summary}>
-      {TONES.map((t) =>
-        counts[t.key] ? (
-          <div key={t.key} style={{ width: `${(counts[t.key] / total) * 100}%`, background: t.color }} />
+      {TONES.map((x) =>
+        counts[x.key] ? (
+          <div key={x.key} style={{ width: `${(counts[x.key] / total) * 100}%`, background: x.color }} />
         ) : null,
       )}
     </div>
@@ -267,5 +263,77 @@ export function SentimentBar({ counts, label }: { counts: Record<string, number>
 }
 
 export function SentimentLegend() {
-  return <Legend items={TONES.map((t) => ({ label: t.label, color: t.color }))} />
+  return <Legend items={TONES.map((x) => ({ label: sentimentLabel(x.key), color: x.color }))} />
+}
+
+/** Horizontal bars for a ranked list, with a hover tooltip (shadcn chart). */
+export function HBarChart({
+  items,
+  name,
+  format = (s) => s,
+}: {
+  items: NameCount[]
+  name: string
+  format?: (name: string) => string
+}) {
+  if (!items.length) return <p className="py-6 text-center text-sm text-muted-foreground">{t('No data in this period.')}</p>
+  const config = { count: { label: name, color: 'var(--chart-1)' } } satisfies ChartConfig
+  const rows = items.map((i) => ({ label: format(i.name), count: i.count }))
+  return (
+    <ChartContainer config={config} className="aspect-auto w-full" style={{ height: Math.max(120, rows.length * 36 + 16) }}>
+      <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }} barCategoryGap={8}>
+        <CartesianGrid horizontal={false} />
+        <YAxis dataKey="label" type="category" tickLine={false} axisLine={false} width={150} tickMargin={6} />
+        <XAxis type="number" dataKey="count" hide allowDecimals={false} />
+        <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+        <Bar
+          dataKey="count"
+          fill="var(--color-count)"
+          radius={4}
+          maxBarSize={24}
+          label={{ position: 'right', className: 'fill-foreground text-xs tabular-nums', formatter: (v: unknown) => formatNumber(Number(v)) }}
+        />
+      </BarChart>
+    </ChartContainer>
+  )
+}
+
+/** Stacked bars per run: new articles (bottom) and duplicates skipped (top), 2px surface gap. */
+export function StackedRunsChart({
+  data,
+  height = 220,
+}: {
+  data: { label: string; detail: string; inserted: number; duplicates: number }[]
+  height?: number
+}) {
+  const config = {
+    inserted: { label: t('New articles'), color: 'var(--chart-1)' },
+    duplicates: { label: t('Duplicates skipped'), color: 'var(--chart-2)' },
+  } satisfies ChartConfig
+  return (
+    <div>
+      <ChartContainer config={config} className="aspect-auto w-full" style={{ height }}>
+        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={16} />
+          <YAxis tickLine={false} axisLine={false} allowDecimals={false} width={40} />
+          <ChartTooltip
+            cursor={{ fill: 'var(--muted)', opacity: 0.5 }}
+            content={
+              <ChartTooltipContent
+                className="min-w-48"
+                labelFormatter={(_, payload) => (payload?.[0]?.payload as { detail?: string } | undefined)?.detail ?? ''}
+              />
+            }
+          />
+          <Bar dataKey="inserted" stackId="a" fill="var(--color-inserted)" stroke="var(--card)" strokeWidth={1} radius={[0, 0, 4, 4]} maxBarSize={28} />
+          <Bar dataKey="duplicates" stackId="a" fill="var(--color-duplicates)" stroke="var(--card)" strokeWidth={1} radius={[4, 4, 0, 0]} maxBarSize={28} />
+        </BarChart>
+      </ChartContainer>
+      <Legend items={[
+        { label: t('New articles'), color: 'var(--chart-1)' },
+        { label: t('Duplicates skipped'), color: 'var(--chart-2)' },
+      ]} />
+    </div>
+  )
 }

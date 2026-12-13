@@ -40,7 +40,7 @@ describe('AI Search', () => {
     mockFetch({ '/ai/briefings': [], '/ai/search': response('extractive', null) })
     renderWithProviders(<SearchPage />)
     await ask('National Bank rate')
-    expect(await screen.findByText('Search results — no generated answer')).toBeInTheDocument()
+    expect(await screen.findByText('Search results, no generated answer')).toBeInTheDocument()
     expect(screen.queryByText('AI-generated answer')).toBeNull()
     expect(screen.getByRole('link', { name: citation.title })).toHaveAttribute('href', '/articles/7')
   })

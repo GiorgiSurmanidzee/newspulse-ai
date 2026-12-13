@@ -225,6 +225,8 @@ export interface ReportPayload {
   sentiment?: NameCount[]
   keywords?: NameCount[]
   ai_keywords?: NameCount[]
+  /** AI overview in another language, present only when it was grounded like the English one. */
+  ka?: { overview: string; developments: string[] }
 }
 
 export interface Report {

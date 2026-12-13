@@ -2,13 +2,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { formatNumber } from '@/lib/format'
+import { t } from '@/lib/i18n'
 
 export function Pagination({
   page,
   pages,
   total,
   onPage,
-  noun = 'results',
+  noun,
 }: {
   page: number
   pages: number
@@ -16,18 +17,19 @@ export function Pagination({
   onPage: (page: number) => void
   noun?: string
 }) {
-  if (pages <= 1) return <p className="mt-4 text-sm text-muted-foreground">{formatNumber(total)} {noun}</p>
+  const count = t('{n} {noun}', { n: formatNumber(total), noun: noun ?? t('results') })
+  if (pages <= 1) return <p className="mt-4 text-sm text-muted-foreground">{count}</p>
   return (
-    <nav aria-label="Pagination" className="mt-4 flex items-center justify-between gap-2">
+    <nav aria-label={t('Pagination')} className="mt-4 flex items-center justify-between gap-2">
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        Page {page} of {pages} · {formatNumber(total)} {noun}
+        {t('Page {page} of {pages}', { page, pages })}, {count}
       </p>
       <div className="flex gap-2">
         <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-          <ChevronLeft aria-hidden="true" /> Previous
+          <ChevronLeft aria-hidden="true" /> {t('Previous')}
         </Button>
         <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-          Next <ChevronRight aria-hidden="true" />
+          {t('Next')} <ChevronRight aria-hidden="true" />
         </Button>
       </div>
     </nav>

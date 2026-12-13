@@ -1,5 +1,6 @@
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { t } from '@/lib/i18n'
 
 const ALL = '__all'
 
@@ -10,7 +11,7 @@ export function FilterSelect({
   value,
   onChange,
   options,
-  allLabel = 'All',
+  allLabel,
 }: {
   id: string
   label: string
@@ -19,17 +20,18 @@ export function FilterSelect({
   options: { value: string; label: string }[]
   allLabel?: string | null
 }) {
+  const all = allLabel === undefined ? t('All') : allLabel
   return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <Label htmlFor={id} className="text-xs text-muted-foreground">
+    <div className="flex min-w-0 flex-col gap-2">
+      <Label htmlFor={id} className="text-sm font-medium">
         {label}
       </Label>
-      <Select value={value || (allLabel ? ALL : options[0]?.value)} onValueChange={(v) => onChange(v === ALL ? '' : v)}>
+      <Select value={value || (all ? ALL : options[0]?.value)} onValueChange={(v) => onChange(v === ALL ? '' : v)}>
         <SelectTrigger id={id} className="w-full bg-card">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {allLabel && <SelectItem value={ALL}>{allLabel}</SelectItem>}
+          {all && <SelectItem value={ALL}>{all}</SelectItem>}
           {options.map((o) => (
             <SelectItem key={o.value} value={o.value}>
               {o.label}

@@ -1,5 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
+import { t } from './i18n'
+
 // Personal watch terms live only in this browser (localStorage), never on the server.
 const KEY = 'newspulse.watchlist.v1'
 export const MAX_TERMS = 5
@@ -49,9 +51,9 @@ export function useWatchlist() {
   const terms = useSyncExternalStore(subscribe, () => snapshot, () => [] as string[])
   const add = useCallback((raw: string): string | null => {
     const term = normalizeTerm(raw)
-    if (term.length < 2) return 'Enter at least 2 characters.'
-    if (snapshot.some((t) => t.toLowerCase() === term.toLowerCase())) return `"${term}" is already on your watchlist.`
-    if (snapshot.length >= MAX_TERMS) return `You can watch up to ${MAX_TERMS} terms. Remove one first.`
+    if (term.length < 2) return t('Enter at least 2 characters.')
+    if (snapshot.some((x) => x.toLowerCase() === term.toLowerCase())) return t('“{term}” is already on your watchlist.', { term })
+    if (snapshot.length >= MAX_TERMS) return t('You can watch up to {n} terms. Remove one first.', { n: MAX_TERMS })
     write([...snapshot, term])
     return null
   }, [])

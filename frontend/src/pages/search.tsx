@@ -1,20 +1,21 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { AlertCircle, Bot, ExternalLink, Info, ListOrdered, Search, Sparkles } from 'lucide-react'
+import { AlertCircle, Bot, CalendarRange, ChevronDown, ExternalLink, Info, ListOrdered, Loader2, Search, Sparkles } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 
 import { MethodBadge } from '@/components/badges'
-import { FilterSelect } from '@/components/filter-select'
 import { PageHeader } from '@/components/layout'
 import { ColdStartNote, ErrorBlock, QueryState } from '@/components/query-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { api } from '@/lib/api'
-import { formatDate, formatDateTime, formatRelative, modelName, pluralize } from '@/lib/format'
+import { formatDate, formatDateTime, formatRelative, modelName } from '@/lib/format'
+import { t } from '@/lib/i18n'
 import type { AISearchResponse, Briefing, Citation } from '@/lib/types'
 import { CitedText } from '@/pages/reports'
 
@@ -38,7 +39,7 @@ export function SearchPage() {
   const run = (q: string) => {
     const text = q.trim()
     if (text.length < 3) {
-      setValidation('Ask a question of at least 3 characters.')
+      setValidation(t('Ask a question of at least 3 characters.'))
       return
     }
     setValidation(null)
@@ -52,84 +53,92 @@ export function SearchPage() {
   return (
     <>
       <PageHeader
-        title="AI Search"
-        description="Ask about Georgian news in Georgian or English. Answers come only from articles we collected, and every claim links to its source."
+        title={t('AI Search')}
+        description={t('Ask about Georgian news in Georgian or English. Answers come only from articles we collected, and every claim links to its source.')}
       />
-      <Card className="mb-6">
-        <CardContent>
-          <form onSubmit={submit} className="space-y-3">
-            <Label htmlFor="ai-q">Your question</Label>
-            <Textarea
-              id="ai-q"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault()
-                  run(question)
-                }
-              }}
-              maxLength={300}
-              rows={2}
-              placeholder="e.g. What did the National Bank decide this week?"
-              aria-invalid={!!validation}
-              aria-describedby="ai-q-help"
-              className="resize-none bg-card"
-            />
-            <p id="ai-q-help" className={validation ? 'text-sm text-destructive' : 'text-xs text-muted-foreground'}>
-              {validation ?? `${question.length}/300 · Enter to search, Shift+Enter for a new line · 10 questions per minute`}
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex flex-wrap gap-2" aria-label="Example questions" role="group">
-                {SUGGESTIONS.map((s) => (
-                  <Button
-                    key={s}
-                    type="button"
-                    variant="outline"
+      <Card className="mb-6 gap-4 py-5 shadow-xs">
+        <CardContent className="space-y-4 px-5">
+          <form onSubmit={submit} className="space-y-2">
+            <Label htmlFor="ai-q" className="text-sm font-medium">
+              {t('Your question')}
+            </Label>
+            <InputGroup className="rounded-xl bg-background shadow-xs">
+              <InputGroupTextarea
+                id="ai-q"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault()
+                    run(question)
+                  }
+                }}
+                maxLength={300}
+                rows={3}
+                placeholder={t('e.g. What did the National Bank decide this week?')}
+                aria-invalid={!!validation}
+                aria-describedby="ai-q-help"
+                className="min-h-20 px-4 pt-3 text-base md:text-base"
+              />
+              <InputGroupAddon align="block-end" className="gap-2 border-t px-2.5 py-2">
+                <Select value={days} onValueChange={setDays}>
+                  <SelectTrigger
                     size="sm"
-                    className="h-auto max-w-full py-1 whitespace-normal"
-                    onClick={() => {
-                      setQuestion(s)
-                      run(s)
-                    }}
+                    aria-label={t('Search period')}
+                    className="border-transparent bg-transparent text-muted-foreground shadow-none hover:bg-muted hover:text-foreground"
                   >
-                    {s}
-                  </Button>
-                ))}
-              </div>
-              <div className="flex items-end gap-2">
-                <div className="w-36">
-                  <FilterSelect
-                    id="ai-days"
-                    label="Search period"
-                    value={days}
-                    allLabel={null}
-                    onChange={setDays}
-                    options={[
-                      { value: '7', label: 'Last 7 days' },
-                      { value: '30', label: 'Last 30 days' },
-                      { value: '90', label: 'Last 90 days' },
-                    ]}
-                  />
-                </div>
-                <Button type="submit" disabled={search.isPending}>
-                  <Search aria-hidden="true" />
-                  {search.isPending ? 'Searching…' : 'Ask'}
-                </Button>
-              </div>
-            </div>
+                    <CalendarRange aria-hidden="true" />
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="7">{t('Last 7 days')}</SelectItem>
+                    <SelectItem value="30">{t('Last 30 days')}</SelectItem>
+                    <SelectItem value="90">{t('Last 90 days')}</SelectItem>
+                  </SelectContent>
+                </Select>
+                <InputGroupButton type="submit" variant="default" className="ml-auto h-8 rounded-lg px-3" disabled={search.isPending}>
+                  {search.isPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Search aria-hidden="true" />}
+                  {search.isPending ? t('Searching…') : t('Ask')}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+            <p id="ai-q-help" className={validation ? 'text-sm text-destructive' : 'text-xs text-muted-foreground'}>
+              {validation ?? t('{n}/300. Enter searches, Shift+Enter adds a line. Up to 10 questions a minute.', { n: question.length })}
+            </p>
           </form>
+          <div className="space-y-2 border-t pt-4">
+            <p id="ai-examples" className="text-sm font-medium">
+              {t('Example questions')}
+            </p>
+            <div className="flex flex-wrap gap-2" role="group" aria-labelledby="ai-examples">
+              {SUGGESTIONS.map((s) => (
+                <Button
+                  key={s}
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="h-auto max-w-full rounded-full px-3 py-1.5 text-left whitespace-normal"
+                  onClick={() => {
+                    setQuestion(s)
+                    run(s)
+                  }}
+                >
+                  {s}
+                </Button>
+              ))}
+            </div>
+          </div>
         </CardContent>
       </Card>
 
       <div ref={resultRef} tabIndex={-1} className="mb-8 outline-none" aria-live="polite">
         {search.isPending && (
           <div role="status" className="space-y-2 rounded-lg border bg-card p-6 text-sm text-muted-foreground">
-            <p>Searching collected articles…</p>
+            <p>{t('Searching collected articles…')}</p>
             <ColdStartNote />
           </div>
         )}
-        {search.isError && <ErrorBlock label="search results" error={search.error} onRetry={() => run(question)} />}
+        {search.isError && <ErrorBlock label={t('search results')} error={search.error} onRetry={() => run(question)} />}
         {search.data && !search.isPending && <SearchResult r={search.data} />}
       </div>
 
@@ -140,13 +149,13 @@ export function SearchPage() {
 
 function SearchResult({ r }: { r: AISearchResponse }) {
   return (
-    <section aria-label="Search result" className="space-y-4">
+    <section aria-label={t('Search result')} className="space-y-4">
       <Interpretation r={r} />
       {r.mode === 'generative' && r.answer && (
         <Card className="border-primary/40 bg-accent/40">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="size-4 text-primary" aria-hidden="true" /> AI-generated answer
+              <Sparkles className="size-4 text-primary" aria-hidden="true" /> {t('AI-generated answer')}
             </CardTitle>
             <Badge variant="outline" className="border-primary/30 bg-card">
               {modelName(r.model)}
@@ -157,7 +166,8 @@ function SearchResult({ r }: { r: AISearchResponse }) {
               <CitedText text={r.answer} valid={new Set(r.citations.map((c) => c.index))} hrefFor={(n) => `#cite-${n}`} />
             </p>
             <p className="flex gap-1.5 text-xs text-muted-foreground">
-              <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" /> {r.note}
+              <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />{' '}
+              {t('AI-generated answer based only on the cited articles. It can contain errors; check the sources.')}
             </p>
           </CardContent>
         </Card>
@@ -165,22 +175,26 @@ function SearchResult({ r }: { r: AISearchResponse }) {
       {r.mode === 'extractive' && (
         <Alert>
           <ListOrdered aria-hidden="true" />
-          <AlertTitle>Search results — no generated answer</AlertTitle>
-          <AlertDescription>{r.note}</AlertDescription>
+          <AlertTitle>{t('Search results, no generated answer')}</AlertTitle>
+          <AlertDescription>
+            {t('These are the most relevant collected articles, ranked by full-text relevance, with their stored AI summaries.')}
+          </AlertDescription>
         </Alert>
       )}
       {r.mode === 'insufficient' && (
         <Alert>
           <AlertCircle aria-hidden="true" />
-          <AlertTitle>Not enough information</AlertTitle>
+          <AlertTitle>{t('Not enough information')}</AlertTitle>
           <AlertDescription>
-            {r.answer ?? r.note} {r.citations.length === 0 && 'Try different keywords, a longer period, or the News Feed search.'}
+            {r.citations.length === 0
+              ? t('No collected articles match this question. Try different keywords, a longer period, or the News Feed search.')
+              : t('The model judged the retrieved articles insufficient to answer.')}
           </AlertDescription>
         </Alert>
       )}
       {r.citations.length > 0 && (
         <div>
-          <h2 className="mb-3 text-sm font-semibold">{r.mode === 'generative' ? 'Sources cited' : 'Most relevant articles'}</h2>
+          <h2 className="mb-3 text-sm font-semibold">{r.mode === 'generative' ? t('Sources cited') : t('Most relevant articles')}</h2>
           <ol className="space-y-3">
             {r.citations.map((c) => (
               <CitationItem key={c.index} c={c} />
@@ -196,8 +210,14 @@ function Interpretation({ r }: { r: AISearchResponse }) {
   if (!r.interpreted_terms.length) return null
   return (
     <p className="text-xs text-muted-foreground">
-      Searched for: {r.interpreted_terms.map((t) => `“${t}”`).join(', ')}
-      {r.date_from ? ` · since ${formatDate(r.date_from)}` : ''} (keyword search, no AI involved in finding articles)
+      {r.date_from
+        ? t('Searched for {terms} since {date}. Articles are found by keyword search, without AI.', {
+            terms: r.interpreted_terms.map((x) => `„${x}“`).join(', '),
+            date: formatDate(r.date_from),
+          })
+        : t('Searched for {terms}. Articles are found by keyword search, without AI.', {
+            terms: r.interpreted_terms.map((x) => `„${x}“`).join(', '),
+          })}
     </p>
   )
 }
@@ -217,8 +237,8 @@ function CitationItem({ c }: { c: Citation }) {
           </span>
           {c.summary && c.summary_method && <MethodBadge method={c.summary_method} />}
           <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
-            Original <ExternalLink className="size-3" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
+            {t('Original')} <ExternalLink className="size-3" aria-hidden="true" />
+            <span className="sr-only">{t('(opens in a new tab)')}</span>
           </a>
         </div>
       </div>
@@ -230,73 +250,96 @@ function Briefings() {
   const query = useQuery({ queryKey: ['briefings'], queryFn: ({ signal }) => api.briefings(signal) })
   return (
     <section aria-labelledby="briefings-heading">
-      <h2 id="briefings-heading" className="mb-1 text-lg font-semibold">
-        Prepared briefings
+      <h2 id="briefings-heading" className="text-lg font-semibold">
+        {t('Prepared briefings')}
       </h2>
-      <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
-        Pre-generated once a day by an open LLM on our automation servers, using only the articles they cite. They are not live answers; the
-        date and model are shown on each.
+      <p className="mt-1 mb-4 max-w-[68ch] text-sm text-muted-foreground">
+        {t('Written once a day by an open LLM from the articles they cite. Not live answers.')}
       </p>
       <QueryState
         query={query}
-        label="briefings"
+        label={t('briefings')}
         isEmpty={(d) => d.length === 0}
-        empty={<p className="text-sm text-muted-foreground">No briefings have been generated yet. They are created by the daily report job.</p>}
+        empty={<p className="text-sm text-muted-foreground">{t('No briefings have been generated yet. They are created by the daily report job.')}</p>}
       >
-        {(list) => (
-          <div className="grid gap-4 lg:grid-cols-2">
-            {list.map((b) => (
-              <BriefingCard key={b.question_key} b={b} />
-            ))}
-          </div>
-        )}
+        {(list) => {
+          const answered = (b: Briefing) => b.mode === 'generative' && !!b.answer
+          const sorted = [...list].sort((a, b) => Number(answered(b)) - Number(answered(a)))
+          return (
+            <Card className="gap-0 overflow-hidden py-0">
+              <ul className="divide-y">
+                {sorted.map((b, i) => (
+                  <BriefingRow key={b.question_key} b={b} answered={answered(b)} defaultOpen={i === 0 && answered(b)} />
+                ))}
+              </ul>
+            </Card>
+          )
+        }}
       </QueryState>
     </section>
   )
 }
 
-function BriefingCard({ b }: { b: Briefing }) {
-  const [open, setOpen] = useState(false)
+function BriefingRow({ b, answered, defaultOpen }: { b: Briefing; answered: boolean; defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
   const lang = /[Ⴀ-ჿ]/.test(b.question) ? 'ka' : 'en'
+  const panelId = `brief-panel-${b.question_key}`
+  const valid = new Set(b.citations.map((c) => c.index))
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base" lang={lang}>
-          {b.question}
-        </CardTitle>
-        <CardDescription>
-          <Bot className="mr-1 inline size-3.5 align-[-2px]" aria-hidden="true" />
-          Prepared briefing — generated {formatDateTime(b.generated_at)} by {modelName(b.model_version)}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3 text-sm">
-        {b.mode === 'generative' && b.answer ? (
-          <p className="whitespace-pre-line" lang={lang}>
-            <CitedText text={b.answer} valid={new Set()} />
-          </p>
-        ) : (
-          <p className="text-muted-foreground">{b.answer ?? 'The collected articles from this period did not cover this question.'}</p>
-        )}
-        {b.citations.length > 0 && (
-          <>
-            <Button variant="link" size="sm" className="h-auto p-0" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-              {open ? 'Hide' : 'Show'} {pluralize(b.citations.length, 'source')}
-            </Button>
-            {open && (
-              <ol className="space-y-1.5">
-                {b.citations.map((c) => (
-                  <li key={c.index} id={`brief-${b.question_key}-${c.index}`} className="flex gap-2">
-                    <span className="text-muted-foreground tabular-nums">[{c.index}]</span>
-                    <Link to={`/articles/${c.article_id}`} className="hover:text-primary hover:underline">
+    <li>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+          className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none"
+        >
+          <span className={`min-w-0 flex-1 text-sm font-medium ${answered ? '' : 'text-muted-foreground'}`} lang={lang}>
+            {b.question}
+          </span>
+          {answered ? (
+            <Badge variant="outline" className="shrink-0 gap-1 border-primary/30 text-primary">
+              {t('{n} sources', { n: b.citations.length })}
+            </Badge>
+          ) : (
+            <Badge variant="outline" className="shrink-0 text-muted-foreground">
+              {t('Not covered')}
+            </Badge>
+          )}
+          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      </h3>
+      {open && (
+        <div id={panelId} className="space-y-4 px-5 pb-5 text-sm">
+          {answered ? (
+            <p className="max-w-[72ch] leading-relaxed whitespace-pre-line" lang={lang}>
+              <CitedText text={b.answer ?? ''} valid={valid} hrefFor={(n) => `#brief-${b.question_key}-${n}`} />
+            </p>
+          ) : (
+            <p className="text-muted-foreground">{t('The collected articles from this period did not cover this question.')}</p>
+          )}
+          {b.citations.length > 0 && (
+            <ol className="space-y-1.5 rounded-lg bg-muted/50 p-3">
+              {b.citations.map((c) => (
+                <li key={c.index} id={`brief-${b.question_key}-${c.index}`} className="flex gap-2 scroll-mt-24">
+                  <span className="shrink-0 text-muted-foreground tabular-nums">[{c.index}]</span>
+                  <span className="min-w-0">
+                    <Link to={`/articles/${c.article_id}`} className="hover:text-primary hover:underline [overflow-wrap:anywhere]">
                       {c.title}
                     </Link>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </>
-        )}
-      </CardContent>
-    </Card>
+                    <span className="text-muted-foreground"> ({c.source})</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Bot className="size-3.5 shrink-0" aria-hidden="true" />
+            {t('Prepared briefing, generated {time} by {model}', { time: formatDateTime(b.generated_at), model: modelName(b.model_version) })}
+          </p>
+        </div>
+      )}
+    </li>
   )
 }

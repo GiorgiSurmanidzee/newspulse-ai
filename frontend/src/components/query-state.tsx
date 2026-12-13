@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ApiError } from '@/lib/api'
+import { t } from '@/lib/i18n'
 
 /** Render-prop wrapper that gives every data view the same loading, error and empty states. */
 export function QueryState<T>({
@@ -24,7 +25,7 @@ export function QueryState<T>({
 }) {
   if (query.isPending) return <>{loading ?? <LoadingBlock label={label} />}</>
   if (query.isError) return <ErrorBlock error={query.error} onRetry={() => query.refetch()} label={label} />
-  if (isEmpty?.(query.data)) return <>{empty ?? <EmptyBlock title={`No ${label} yet`} />}</>
+  if (isEmpty?.(query.data)) return <>{empty ?? <EmptyBlock title={t('Nothing here yet: {label}', { label })} />}</>
   return <>{children(query.data)}</>
 }
 
@@ -32,7 +33,7 @@ export function LoadingBlock({ label, rows = 3 }: { label: string; rows?: number
   const slow = useSlow()
   return (
     <div role="status" aria-live="polite" aria-busy="true" className="space-y-3">
-      <span className="sr-only">Loading {label}…</span>
+      <span className="sr-only">{t('Loading: {label}…', { label })}</span>
       {Array.from({ length: rows }, (_, i) => (
         <Skeleton key={i} className="h-16 w-full" />
       ))}
@@ -44,8 +45,7 @@ export function LoadingBlock({ label, rows = 3 }: { label: string; rows?: number
 export function ColdStartNote() {
   return (
     <p className="text-sm text-muted-foreground">
-      The API runs on a free plan and sleeps when idle. The first request can take up to a minute while it
-      wakes up.
+      {t('The API runs on a free plan and sleeps when idle. The first request can take up to a minute while it wakes up.')}
     </p>
   )
 }
@@ -61,18 +61,18 @@ function useSlow(ms = 4000) {
 
 export function ErrorBlock({ error, onRetry, label }: { error: unknown; onRetry?: () => void; label: string }) {
   const message =
-    error instanceof ApiError ? error.message : 'Something went wrong while loading this data.'
+    error instanceof ApiError ? error.message : t('Something went wrong while loading this data.')
   const notFound = error instanceof ApiError && error.status === 404
   return (
     <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
       <div className="flex items-center gap-2 font-medium text-destructive">
         <AlertTriangle className="size-4" aria-hidden="true" />
-        {notFound ? `${capitalize(label)} not found` : `Could not load ${label}`}
+        {notFound ? t('Not found: {label}', { label }) : t('Could not load: {label}', { label })}
       </div>
       <p className="text-sm text-foreground/80">{message}</p>
       {onRetry && !notFound && (
         <Button variant="outline" size="sm" onClick={onRetry}>
-          <RefreshCw aria-hidden="true" /> Try again
+          <RefreshCw aria-hidden="true" /> {t('Try again')}
         </Button>
       )}
     </div>
@@ -89,4 +89,3 @@ export function EmptyBlock({ title, children }: { title: string; children?: Reac
   )
 }
 
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

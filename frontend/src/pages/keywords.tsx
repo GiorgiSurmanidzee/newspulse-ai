@@ -3,11 +3,11 @@ import { Plus, X } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
-import { ArticleCard } from '@/components/article-card'
+import { ArticleRow } from '@/components/article-card'
 import { RuleBadge } from '@/components/badges'
 import { ChartCard, VolumeChart } from '@/components/charts'
-import { FilterSelect } from '@/components/filter-select'
 import { PageHeader } from '@/components/layout'
+import { PeriodToggle } from '@/components/period-toggle'
 import { EmptyBlock, LoadingBlock, QueryState } from '@/components/query-state'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -17,22 +17,25 @@ import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { api } from '@/lib/api'
 import { formatDay, formatNumber } from '@/lib/format'
+import { t, tData } from '@/lib/i18n'
 import type { Keyword } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { MAX_TERMS, useWatchlist } from '@/lib/watchlist'
 import { Trend } from '@/pages/overview'
 
-const DAY_OPTIONS = [
-  { value: '7', label: 'Last 7 days' },
-  { value: '30', label: 'Last 30 days' },
-  { value: '90', label: 'Last 90 days' },
-]
+const GROUP_LABEL: Record<string, string> = { topic: 'Topic', industry: 'Industry', brand: 'Company' }
+
+
+const byActivity = (a: Keyword, b: Keyword) => b.mentions_7d - a.mentions_7d || b.article_count - a.article_count
 
 export function KeywordsPage() {
   const [params, setParams] = useSearchParams()
   const selected = params.get('k') ?? ''
   const days = Number(params.get('days')) || 30
   const keywords = useQuery({ queryKey: ['keywords'], queryFn: ({ signal }) => api.keywords(signal) })
+  const ranked = keywords.data ? [...keywords.data].sort(byActivity) : undefined
+  // Without a choice in the URL, open the most-mentioned keyword instead of an empty panel.
+  const active = selected || ranked?.[0]?.slug || ''
 
   const set = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params)
@@ -43,34 +46,35 @@ export function KeywordsPage() {
   return (
     <>
       <PageHeader
-        title="Keyword Monitoring"
-        description={
-          <>
-            Shared keywords are matched in Georgian and English with fixed rules (word stems, aliases, case-sensitive acronyms), not AI.
-            Add your own terms to a private watchlist stored only in this browser.
-          </>
+        title={t('Keyword Monitoring')}
+        description={t(
+          'Shared keywords are matched in Georgian and English with fixed rules (word stems, aliases, case-sensitive acronyms), not AI. Add your own terms to a private watchlist stored only in this browser.',
+        )}
+        actions={
+          <PeriodToggle value={String(days)} onChange={(v) => set({ days: v })} />
         }
-        actions={<FilterSelect id="k-days" label="Period" value={String(days)} allLabel={null} onChange={(v) => set({ days: v })} options={DAY_OPTIONS} />}
       />
       <div className="grid gap-6 xl:grid-cols-5">
-        <div className="xl:col-span-2">
+        <div className="min-w-0 xl:col-span-2">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-base">Monitored keywords</CardTitle>
-              <RuleBadge>Rule matching</RuleBadge>
+              <CardTitle className="text-base">{t('Monitored keywords')}</CardTitle>
+              <RuleBadge>{t('Rule matching')}</RuleBadge>
             </CardHeader>
             <CardContent>
-              <QueryState query={keywords} label="keywords" isEmpty={(d) => d.length === 0}>
-                {(list) => <KeywordTable list={list} selected={selected} onSelect={(slug) => set({ k: slug })} />}
+              <QueryState query={keywords} label={t('keywords')} isEmpty={(d) => d.length === 0}>
+                {(list) => <KeywordTable list={[...list].sort(byActivity)} selected={active} onSelect={(slug) => set({ k: slug })} />}
               </QueryState>
             </CardContent>
           </Card>
         </div>
-        <div className="space-y-6 xl:col-span-3">
-          {selected ? (
-            <KeywordDetailView slug={selected} days={days} />
+        <div className="min-w-0 space-y-6 xl:col-span-3">
+          {active ? (
+            <KeywordDetailView slug={active} days={days} />
           ) : (
-            <EmptyBlock title="Select a keyword">Choose a keyword from the list to see its mention history, related terms and latest articles.</EmptyBlock>
+            <EmptyBlock title={t('Select a keyword')}>
+              {t('Choose a keyword from the list to see its mention history, related terms and latest articles.')}
+            </EmptyBlock>
           )}
         </div>
       </div>
@@ -84,38 +88,34 @@ function KeywordTable({ list, selected, onSelect }: { list: Keyword[]; selected:
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead scope="col">Keyword</TableHead>
+          <TableHead scope="col">{t('Keyword')}</TableHead>
           <TableHead scope="col" className="text-right">
-            7 days
+            {t('7 days')}
           </TableHead>
           <TableHead scope="col" className="text-right">
-            Trend
-          </TableHead>
-          <TableHead scope="col" className="text-right">
-            Articles
+            {t('Trend')}
           </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {list.map((k) => (
           <TableRow key={k.slug} className={cn(selected === k.slug && 'bg-accent')} aria-selected={selected === k.slug}>
-            <TableCell className="max-w-0 w-1/2">
+            <TableCell className="whitespace-normal">
               <button
                 type="button"
                 onClick={() => onSelect(k.slug)}
-                className="block w-full truncate text-left font-medium hover:text-primary hover:underline focus-visible:underline"
+                className="block w-full text-left font-medium [overflow-wrap:anywhere] hover:text-primary hover:underline focus-visible:underline"
                 aria-current={selected === k.slug ? 'true' : undefined}
-                title={[k.term, ...k.aliases].join(', ')}
+                title={[tData(k.term), ...k.aliases].join(', ')}
               >
-                {k.term}
+                {tData(k.term)}
               </button>
-              <span className="text-xs text-muted-foreground">{k.group}</span>
+              <span className="text-xs text-muted-foreground">{t(GROUP_LABEL[k.group] ?? k.group)}</span>
             </TableCell>
             <TableCell className="text-right tabular-nums">{formatNumber(k.mentions_7d)}</TableCell>
             <TableCell className="text-right">
-              <Trend pct={k.trend_pct} />
+              <Trend pct={k.trend_pct} current={k.mentions_7d} />
             </TableCell>
-            <TableCell className="text-right tabular-nums">{formatNumber(k.article_count)}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -126,20 +126,23 @@ function KeywordTable({ list, selected, onSelect }: { list: Keyword[]; selected:
 function KeywordDetailView({ slug, days }: { slug: string; days: number }) {
   const query = useQuery({ queryKey: ['keyword', slug, days], queryFn: ({ signal }) => api.keyword(slug, days, signal) })
   return (
-    <QueryState query={query} label="keyword" loading={<LoadingBlock label="keyword" />}>
+    <QueryState query={query} label={t('keyword')} loading={<LoadingBlock label={t('keyword')} />}>
       {(k) => (
         <>
           <ChartCard
-            title={`“${k.term}” mentions`}
-            description={`Mentions per day, last ${days} days · aliases: ${k.aliases.join(', ') || 'none'}`}
-            table={{ columns: ['Day', 'Mentions'], rows: k.history.map((h) => [formatDay(h.day), h.count]) }}
+            title={t('Mentions of „{term}“', { term: tData(k.term) })}
+            description={
+              t('Mentions per day, last {days} days.', { days }) +
+              (k.aliases.length ? ' ' + t('Also matched: {aliases}', { aliases: k.aliases.join(', ') }) : '')
+            }
+            table={{ columns: [t('Day'), t('Mentions')], rows: k.history.map((h) => [formatDay(h.day), h.count]) }}
           >
-            <VolumeChart data={k.history} name="Mentions" />
+            <VolumeChart data={k.history} name={t('Mentions')} />
           </ChartCard>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Related keywords</CardTitle>
-              <CardDescription>Terms that appear in the same articles</CardDescription>
+              <CardTitle className="text-base">{t('Related keywords')}</CardTitle>
+              <CardDescription>{t('Terms that appear in the same articles')}</CardDescription>
             </CardHeader>
             <CardContent>
               {k.related.length ? (
@@ -147,35 +150,39 @@ function KeywordDetailView({ slug, days }: { slug: string; days: number }) {
                   {k.related.map((r) => (
                     <li key={`${r.kind}-${r.term}`}>
                       <Badge variant="outline" className={r.kind === 'monitored' ? 'border-primary/30 text-primary' : ''}>
-                        {r.term} <span className="text-muted-foreground">· {r.count}</span>
-                        <span className="sr-only">{r.kind === 'monitored' ? ' (monitored keyword)' : ' (AI-extracted keyword)'}</span>
+                        {r.kind === 'monitored' ? tData(r.term) : r.term} <span className="text-muted-foreground">· {r.count}</span>
+                        <span className="sr-only"> {r.kind === 'monitored' ? t('(monitored keyword)') : t('(AI-extracted keyword)')}</span>
                       </Badge>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-muted-foreground">No co-occurring terms yet.</p>
+                <p className="text-sm text-muted-foreground">{t('No co-occurring terms yet.')}</p>
               )}
-              <p className="mt-3 text-xs text-muted-foreground">Blue: monitored keywords. Gray: keywords extracted by AI from the same articles.</p>
+              <p className="mt-3 text-xs text-muted-foreground">{t('Blue: monitored keywords. Grey: keywords extracted by AI from the same articles.')}</p>
             </CardContent>
           </Card>
           <section aria-labelledby="kw-articles">
             <div className="mb-3 flex items-center justify-between">
               <h2 id="kw-articles" className="text-lg font-semibold">
-                Latest articles
+                {t('Latest articles')}
               </h2>
               <Link to={`/news?keyword=${encodeURIComponent(k.slug)}`} className="text-sm font-medium text-primary hover:underline">
-                All articles with “{k.term}”
+                {t('All articles with „{term}“', { term: tData(k.term) })}
               </Link>
             </div>
             {k.articles.length ? (
-              <div className="space-y-3">
-                {k.articles.map((a) => (
-                  <ArticleCard key={a.id} article={a} compact />
-                ))}
-              </div>
+              <Card className="py-4">
+                <CardContent className="px-5">
+                  <ul className="divide-y">
+                    {k.articles.map((a) => (
+                      <ArticleRow key={a.id} article={a} />
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
             ) : (
-              <EmptyBlock title="No matching articles in this period" />
+              <EmptyBlock title={t('No matching articles in this period')} />
             )}
           </section>
         </>
@@ -216,17 +223,19 @@ function Watchlist({ days }: { days: number }) {
       <Card>
         <CardHeader>
           <CardTitle id="watch-heading" className="text-base">
-            My watchlist
+            {t('My watchlist')}
           </CardTitle>
           <CardDescription>
-            Up to {MAX_TERMS} personal terms, searched across all collected articles. Saved only in this browser, never sent to our database.
+            {t('Up to {max} personal terms, searched across all collected articles. Saved only in this browser, never sent to our database.', {
+              max: MAX_TERMS,
+            })}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <div className="flex-1">
               <Label htmlFor="watch-term" className="mb-1.5 text-xs text-muted-foreground">
-                New term
+                {t('New term')}
               </Label>
               <Input
                 id="watch-term"
@@ -234,7 +243,7 @@ function Watchlist({ days }: { days: number }) {
                 value={value}
                 maxLength={60}
                 onChange={(e) => setValue(e.target.value)}
-                placeholder="e.g. Anaklia, ბათუმი, Bitcoin"
+                placeholder={t('e.g. Anaklia, Batumi, Bitcoin')}
                 aria-invalid={!!error}
                 aria-describedby={error ? 'watch-error' : undefined}
                 className="bg-card"
@@ -242,7 +251,7 @@ function Watchlist({ days }: { days: number }) {
               />
             </div>
             <Button type="submit" disabled={terms.length >= MAX_TERMS}>
-              <Plus aria-hidden="true" /> Add term
+              <Plus aria-hidden="true" /> {t('Add term')}
             </Button>
           </form>
           <div aria-live="polite" className="min-h-5 text-sm">
@@ -253,7 +262,7 @@ function Watchlist({ days }: { days: number }) {
             )}
             {removed && !error && (
               <p>
-                Removed “{removed.term}”.{' '}
+                {t('Removed „{term}“.', { term: removed.term })}{' '}
                 <button
                   type="button"
                   className="font-medium text-primary underline"
@@ -262,15 +271,15 @@ function Watchlist({ days }: { days: number }) {
                     setRemoved(null)
                   }}
                 >
-                  Undo
+                  {t('Undo')}
                 </button>
               </p>
             )}
           </div>
           {terms.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Your watchlist is empty. Add a company, person or topic above.</p>
+            <p className="text-sm text-muted-foreground">{t('Your watchlist is empty. Add a company, person or topic above.')}</p>
           ) : (
-            <QueryState query={query} label="watchlist results" loading={<LoadingBlock label="watchlist results" rows={2} />}>
+            <QueryState query={query} label={t('watchlist results')} loading={<LoadingBlock label={t('watchlist results')} rows={2} />}>
               {(results) => (
                 <ul className="grid gap-4 md:grid-cols-2">
                   {terms.map((term, index) => {
@@ -283,9 +292,9 @@ function Watchlist({ days }: { days: number }) {
                           </p>
                           <div className="flex items-center gap-2">
                             <span className="text-sm text-muted-foreground">
-                              {r ? `${formatNumber(r.article_count)} articles` : 'No searchable words'}
+                              {r ? t('{n} articles', { n: formatNumber(r.article_count) }) : t('No searchable words')}
                             </span>
-                            <Button variant="ghost" size="icon-sm" onClick={() => onRemove(term, index)} aria-label={`Remove “${term}” from watchlist`}>
+                            <Button variant="ghost" size="icon-sm" onClick={() => onRemove(term, index)} aria-label={t('Remove „{term}“ from watchlist', { term })}>
                               <X aria-hidden="true" />
                             </Button>
                           </div>
@@ -301,7 +310,7 @@ function Watchlist({ days }: { days: number }) {
                             ))}
                           </ul>
                         ) : (
-                          <p className="text-sm text-muted-foreground">No mentions in the last {days} days.</p>
+                          <p className="text-sm text-muted-foreground">{t('No mentions in the last {days} days.', { days })}</p>
                         )}
                       </li>
                     )

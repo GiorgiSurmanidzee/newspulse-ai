@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
-import { CheckCircle2, CircleDashed, CircleSlash, ExternalLink, TriangleAlert, XCircle } from 'lucide-react'
+import { CheckCircle2, ChevronDown, CircleDashed, CircleSlash, ExternalLink, TriangleAlert, XCircle } from 'lucide-react'
 
+import { ChartCard, HBarChart } from '@/components/charts'
 import { PageHeader } from '@/components/layout'
 import { LoadingBlock, QueryState } from '@/components/query-state'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { api } from '@/lib/api'
 import { formatNumber, formatRelative, languageLabel } from '@/lib/format'
+import { t, tData } from '@/lib/i18n'
 import type { Source, SourceStatus } from '@/lib/types'
 
 const STATUS: Record<SourceStatus, { label: string; icon: typeof CheckCircle2; cls: string }> = {
@@ -24,17 +26,34 @@ export function SourcesPage() {
   return (
     <>
       <PageHeader
-        title="Sources"
-        description="Public Georgian news sources we monitor. Each was checked for robots.txt and its terms of use; we fetch politely (identified bot, at most one request per second per site) and store only headlines, links, dates and our own summaries."
-      />
-      <QueryState query={query} label="sources" loading={<LoadingBlock label="sources" />} isEmpty={(d) => d.length === 0}>
-        {(list) => (
-          <div className="grid gap-4 md:grid-cols-2">
-            {list.map((s) => (
-              <SourceCard key={s.slug} s={s} />
-            ))}
-          </div>
+        title={t('Sources')}
+        description={t(
+          'Public Georgian news sources we monitor. Each was checked for robots.txt and its terms of use; we fetch politely (identified bot, at most one request per second per site) and store only headlines, links, dates and our own summaries.',
         )}
+      />
+      <QueryState query={query} label={t('sources')} loading={<LoadingBlock label={t('sources')} />} isEmpty={(d) => d.length === 0}>
+        {(list) => {
+          const weekly = [...list].sort((a, b) => b.articles_last_7d - a.articles_last_7d)
+          return (
+            <div className="space-y-6">
+              <ChartCard
+                title={t('Articles in the last 7 days')}
+                description={t('Headlines collected per source')}
+                table={{
+                  columns: [t('Source'), t('Last 7 days'), t('All time')],
+                  rows: weekly.map((s) => [s.name, s.articles_last_7d, s.article_count]),
+                }}
+              >
+                <HBarChart name={t('Articles')} items={weekly.map((s) => ({ name: s.name, count: s.articles_last_7d }))} />
+              </ChartCard>
+              <div className="grid gap-4 md:grid-cols-2">
+                {list.map((s) => (
+                  <SourceCard key={s.slug} s={s} />
+                ))}
+              </div>
+            </div>
+          )
+        }}
       </QueryState>
     </>
   )
@@ -51,39 +70,48 @@ function SourceCard({ s }: { s: Source }) {
             <a href={s.homepage_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
               {new URL(s.homepage_url).host}
               <ExternalLink className="size-3" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
+              <span className="sr-only">{t('(opens in a new tab)')}</span>
             </a>
           </CardDescription>
         </div>
         <Badge variant="outline" className={`gap-1 ${st.cls}`}>
-          <st.icon aria-hidden="true" /> {st.label}
+          <st.icon aria-hidden="true" /> {t(st.label)}
         </Badge>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label="Articles" value={formatNumber(s.article_count)} />
-          <Stat label="Last 7 days" value={formatNumber(s.articles_last_7d)} />
-          <Stat label="Latest article" value={s.last_article_at ? formatRelative(s.last_article_at) : '—'} />
-          <Stat label="Last checked" value={s.last_collected_at ? formatRelative(s.last_collected_at) : '—'} />
+          <Stat label={t('Articles')} value={formatNumber(s.article_count)} />
+          <Stat label={t('Last 7 days')} value={formatNumber(s.articles_last_7d)} />
+          <Stat label={t('Latest article')} value={s.last_article_at ? formatRelative(s.last_article_at) : '—'} />
+          <Stat label={t('Last checked')} value={s.last_collected_at ? formatRelative(s.last_collected_at) : '—'} />
         </dl>
         <div className="flex flex-wrap gap-1.5">
-          <Badge variant="secondary">{METHOD_LABEL[s.method] ?? s.method}</Badge>
+          <Badge variant="secondary">{t(METHOD_LABEL[s.method] ?? s.method)}</Badge>
           <Badge variant="secondary">{languageLabel(s.language)}</Badge>
-          <Badge variant="outline">{s.display_excerpt ? 'Excerpts shown (terms permit)' : 'Headline + link only'}</Badge>
+          <Badge variant="outline">{s.display_excerpt ? t('Excerpts shown (terms permit)') : t('Headline + link only')}</Badge>
         </div>
         {s.terms_note && (
-          <p className="rounded-md bg-muted/60 p-3 text-xs text-foreground/80">
-            <span className="font-medium">Terms review: </span>
-            {s.terms_note}
-            {s.terms_url && (
-              <>
-                {' '}
-                <a href={s.terms_url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
-                  Read terms<span className="sr-only"> of {s.name} (opens in a new tab)</span>
-                </a>
-              </>
-            )}
-          </p>
+          <details className="group rounded-lg border bg-muted/30">
+            <summary className="flex list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium [&::-webkit-details-marker]:hidden">
+              {t('Terms review')}
+              <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="border-t px-3 py-2.5 text-xs leading-relaxed text-foreground/80">
+              {tData(s.terms_note)}
+              {s.terms_url && (
+                <>
+                  {' '}
+                  <a href={s.terms_url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                    {t('Read terms')}
+                    <span className="sr-only">
+                      {' '}
+                      {s.name} {t('(opens in a new tab)')}
+                    </span>
+                  </a>
+                </>
+              )}
+            </p>
+          </details>
         )}
       </CardContent>
     </Card>

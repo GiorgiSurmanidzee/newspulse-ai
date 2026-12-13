@@ -12,6 +12,11 @@ const PAGES = [
   { path: '/logs', heading: 'Automation Logs' },
 ]
 
+// The interface defaults to Georgian; most checks run in English, one in Georgian.
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.includes('Georgian')) await page.addInitScript(() => localStorage.setItem('newspulse.lang.v1', 'en'))
+})
+
 function trackErrors(page: Page) {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -50,11 +55,51 @@ test('AI search answers from collected articles and labels the mode', async ({ p
   await page.getByLabel('Your question').fill('ეკონომიკა')
   await page.getByRole('button', { name: 'Ask' }).click()
   await expect(
-    page.getByText(/Search results — no generated answer|AI-generated answer|Not enough information/),
+    page.getByText(/Search results, no generated answer|AI-generated answer|Not enough information/),
   ).toBeVisible()
 })
 
 test('unknown routes show a not-found page', async ({ page }) => {
   await page.goto('/definitely-not-a-page')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+})
+
+test('Georgian is the default language and can be switched to English', async ({ page }) => {
+  const errors = trackErrors(page)
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ka')
+  await expect(page.getByRole('heading', { level: 2, name: 'ბოლო სტატიები' })).toBeVisible()
+  await expect(page.locator('[aria-busy="true"][role="status"]')).toHaveCount(0)
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([])
+  await page.getByRole('button', { name: 'English', exact: true }).filter({ visible: true }).first().click()
+  await expect(page.getByRole('heading', { level: 2, name: 'Latest articles' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  expect(errors).toEqual([])
+})
+
+test('quick search opens from the top bar and with Ctrl+K', async ({ page }) => {
+  const errors = trackErrors(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open quick search' }).click()
+  const input = page.getByPlaceholder('Type a page, keyword or search term…')
+  await expect(input).toBeVisible()
+  await input.fill('analytics')
+  await page.getByRole('option', { name: 'Analytics', exact: true }).click()
+  await expect(page).toHaveURL(/\/analytics$/)
+  await page.keyboard.press('Control+k')
+  await expect(input).toBeVisible()
+  await input.fill('inflation')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/(news\?q=inflation|keywords\?k=)/)
+  expect(errors).toEqual([])
+})
+
+test('automation logs sort across all runs via the API', async ({ page }) => {
+  await page.goto('/logs')
+  const header = page.getByRole('columnheader', { name: /Duration/ })
+  await header.getByRole('button').click()
+  await expect(page).toHaveURL(/sort=duration_ms/)
+  await expect(header).toHaveAttribute('aria-sort', /ascending|descending/)
+  await expect(page.getByRole('columnheader', { name: /Started/ })).not.toHaveAttribute('aria-sort', /.+/)
 })

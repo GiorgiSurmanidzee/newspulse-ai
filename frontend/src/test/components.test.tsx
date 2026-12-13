@@ -75,7 +75,7 @@ describe('QueryState', () => {
 
   it('shows the empty state', async () => {
     renderWithProviders(<Probe fail={false} />)
-    expect(await screen.findByText('No things yet')).toBeInTheDocument()
+    expect(await screen.findByText('Nothing here yet: things')).toBeInTheDocument()
   })
 })
 

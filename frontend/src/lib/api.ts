@@ -15,6 +15,7 @@ import type {
   Source,
   WatchTerm,
 } from './types'
+import { t, tData } from './i18n'
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/$/, '')
 
@@ -50,19 +51,19 @@ async function request<T>(path: string, init?: RequestInit & { params?: Params }
       headers: { Accept: 'application/json', ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
     })
   } catch {
-    throw new ApiError(0, 'network_error', 'Could not reach the NewsPulse API. Check your connection and try again.')
+    throw new ApiError(0, 'network_error', t('Could not reach the NewsPulse API. Check your connection and try again.'))
   }
   if (!response.ok) {
     let code = 'http_error'
-    let message = `Request failed (${response.status}).`
+    let message = t('Request failed ({status}).', { status: response.status })
     try {
       const body = (await response.json()) as { error?: { code?: string; message?: string } }
       code = body.error?.code ?? code
-      message = body.error?.message ?? message
+      message = body.error?.message ? tData(body.error.message) : message
     } catch {
       /* non-JSON error body: keep the generic message */
     }
-    if (response.status === 429) message = 'Too many requests. Please wait a minute and try again.'
+    if (response.status === 429) message = t('Too many requests. Please wait a minute and try again.')
     throw new ApiError(response.status, code, message)
   }
   return (await response.json()) as T
@@ -81,6 +82,16 @@ export interface ArticleQuery {
   date_to?: string
   sort?: 'newest' | 'oldest' | 'relevance'
 }
+
+/** Server-side sort keys for the runs table (the API accepts only these). */
+export type RunSortKey =
+  | 'started_at'
+  | 'status'
+  | 'duration_ms'
+  | 'articles_inserted'
+  | 'duplicates_skipped'
+  | 'analyses_completed'
+  | 'error_count'
 
 export const api = {
   dashboard: (signal?: AbortSignal) => request<Dashboard>('/dashboard', { signal }),
@@ -104,7 +115,7 @@ export const api = {
       body: JSON.stringify({ question, days }),
     }),
   briefings: (signal?: AbortSignal) => request<Briefing[]>('/ai/briefings', { signal }),
-  runs: (page: number, jobType?: string, signal?: AbortSignal) =>
-    request<Page<Run>>('/collection-runs', { params: { page, page_size: 25, job_type: jobType }, signal }),
+  runs: (page: number, jobType?: string, signal?: AbortSignal, sort?: RunSortKey, order?: 'asc' | 'desc') =>
+    request<Page<Run>>('/collection-runs', { params: { page, page_size: 25, job_type: jobType, sort, order }, signal }),
   run: (id: number, signal?: AbortSignal) => request<RunDetail>(`/collection-runs/${id}`, { signal }),
 }

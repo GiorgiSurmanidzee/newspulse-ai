@@ -4,6 +4,7 @@ import { createBrowserRouter, Link, RouterProvider, type RouteObject } from 'rea
 import { AppLayout, PageHeader } from '@/components/layout'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ApiError } from '@/lib/api'
+import { t, useLang } from '@/lib/i18n'
 
 export function makeQueryClient() {
   return new QueryClient({
@@ -21,9 +22,9 @@ export function makeQueryClient() {
 function NotFound() {
   return (
     <div className="py-12">
-      <PageHeader title="Page not found" description="This page does not exist." />
-      <Link to="/" className="font-medium text-primary hover:underline">
-        Go to the overview
+      <PageHeader title={t('Page not found')} description={t('This page does not exist.')} />
+      <Link to="/" className="font-medium text-primary underline-offset-2 hover:underline">
+        {t('Go to the overview')}
       </Link>
     </div>
   )
@@ -58,10 +59,12 @@ const router = createBrowserRouter(routes)
 const queryClient = makeQueryClient()
 
 export default function App() {
+  // Re-render every page in the new language; cached data and URL filters are kept.
+  const lang = useLang()
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider delayDuration={200}>
-        <RouterProvider router={router} />
+        <RouterProvider key={lang} router={router} />
       </TooltipProvider>
     </QueryClientProvider>
   )

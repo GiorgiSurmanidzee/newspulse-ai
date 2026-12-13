@@ -1,6 +1,11 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, beforeEach } from 'vitest'
+
+import { setLang } from '@/lib/i18n'
+
+// Tests assert the English interface text; Georgian has its own test.
+beforeEach(() => setLang('en'))
 
 afterEach(() => {
   cleanup()

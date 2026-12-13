@@ -1,44 +1,106 @@
-// Display helpers. All dates are shown in Tbilisi time, the market this tool monitors.
+// Display helpers. All dates are shown in Tbilisi time, the market this tool monitors,
+// in the interface language chosen by the visitor.
+import { getLang, t, type Lang } from './i18n'
 
 export const TIMEZONE = 'Asia/Tbilisi'
 
-const dateFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TIMEZONE, day: 'numeric', month: 'short', year: 'numeric' })
-const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {
-  timeZone: TIMEZONE,
-  day: 'numeric',
-  month: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-})
-const shortDayFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' })
-const numberFmt = new Intl.NumberFormat('en-US')
-const relFmt = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+const LOCALE: Record<Lang, string> = { ka: 'ka-GE', en: 'en-GB' }
 
-export const formatDate = (iso: string) => dateFmt.format(new Date(iso))
-export const formatDateTime = (iso: string) => dateTimeFmt.format(new Date(iso))
+type Formatters = {
+  date: Intl.DateTimeFormat
+  dateTime: Intl.DateTimeFormat
+  day: Intl.DateTimeFormat
+  longDay: Intl.DateTimeFormat
+  number: Intl.NumberFormat
+  relative: Intl.RelativeTimeFormat
+}
+const cache = new Map<Lang, Formatters>()
+
+function fmt(): Formatters {
+  const lang = getLang()
+  let f = cache.get(lang)
+  if (!f) {
+    const loc = LOCALE[lang]
+    f = {
+      date: new Intl.DateTimeFormat(loc, { timeZone: TIMEZONE, day: 'numeric', month: 'short', year: 'numeric' }),
+      dateTime: new Intl.DateTimeFormat(loc, { timeZone: TIMEZONE, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+      day: new Intl.DateTimeFormat(loc, { timeZone: 'UTC', day: 'numeric', month: 'short' }),
+      longDay: new Intl.DateTimeFormat(loc, { timeZone: TIMEZONE, weekday: 'long', day: 'numeric', month: 'long' }),
+      number: new Intl.NumberFormat(lang === 'ka' ? 'ka-GE' : 'en-US'),
+      relative: new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }),
+    }
+    cache.set(lang, f)
+  }
+  return f
+}
+
+// Georgian names are spelled out here: many browsers ship without Georgian locale data
+// and would silently fall back to English.
+const KA_MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი']
+const KA_MONTHS_SHORT = ['იან', 'თებ', 'მარ', 'აპრ', 'მაი', 'ივნ', 'ივლ', 'აგვ', 'სექ', 'ოქტ', 'ნოე', 'დეკ']
+const KA_WEEKDAYS = ['კვირა', 'ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი', 'შაბათი']
+
+/** Calendar parts of a moment in a time zone (numbers, locale-independent). */
+function parts(d: Date, timeZone: string) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  )
+  const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday)
+  return { year: Number(p.year), month: Number(p.month) - 1, day: Number(p.day), weekday, time: `${p.hour}:${p.minute}` }
+}
+
+const ka = () => getLang() === 'ka'
+
+export function formatDate(iso: string) {
+  if (!ka()) return fmt().date.format(new Date(iso))
+  const p = parts(new Date(iso), TIMEZONE)
+  return `${p.day} ${KA_MONTHS_SHORT[p.month]}. ${p.year}`
+}
+export function formatDateTime(iso: string) {
+  if (!ka()) return fmt().dateTime.format(new Date(iso))
+  const p = parts(new Date(iso), TIMEZONE)
+  return `${p.day} ${KA_MONTHS_SHORT[p.month]}., ${p.time}`
+}
+export const formatTime = (iso: string) => parts(new Date(iso), TIMEZONE).time
+/** "Saturday, 13 December" / "შაბათი, 13 დეკემბერი", in Tbilisi time. */
+export function formatLongDay(d: Date = new Date()) {
+  if (!ka()) return fmt().longDay.format(d)
+  const p = parts(d, TIMEZONE)
+  return `${KA_WEEKDAYS[p.weekday]}, ${p.day} ${KA_MONTHS[p.month]}`
+}
 /** For calendar days ("2026-12-11") that carry no time zone. */
-export const formatDay = (day: string) => shortDayFmt.format(new Date(`${day}T00:00:00Z`))
-export const formatNumber = (n: number) => numberFmt.format(n)
+export function formatDay(day: string) {
+  if (!ka()) return fmt().day.format(new Date(`${day}T00:00:00Z`))
+  const p = parts(new Date(`${day}T12:00:00Z`), 'UTC')
+  return `${p.day} ${KA_MONTHS_SHORT[p.month]}.`
+}
+export const formatNumber = (n: number) => fmt().number.format(n)
 
 export function formatRelative(iso: string, now: number = Date.now()): string {
   const seconds = Math.round((new Date(iso).getTime() - now) / 1000)
   const abs = Math.abs(seconds)
-  if (abs < 60) return 'just now'
-  if (abs < 3600) return relFmt.format(Math.round(seconds / 60), 'minute')
-  if (abs < 86400) return relFmt.format(Math.round(seconds / 3600), 'hour')
-  if (abs < 86400 * 7) return relFmt.format(Math.round(seconds / 86400), 'day')
-  return formatDate(iso)
+  if (abs < 60) return t('just now')
+  const [value, unit] =
+    abs < 3600 ? [Math.round(abs / 60), 'minute'] : abs < 86400 ? [Math.round(abs / 3600), 'hour'] : [Math.round(abs / 86400), 'day']
+  if (abs >= 86400 * 7) return formatDate(iso)
+  if (ka()) {
+    const word = { minute: 'წუთის', hour: 'საათის', day: 'დღის' }[unit as 'minute' | 'hour' | 'day']
+    return seconds < 0 ? `${value} ${word} წინ` : `${value} ${word} შემდეგ`
+  }
+  return fmt().relative.format(seconds < 0 ? -value : value, unit as Intl.RelativeTimeFormatUnit)
 }
 
 export function formatDuration(ms: number | null): string {
   if (ms === null) return '—'
-  if (ms < 1000) return `${ms} ms`
+  if (ms < 1000) return t('{n} ms', { n: ms })
   const s = ms / 1000
-  if (s < 60) return `${s.toFixed(1)} s`
-  return `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`
+  if (s < 60) return t('{n} s', { n: s.toFixed(1) })
+  return t('{m} min {s} s', { m: Math.floor(s / 60), s: Math.round(s % 60) })
 }
 
-export const CATEGORY_LABELS: Record<string, string> = {
+const CATEGORY_LABELS: Record<string, string> = {
   politics: 'Politics',
   economy: 'Economy',
   business: 'Business',
@@ -53,12 +115,13 @@ export const CATEGORY_LABELS: Record<string, string> = {
   culture: 'Culture',
 }
 export const CATEGORIES = Object.keys(CATEGORY_LABELS)
-export const categoryLabel = (c: string | null | undefined) => (c ? (CATEGORY_LABELS[c] ?? c) : 'Uncategorized')
+export const categoryLabel = (c: string | null | undefined) => (c ? t(CATEGORY_LABELS[c] ?? c) : t('Uncategorized'))
 
-export const LANGUAGE_LABELS: Record<string, string> = { ka: 'Georgian', en: 'English', ru: 'Russian' }
-export const languageLabel = (l: string) => LANGUAGE_LABELS[l] ?? l
+const LANGUAGE_LABELS: Record<string, string> = { ka: 'Georgian', en: 'English', ru: 'Russian' }
+export const languageLabel = (l: string) => t(LANGUAGE_LABELS[l] ?? l)
+
+const SENTIMENT_LABELS: Record<string, string> = { positive: 'Positive', neutral: 'Neutral', negative: 'Negative' }
+export const sentimentLabel = (s: string) => t(SENTIMENT_LABELS[s] ?? s)
 
 /** Short model name for labels: "qwen3.5-4b-q4_k_m|minilm|article-v3" -> "qwen3.5-4b-q4_k_m". */
-export const modelName = (version: string | null | undefined) => (version ? version.split('|')[0] : 'unknown model')
-
-export const pluralize = (n: number, one: string, many = `${one}s`) => `${formatNumber(n)} ${n === 1 ? one : many}`
+export const modelName = (version: string | null | undefined) => (version ? version.split('|')[0] : t('unknown model'))
