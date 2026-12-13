@@ -452,13 +452,18 @@ async def story_members(session: AsyncSession, story_id: int) -> list[dict]:
 
 
 async def analyse_story(
-    session: AsyncSession,
+    sessionmaker: async_sessionmaker[AsyncSession],
     llm: LLMProvider,
-    story: Story,
+    story: dict,
     deadline: float,
 ) -> str:
-    """Analyse one story; returns completed | failed | skipped."""
-    members = await story_members(session, story.id)
+    """Analyse one story; returns completed | failed.
+
+    No database connection is held while the model writes (minutes on CPU): Neon closes
+    idle connections, so the members are read in one short session and the result is
+    saved in another."""
+    async with sessionmaker() as session:
+        members = await story_members(session, story["id"])
     sources = select_sources(members)
     for s in sources:
         s["text"] = source_text(s)
@@ -484,11 +489,11 @@ async def analyse_story(
 
     status = "completed" if payload else "failed"
     values = {
-        "story_id": story.id,
-        "member_fingerprint": story.member_fingerprint,
+        "story_id": story["id"],
+        "member_fingerprint": story["member_fingerprint"],
         "status": status,
         "attempts": 1,
-        "article_count": story.article_count,
+        "article_count": story["article_count"],
         "model_version": f"{llm.model_name}|{load_prompt(PROMPT).version}",
         "prompt_version": load_prompt(PROMPT).version,
         "payload": payload,
@@ -500,19 +505,20 @@ async def analyse_story(
         "generated_at": utcnow(),
     }
     stmt = insert(StoryAnalysis).values(**values)
-    await session.execute(
-        stmt.on_conflict_do_update(
-            constraint="uq_story_analyses_story_id_member_fingerprint",
-            set_={
-                **{k: stmt.excluded[k] for k in values if k not in ("story_id", "attempts")},
-                "attempts": StoryAnalysis.attempts + 1,
-            },
-            # Never overwrite a completed analysis of the same members with a failure.
-            where=StoryAnalysis.status != "completed",
+    async with sessionmaker() as session:
+        await session.execute(
+            stmt.on_conflict_do_update(
+                constraint="uq_story_analyses_story_id_member_fingerprint",
+                set_={
+                    **{k: stmt.excluded[k] for k in values if k not in ("story_id", "attempts")},
+                    "attempts": StoryAnalysis.attempts + 1,
+                },
+                # Never overwrite a completed analysis of the same members with a failure.
+                where=StoryAnalysis.status != "completed",
+            )
         )
-    )
-    await session.commit()
-    log.info("story.analysed", story_id=story.id, status=status, checks=checks)
+        await session.commit()
+    log.info("story.analysed", story_id=story["id"], status=status, checks=checks)
     return status
 
 
@@ -526,17 +532,23 @@ async def analyse_stories(
     deadline = time.monotonic() + time_budget_seconds
     outcome = {"completed": 0, "failed": 0, "unchanged": 0}
     now = utcnow()
-    async with sessionmaker() as session:
-        candidates = await _eligible_stories(session, now, max_attempts)
-        done = 0
-        for story in candidates:
-            if done >= max_stories or time.monotonic() > deadline:
-                break
+    todo: list[dict] = []
+    async with sessionmaker() as session:  # short read; closed before any model call
+        for story in await _eligible_stories(session, now, max_attempts):
             last = await _last_completed(session, story.id)
             if not needs_analysis(story.article_count, story.source_count, last, now):
                 outcome["unchanged"] += 1
                 continue
-            status = await analyse_story(session, llm, story, deadline)
-            outcome[status] += 1
-            done += 1
+            todo.append(
+                {
+                    "id": story.id,
+                    "member_fingerprint": story.member_fingerprint,
+                    "article_count": story.article_count,
+                }
+            )
+    for story in todo[:max_stories]:
+        if time.monotonic() > deadline:
+            break
+        status = await analyse_story(sessionmaker, llm, story, deadline)
+        outcome[status] += 1
     return outcome

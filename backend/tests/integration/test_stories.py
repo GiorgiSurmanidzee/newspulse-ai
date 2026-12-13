@@ -1,6 +1,8 @@
 """Story Intelligence: clustering job + read API (real PostgreSQL)."""
 
+import json
 import re
+from contextlib import asynccontextmanager
 from datetime import timedelta
 
 import httpx
@@ -8,6 +10,7 @@ import numpy as np
 import pytest
 from sqlalchemy import func, select, text
 
+from app.ai.providers import LLMResponse
 from app.core.time import utcnow
 from app.models import (
     Article,
@@ -19,6 +22,7 @@ from app.models import (
     StoryArticle,
 )
 from app.services.stories import ClusterParams, cluster_new_articles, vector_label
+from app.services.story_analysis import analyse_stories
 
 pytestmark = pytest.mark.db
 
@@ -292,3 +296,57 @@ async def test_read_only_role_can_select_story_tables(seeded):
             assert not await s.scalar(
                 text("SELECT has_table_privilege('newspulse_ro', :t, 'INSERT')"), {"t": table}
             )
+
+
+class TrackingSessions:
+    """Wraps a sessionmaker and counts sessions that are open right now."""
+
+    def __init__(self, sm) -> None:
+        self.sm = sm
+        self.open = 0
+
+    def __call__(self):
+        @asynccontextmanager
+        async def session():
+            self.open += 1
+            try:
+                async with self.sm() as s:
+                    yield s
+            finally:
+                self.open -= 1
+
+        return session()
+
+
+class NoSessionDuringGenerationLLM:
+    model_name = "fake-llm"
+
+    def __init__(self, sessions: TrackingSessions) -> None:
+        self.sessions = sessions
+        self.calls = 0
+
+    async def complete_json(self, messages, schema, max_tokens=400, temperature=0.2):
+        # Neon closes idle connections; a session held across a long generation made
+        # every story analysis fail in production with "connection is closed".
+        assert self.sessions.open == 0, "a database session is open during generation"
+        self.calls += 1
+        out = {
+            "title": "ქედაში მაღაზიის სახურავი ჩაინგრა",
+            "overview": "ქედაში მაღაზიის სახურავი ჩაინგრა [1, 2].",
+            "key_developments": ["მაღაზიის სახურავი ჩაინგრა [2]."],
+            "main_topics": ["ქედა"],
+        }
+        return LLMResponse(content=json.dumps(out, ensure_ascii=False), latency_ms=1)
+
+
+async def test_story_analysis_holds_no_connection_while_the_model_writes(clustered):
+    sm, _, ids, _ = clustered
+    sessions = TrackingSessions(sm)
+    llm = NoSessionDuringGenerationLLM(sessions)
+    outcome = await analyse_stories(sessions, llm)
+    assert outcome == {"completed": 1, "failed": 0, "unchanged": 0}
+    assert llm.calls == 2  # Georgian and English
+    async with sm() as s:
+        row = (await s.scalars(select(StoryAnalysis))).one()
+        assert row.story_id == await _story_id(sm, ids[6]) and row.status == "completed"
+        assert set(row.payload) == {"ka", "en"}
