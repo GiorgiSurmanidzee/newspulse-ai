@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 const PAGES = [
   { path: '/', heading: 'Overview' },
   { path: '/news', heading: 'News Feed' },
+  { path: '/stories', heading: 'Story Intelligence' },
   { path: '/keywords', heading: 'Keyword Monitoring' },
   { path: '/analytics', heading: 'Analytics' },
   { path: '/reports', heading: 'AI Reports' },
@@ -48,6 +49,30 @@ test('news feed filters and opens an article', async ({ page }) => {
   await first.click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title ?? '')
   await expect(page.getByRole('link', { name: /Read the full article at/ })).toHaveAttribute('target', '_blank')
+})
+
+test('story intelligence: sidebar, list and a story with timeline and comparison', async ({ page }) => {
+  const errors = trackErrors(page)
+  await page.goto('/news')
+  if (test.info().project.name === 'mobile') await page.getByRole('button', { name: 'Toggle navigation' }).click()
+  await page.getByRole('link', { name: 'Story Intelligence' }).filter({ visible: true }).first().click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Story Intelligence' })).toBeVisible()
+  // Include single-publisher stories so the check does not depend on today's news.
+  await page.getByLabel('Only stories covered by two or more publishers').click()
+  const first = page.locator('article h3 a').first()
+  await expect(first).toBeVisible()
+  await first.click()
+  await expect(page).toHaveURL(/\/stories\/\d+$/)
+  await expect(page.getByRole('heading', { level: 2, name: 'Coverage timeline' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'How publishers covered it' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'AI analysis' })).toBeVisible()
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0)
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([])
+  await page.setViewportSize({ width: 375, height: 800 })
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
+  expect(errors).toEqual([])
 })
 
 test('AI search answers from collected articles and labels the mode', async ({ page }) => {

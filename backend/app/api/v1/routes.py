@@ -24,6 +24,7 @@ from app.models import (
     Source,
 )
 from app.repositories import analytics as an
+from app.repositories import stories as st
 from app.repositories.articles import ArticleFilters, get_article, list_articles
 from app.schemas.api import (
     AISearchRequest,
@@ -43,6 +44,9 @@ from app.schemas.api import (
     RunErrorOut,
     RunOut,
     SourceOut,
+    StoryAnalysisOut,
+    StoryListItem,
+    StoryTimeline,
     WatchTermOut,
 )
 from app.services.ai_search import answer_question
@@ -118,7 +122,78 @@ async def dashboard(session: Session) -> DashboardOut:
         categories=await an.counts_by(session, ArticleAnalysis.category, week, join_analysis=True),
         recent_articles=recent,
         latest_run=await an.latest_run(session),
+        trending_stories=await st.trending_stories(session, limit=5),
     )
+
+
+# ---------------------------------------------------------------- stories
+StoryId = Annotated[int, Path(ge=1, le=2**31 - 1)]
+
+
+@router.get("/stories", response_model=Page[StoryListItem], tags=["stories"])
+async def stories(
+    session: Session,
+    page: PageNum = 1,
+    page_size: PageSize = 20,
+    q: Annotated[str | None, Query(max_length=200, description="Search member headlines")] = None,
+    category: Category | None = None,
+    status: Literal["developing", "stable", "ended"] | None = None,
+    multi_source: Annotated[
+        bool, Query(description="Only stories covered by two or more publishers")
+    ] = True,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    sort: Literal["latest", "coverage", "trending"] = "latest",
+):
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(422, "date_from must be before date_to")
+    parsed = parse_query(q) if q else None
+    if q and not (parsed and parsed.tsquery):
+        return page_of([], 0, page, page_size)
+    filters = st.StoryFilters(
+        q=parsed.tsquery if parsed else None,
+        raw_q=" ".join(parsed.terms) if parsed else None,
+        category=category,
+        status=status,
+        multi_source=multi_source,
+        date_from=_day_start(date_from),
+        date_to=_day_end(date_to),
+    )
+    items, total = await st.list_stories(session, filters, sort, page, page_size)
+    return page_of(items, total, page, page_size)
+
+
+@router.get("/stories/{story_id}", response_model=StoryListItem, tags=["stories"])
+async def story_detail(story_id: StoryId, session: Session):
+    story = await st.get_story(session, story_id)
+    if story is None or story.article_count < st.MIN_ARTICLES:
+        raise HTTPException(404, "Story not found")
+    return story
+
+
+@router.get("/stories/{story_id}/articles", response_model=list[ArticleOut], tags=["stories"])
+async def story_articles(story_id: StoryId, session: Session):
+    story = await st.get_story(session, story_id)
+    if story is None or story.article_count < st.MIN_ARTICLES:
+        raise HTTPException(404, "Story not found")
+    items, _ = await list_articles(session, ArticleFilters(story_id=story_id), "newest", 1, 100)
+    return items
+
+
+@router.get("/stories/{story_id}/timeline", response_model=StoryTimeline, tags=["stories"])
+async def story_timeline(story_id: StoryId, session: Session):
+    timeline = await st.story_timeline(session, story_id)
+    if timeline is None or len(timeline.entries) < st.MIN_ARTICLES:
+        raise HTTPException(404, "Story not found")
+    return timeline
+
+
+@router.get("/stories/{story_id}/analysis", response_model=StoryAnalysisOut, tags=["stories"])
+async def story_analysis(story_id: StoryId, session: Session):
+    analysis = await st.story_analysis(session, story_id)
+    if analysis is None:
+        raise HTTPException(404, "No AI analysis for this story yet")
+    return analysis
 
 
 # ---------------------------------------------------------------- articles

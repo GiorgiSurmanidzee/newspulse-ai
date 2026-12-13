@@ -101,12 +101,21 @@ export function StatusBadge({ status }: { status: string }) {
  * Labels a block of text by who wrote it, placed directly above that text: the local LLM
  * (purple, with the model name on hover/focus) or the publisher.
  */
-export function SummaryLabel({ method, modelVersion }: { method: SummaryMethod | string; modelVersion?: string | null }) {
+export function SummaryLabel({
+  method,
+  modelVersion,
+  subject,
+}: {
+  method: SummaryMethod | string
+  modelVersion?: string | null
+  /** What the summary is about; makes the trigger's accessible name unique in a list. */
+  subject?: string
+}) {
   if (method === 'llm') {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <button type="button" className="inline-flex cursor-help items-center gap-1 rounded-sm text-xs font-medium text-ai">
+          <button type="button" aria-label={subject ? `${t('AI summary')}: ${subject}` : undefined} className="inline-flex cursor-help items-center gap-1 rounded-sm text-xs font-medium text-ai">
             <Bot className="size-3.5" aria-hidden="true" /> {t('AI summary')}
           </button>
         </TooltipTrigger>

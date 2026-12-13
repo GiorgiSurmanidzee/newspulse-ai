@@ -111,3 +111,45 @@ class GroundedAnswer(BaseModel):
 class ReportSummary(BaseModel):
     overview: str = Field(min_length=20, max_length=1500)
     developments: list[str] = Field(min_length=1, max_length=6)
+
+
+class CoverageDifference(BaseModel):
+    aspect: str = Field(min_length=2, max_length=80)
+    detail: str = Field(min_length=10, max_length=450)
+
+
+class StoryAnalysisOutput(BaseModel):
+    """Multi-source story analysis. Every claim carries inline [n] source numbers;
+    `app.services.story_analysis` then checks citations and factual grounding."""
+
+    title: str = Field(min_length=5, max_length=160)
+    overview: str = Field(min_length=30, max_length=1400)
+    key_developments: list[str] = Field(default_factory=list, max_length=5)
+    main_topics: list[str] = Field(default_factory=list, max_length=5)
+    key_facts: list[str] = Field(default_factory=list, max_length=5)
+    coverage_differences: list[CoverageDifference] = Field(default_factory=list, max_length=4)
+    conflicts: list[str] = Field(default_factory=list, max_length=3)
+    uncertain: list[str] = Field(default_factory=list, max_length=3)
+    latest_development: str | None = Field(default=None, max_length=450)
+
+    @field_validator("title", "overview", "latest_development")
+    @classmethod
+    def _no_links(cls, v: str | None) -> str | None:
+        return _URL.sub("", v).strip() if v else v
+
+    @field_validator("overview")
+    @classmethod
+    def _complete(cls, v: str) -> str:
+        if v.count("„") > v.count("“") or v.endswith(("„", "“", "«", "(")):
+            raise ValueError("overview is truncated (unbalanced quotation)")
+        return v
+
+    @field_validator("main_topics")
+    @classmethod
+    def _topics(cls, v: list[str]) -> list[str]:
+        out: dict[str, str] = {}
+        for t in v:
+            t = t.strip().strip("#.,;:\"'")
+            if 1 < len(t) <= 40:
+                out.setdefault(t.casefold(), t)
+        return list(out.values())

@@ -3,6 +3,7 @@ from app.models.entities import (
     EMBEDDING_DIM,
     Article,
     ArticleAnalysis,
+    ArticleClusterVector,
     ArticleKeywordMatch,
     CollectionError,
     CollectionRun,
@@ -12,12 +13,16 @@ from app.models.entities import (
     ProcessingStatus,
     RunStatus,
     Source,
+    Story,
+    StoryAnalysis,
+    StoryArticle,
 )
 
 __all__ = [
     "EMBEDDING_DIM",
     "Article",
     "ArticleAnalysis",
+    "ArticleClusterVector",
     "ArticleKeywordMatch",
     "Base",
     "CollectionError",
@@ -28,4 +33,7 @@ __all__ = [
     "ProcessingStatus",
     "RunStatus",
     "Source",
+    "Story",
+    "StoryAnalysis",
+    "StoryArticle",
 ]

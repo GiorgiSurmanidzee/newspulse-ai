@@ -8,6 +8,7 @@ import { BarList, ChartCard, SentimentBar, SentimentLegend, VolumeChart } from '
 import { PageHeader } from '@/components/layout'
 import { EmptyBlock, LoadingBlock, QueryState } from '@/components/query-state'
 import { StatTile, type Tone } from '@/components/stat-tile'
+import { StoryListRow } from '@/components/story'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { api } from '@/lib/api'
@@ -165,6 +166,8 @@ function DashboardView({ d }: { d: Dashboard }) {
         </ChartCard>
       </div>
 
+      <TrendingStories d={d} />
+
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="min-w-0 lg:col-span-2" aria-labelledby="recent-heading">
           <div className="mb-3 flex items-center justify-between">
@@ -216,6 +219,44 @@ function DashboardView({ d }: { d: Dashboard }) {
         </Card>
       </div>
     </div>
+  )
+}
+
+/** Stories with the most coverage in the last 24 hours (rule-based ranking). */
+function TrendingStories({ d }: { d: Dashboard }) {
+  const stories = d.trending_stories ?? []
+  return (
+    <section aria-labelledby="trending-stories-heading">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h2 id="trending-stories-heading" className="text-section">
+            {t('Trending stories')}
+          </h2>
+          <RuleBadge>{t('Ranked by rules')}</RuleBadge>
+        </div>
+        <Link to="/stories?sort=trending" className="text-sm font-medium text-primary hover:underline">
+          {t('All stories')}
+        </Link>
+      </div>
+      <Card className="py-4">
+        <CardContent className="px-5">
+          {stories.length ? (
+            <ul className="grid gap-3 md:grid-cols-2">
+              {stories.map((s) => (
+                <StoryListRow key={s.id} story={s} className="min-w-0 rounded-lg border px-4 py-3" />
+              ))}
+            </ul>
+          ) : (
+            <p className="py-4 text-center text-sm text-muted-foreground">
+              {t('No story has new coverage from several articles in the last 24 hours.')}
+            </p>
+          )}
+          <p className="mt-3 border-t border-divider pt-3 text-meta">
+            {t('Events covered by several articles in the last 24 hours; more publishers rank higher.')}
+          </p>
+        </CardContent>
+      </Card>
+    </section>
   )
 }
 

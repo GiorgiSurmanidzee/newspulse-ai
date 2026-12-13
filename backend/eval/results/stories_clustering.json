@@ -1,0 +1,2064 @@
+{
+  "generated_at": "2026-12-13T08:19:34+00:00",
+  "dataset": {
+    "tune": {
+      "articles": 182,
+      "events_with_2plus_articles": 25,
+      "multi_publisher_events": 2,
+      "cross_language_events": 18,
+      "same_story_pairs": 170
+    },
+    "test": {
+      "articles": 202,
+      "events_with_2plus_articles": 24,
+      "multi_publisher_events": 3,
+      "cross_language_events": 15,
+      "same_story_pairs": 191
+    }
+  },
+  "selection": "per configuration: best pairwise F1 on the tune split, preferring the strictest drift guards among settings within 0.01 F1 of it; configuration: best tune F1",
+  "grid": "full",
+  "chosen": "e5/title+excerpt/query/centered",
+  "results": [
+    {
+      "config": "minilm/title+excerpt",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "text": "title+excerpt",
+      "prefix": null,
+      "centered_by_language": false,
+      "params": {
+        "threshold": 0.75,
+        "cos_floor": 0.6,
+        "anchor_floor": 0.3,
+        "lexical_weight": 0.8,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.451,
+          "recall": 0.435,
+          "f1": 0.443,
+          "tp": 74,
+          "fp": 90,
+          "fn": 96
+        },
+        "cross_publisher": {
+          "precision": 0.267,
+          "recall": 0.8,
+          "f1": 0.4,
+          "tp": 4,
+          "fp": 11,
+          "fn": 1
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.358,
+          "f1": 0.527,
+          "tp": 24,
+          "fp": 0,
+          "fn": 43
+        },
+        "bcubed": {
+          "precision": 0.891,
+          "recall": 0.859,
+          "f1": 0.875
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.516,
+          "recall": 0.581,
+          "f1": 0.547,
+          "tp": 111,
+          "fp": 104,
+          "fn": 80
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 0.73,
+          "f1": 0.844,
+          "tp": 46,
+          "fp": 0,
+          "fn": 17
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.424,
+          "f1": 0.596,
+          "tp": 14,
+          "fp": 0,
+          "fn": 19
+        },
+        "bcubed": {
+          "precision": 0.877,
+          "recall": 0.897,
+          "f1": 0.887
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/en/article/151521-nikoloz-khatiashvili-the-cis-proposal-is-another-trap-that-russia-could-set-for-georgia-in-order-to-permanently-shut-the-door-on-western-integration-any-concession-to-moscow-means-we-will-have-to-make-more-concessions-in-the-future"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151506-levan-kirvalidzes-lawyer-compensation-has-been-paid-to-everyone-who-transferred-money-during-a-specific-period-the-process-of-gathering-information-is-ongoing-to-establish-the-total-number-of-victims-and-the-overall-amount-of-damages",
+            "https://interpressnews.ge/en/article/151515-lawyer-according-to-the-bank-statements-included-in-the-case-materials-concerning-levan-kirvalidze-the-transferred-funds-were-refunded-to-135-people-the-investigation-does-not-establish-any-involvement-of-any-other-individuals-or-any-form-of-participation-by-tv-pirveli-in-the-case"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887288-zhurnalisturi-etikis-kartia-kartul-ocnebas-moucodebs-gaicvios-reklamis-shesaxeb-kanonshi-dagegmili-cvlilebebi-romlebic-martivad-ikitxeba-rogorc-shuriszieba-damoukidebel-mediaze-propagandistuli-televiziebis-dasankcirebis-gamo"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887312-generaluri-prokurori-giorgi-gvarakize-qirgizetis-respublikis-sagangebo-da-sruluplebian-elchs-maksat-mamitkanovs-shexvda"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887335-giorgi-antaze-ruseti-arasodes-qopila-saxelmcipo-romelsac-dautmob-da-tavze-xels-gadagisvams-moskovi-sakartvelos-mimart-sul-civsisxlianad-mokmedebda-rac-sheexeba-axal-kanonebs-ocnebas-zgvari-akvs-cashlili-saparlamento-punkcia-pikciaa"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887337-levan-sanikize-tornike-rizhvaze-clebi-martavda-acharas-txa-da-gigos-codnit-da-axla-gadacqvita-rom-codnaa-sachiro-schirdeba-londonis-skolashi-scavla-aba-ar-schirdeba-is-rom-tkvas-rac-satkmeli-akvs-albat-ar-acocxleben"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/en/article/151534-giorgi-sharashidze-following-the-forced-distribution-of-funds-businesses-might-no-longer-have-a-budget-left-to-for-example-take-ads-to-tv-company-palitra-this-means-that-televisions-that-shape-a-serious-atmosphere-will-find-themselves-under-very-serious-pressure"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi",
+            "https://interpressnews.ge/en/article/151541-mariam-lashkhi-asking-a-child-whether-they-are-hungry-or-not-does-not-mean-they-are-starving-free-school-meals-sounds-very-good-at-first-glance-sounds-populist-but-it-requires-proper-calculations"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ]
+        ],
+        "merged_total": 104,
+        "missed_total": 80
+      }
+    },
+    {
+      "config": "minilm/title+excerpt/centered",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "text": "title+excerpt",
+      "prefix": null,
+      "centered_by_language": true,
+      "params": {
+        "threshold": 0.65,
+        "cos_floor": 0.4,
+        "anchor_floor": 0.3,
+        "lexical_weight": 0.8,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.444,
+          "tp": 68,
+          "fp": 68,
+          "fn": 102
+        },
+        "cross_publisher": {
+          "precision": 0.333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "tp": 5,
+          "fp": 10,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.373,
+          "f1": 0.543,
+          "tp": 25,
+          "fp": 0,
+          "fn": 42
+        },
+        "bcubed": {
+          "precision": 0.892,
+          "recall": 0.849,
+          "f1": 0.87
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.478,
+          "recall": 0.518,
+          "f1": 0.497,
+          "tp": 99,
+          "fp": 108,
+          "fn": 92
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 0.619,
+          "f1": 0.765,
+          "tp": 39,
+          "fp": 0,
+          "fn": 24
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.424,
+          "f1": 0.596,
+          "tp": 14,
+          "fp": 0,
+          "fn": 19
+        },
+        "bcubed": {
+          "precision": 0.857,
+          "recall": 0.886,
+          "f1": 0.871
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country",
+            "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/en/article/151521-nikoloz-khatiashvili-the-cis-proposal-is-another-trap-that-russia-could-set-for-georgia-in-order-to-permanently-shut-the-door-on-western-integration-any-concession-to-moscow-means-we-will-have-to-make-more-concessions-in-the-future"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151506-levan-kirvalidzes-lawyer-compensation-has-been-paid-to-everyone-who-transferred-money-during-a-specific-period-the-process-of-gathering-information-is-ongoing-to-establish-the-total-number-of-victims-and-the-overall-amount-of-damages",
+            "https://interpressnews.ge/en/article/151515-lawyer-according-to-the-bank-statements-included-in-the-case-materials-concerning-levan-kirvalidze-the-transferred-funds-were-refunded-to-135-people-the-investigation-does-not-establish-any-involvement-of-any-other-individuals-or-any-form-of-participation-by-tv-pirveli-in-the-case"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887288-zhurnalisturi-etikis-kartia-kartul-ocnebas-moucodebs-gaicvios-reklamis-shesaxeb-kanonshi-dagegmili-cvlilebebi-romlebic-martivad-ikitxeba-rogorc-shuriszieba-damoukidebel-mediaze-propagandistuli-televiziebis-dasankcirebis-gamo"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887312-generaluri-prokurori-giorgi-gvarakize-qirgizetis-respublikis-sagangebo-da-sruluplebian-elchs-maksat-mamitkanovs-shexvda"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/en/article/151534-giorgi-sharashidze-following-the-forced-distribution-of-funds-businesses-might-no-longer-have-a-budget-left-to-for-example-take-ads-to-tv-company-palitra-this-means-that-televisions-that-shape-a-serious-atmosphere-will-find-themselves-under-very-serious-pressure"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi",
+            "https://interpressnews.ge/en/article/151541-mariam-lashkhi-asking-a-child-whether-they-are-hungry-or-not-does-not-mean-they-are-starving-free-school-meals-sounds-very-good-at-first-glance-sounds-populist-but-it-requires-proper-calculations"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ]
+        ],
+        "merged_total": 108,
+        "missed_total": 92
+      }
+    },
+    {
+      "config": "minilm/title",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "text": "title",
+      "prefix": null,
+      "centered_by_language": false,
+      "params": {
+        "threshold": 0.675,
+        "cos_floor": 0.5,
+        "anchor_floor": 0.3,
+        "lexical_weight": 0.8,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.537,
+          "recall": 0.388,
+          "f1": 0.451,
+          "tp": 66,
+          "fp": 57,
+          "fn": 104
+        },
+        "cross_publisher": {
+          "precision": 0.417,
+          "recall": 1.0,
+          "f1": 0.588,
+          "tp": 5,
+          "fp": 7,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 0.839,
+          "recall": 0.388,
+          "f1": 0.531,
+          "tp": 26,
+          "fp": 5,
+          "fn": 41
+        },
+        "bcubed": {
+          "precision": 0.849,
+          "recall": 0.869,
+          "f1": 0.859
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.338,
+          "recall": 0.387,
+          "f1": 0.361,
+          "tp": 74,
+          "fp": 145,
+          "fn": 117
+        },
+        "cross_publisher": {
+          "precision": 0.957,
+          "recall": 0.349,
+          "f1": 0.512,
+          "tp": 22,
+          "fp": 1,
+          "fn": 41
+        },
+        "cross_language": {
+          "precision": 0.487,
+          "recall": 0.576,
+          "f1": 0.528,
+          "tp": 19,
+          "fp": 20,
+          "fn": 14
+        },
+        "bcubed": {
+          "precision": 0.79,
+          "recall": 0.886,
+          "f1": 0.835
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country",
+            "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151499-nika-simonishvili-creating-a-flawed-electoral-system-banning-political-parties-and-removing-vladimir-khuchua-are-all-steps-aimed-at-the-next-elections-summoning-the-lawyer-of-tv-pirveli-for-questioning-is-tantamount-to-summoning-a-priest-and-demanding-that-he-reveal-the-secrets-of-confession"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151499-nika-simonishvili-creating-a-flawed-electoral-system-banning-political-parties-and-removing-vladimir-khuchua-are-all-steps-aimed-at-the-next-elections-summoning-the-lawyer-of-tv-pirveli-for-questioning-is-tantamount-to-summoning-a-priest-and-demanding-that-he-reveal-the-secrets-of-confession"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151499-nika-simonishvili-creating-a-flawed-electoral-system-banning-political-parties-and-removing-vladimir-khuchua-are-all-steps-aimed-at-the-next-elections-summoning-the-lawyer-of-tv-pirveli-for-questioning-is-tantamount-to-summoning-a-priest-and-demanding-that-he-reveal-the-secrets-of-confession"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me",
+            "https://interpressnews.ge/en/article/151499-nika-simonishvili-creating-a-flawed-electoral-system-banning-political-parties-and-removing-vladimir-khuchua-are-all-steps-aimed-at-the-next-elections-summoning-the-lawyer-of-tv-pirveli-for-questioning-is-tantamount-to-summoning-a-priest-and-demanding-that-he-reveal-the-secrets-of-confession"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/en/article/151534-giorgi-sharashidze-following-the-forced-distribution-of-funds-businesses-might-no-longer-have-a-budget-left-to-for-example-take-ads-to-tv-company-palitra-this-means-that-televisions-that-shape-a-serious-atmosphere-will-find-themselves-under-very-serious-pressure"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ]
+        ],
+        "merged_total": 145,
+        "missed_total": 117
+      }
+    },
+    {
+      "config": "minilm/title/centered",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "text": "title",
+      "prefix": null,
+      "centered_by_language": true,
+      "params": {
+        "threshold": 0.55,
+        "cos_floor": 0.4,
+        "anchor_floor": 0.3,
+        "lexical_weight": 0.4,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.584,
+          "recall": 0.306,
+          "f1": 0.402,
+          "tp": 52,
+          "fp": 37,
+          "fn": 118
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 0.926,
+          "recall": 0.373,
+          "f1": 0.532,
+          "tp": 25,
+          "fp": 2,
+          "fn": 42
+        },
+        "bcubed": {
+          "precision": 0.889,
+          "recall": 0.848,
+          "f1": 0.868
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.368,
+          "recall": 0.335,
+          "f1": 0.351,
+          "tp": 64,
+          "fp": 110,
+          "fn": 127
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 0.238,
+          "f1": 0.385,
+          "tp": 15,
+          "fp": 0,
+          "fn": 48
+        },
+        "cross_language": {
+          "precision": 0.552,
+          "recall": 0.485,
+          "f1": 0.516,
+          "tp": 16,
+          "fp": 13,
+          "fn": 17
+        },
+        "bcubed": {
+          "precision": 0.812,
+          "recall": 0.881,
+          "f1": 0.845
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country",
+            "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151491-results-of-the-investment-portfolios-of-the-pension-fund-of-georgia-for-the-month-of-november-2026",
+            "https://interpressnews.ge/en/article/151551-the-pension-fund-of-georgia-publishes-a-new-blog-your-guide-to-the-procedures-for-receiving-and-assigning-a-funded-pension"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/en/article/151514-marat-kambolov-cooperation-between-south-ossetia-and-georgia-is-impossible-without-recognition-of-independence-russia-is-our-strategic-partner-and-guarantor-of-security"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/en/article/151521-nikoloz-khatiashvili-the-cis-proposal-is-another-trap-that-russia-could-set-for-georgia-in-order-to-permanently-shut-the-door-on-western-integration-any-concession-to-moscow-means-we-will-have-to-make-more-concessions-in-the-future"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/ka/article/887335-giorgi-antaze-ruseti-arasodes-qopila-saxelmcipo-romelsac-dautmob-da-tavze-xels-gadagisvams-moskovi-sakartvelos-mimart-sul-civsisxlianad-mokmedebda-rac-sheexeba-axal-kanonebs-ocnebas-zgvari-akvs-cashlili-saparlamento-punkcia-pikciaa"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/ka/article/887357-giorgi-melashvili-ruseti-ar-tvlis-rom-okupacia-soxumsa-da-cxinvalshi-misi-saelchoebi-man-unda-gamoascoros-es-barieri-sakartvelom-unda-gadalaxos-okupaciis-pirobebshi-normalizacias-gvtavazoben-dst-shi-dabruneba-ki-am-realobas-de-pakto-legitimacias-mianichebda"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/ka/article/887396-shalva-papuashvili-chveni-mocodeba-rusetisadmi-kvlav-rcheba-rom-agiaros-teritoriuli-mtlianoba-da-am-barieris-moxsnis-shemdeg-agar-ikneba-dabrkoleba-ar-vici-dialogi-ras-shematebs-an-moaklebs-magram-amis-gadacqveta-rusets-martivad-sheuzlia"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/en/article/151567-shalva-papuashvili-our-appeal-to-russia-remains-that-it-recognize-territorial-integrity-and-once-this-barrier-is-removed-there-will-be-no-other-obstacle-i-dont-know-what-dialogue-will-add-or-take-away-but-russia-can-easily-decide-this"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151506-levan-kirvalidzes-lawyer-compensation-has-been-paid-to-everyone-who-transferred-money-during-a-specific-period-the-process-of-gathering-information-is-ongoing-to-establish-the-total-number-of-victims-and-the-overall-amount-of-damages",
+            "https://interpressnews.ge/en/article/151515-lawyer-according-to-the-bank-statements-included-in-the-case-materials-concerning-levan-kirvalidze-the-transferred-funds-were-refunded-to-135-people-the-investigation-does-not-establish-any-involvement-of-any-other-individuals-or-any-form-of-participation-by-tv-pirveli-in-the-case"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/en/article/151534-giorgi-sharashidze-following-the-forced-distribution-of-funds-businesses-might-no-longer-have-a-budget-left-to-for-example-take-ads-to-tv-company-palitra-this-means-that-televisions-that-shape-a-serious-atmosphere-will-find-themselves-under-very-serious-pressure"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ]
+        ],
+        "merged_total": 110,
+        "missed_total": 127
+      }
+    },
+    {
+      "config": "e5/title+excerpt/passage",
+      "model": "intfloat/multilingual-e5-small",
+      "text": "title+excerpt",
+      "prefix": "passage",
+      "centered_by_language": false,
+      "params": {
+        "threshold": 0.975,
+        "cos_floor": 0.8,
+        "anchor_floor": 0.75,
+        "lexical_weight": 0.8,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.383,
+          "recall": 0.347,
+          "f1": 0.364,
+          "tp": 59,
+          "fp": 95,
+          "fn": 111
+        },
+        "cross_publisher": {
+          "precision": 0.167,
+          "recall": 0.6,
+          "f1": 0.261,
+          "tp": 3,
+          "fp": 15,
+          "fn": 2
+        },
+        "cross_language": {
+          "precision": 0.562,
+          "recall": 0.134,
+          "f1": 0.217,
+          "tp": 9,
+          "fp": 7,
+          "fn": 58
+        },
+        "bcubed": {
+          "precision": 0.835,
+          "recall": 0.825,
+          "f1": 0.83
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.868,
+          "recall": 0.932,
+          "f1": 0.899,
+          "tp": 178,
+          "fp": 27,
+          "fn": 13
+        },
+        "cross_publisher": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.947,
+          "tp": 63,
+          "fp": 7,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.697,
+          "f1": 0.821,
+          "tp": 23,
+          "fp": 0,
+          "fn": 10
+        },
+        "bcubed": {
+          "precision": 0.894,
+          "recall": 0.939,
+          "f1": 0.916
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151491-results-of-the-investment-portfolios-of-the-pension-fund-of-georgia-for-the-month-of-november-2026",
+            "https://geostat.ge/en/single-news/3924"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151494-kakha-kaladze-when-you-walk-along-rustaveli-avenue-you-will-no-longer-be-able-to-see-most-of-the-work-that-has-been-carried-out-as-it-is-underground-however-this-is-infrastructure-that-should-serve-our-city-for-decades-to-come",
+            "https://interpressnews.ge/en/article/151495-kakha-kaladze-the-stone-ram-sculpture-is-being-kept-in-a-municipal-warehouse-whether-it-should-be-returned-to-rustaveli-avenue-should-be-decided-by-experts-in-the-field"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151508-levan-kirvalidze-has-been-remanded-in-custody-as-a-preventive-measure-according-to-the-prosecution-there-are-127-victims-in-the-case",
+            "https://interpressnews.ge/en/article/151515-lawyer-according-to-the-bank-statements-included-in-the-case-materials-concerning-levan-kirvalidze-the-transferred-funds-were-refunded-to-135-people-the-investigation-does-not-establish-any-involvement-of-any-other-individuals-or-any-form-of-participation-by-tv-pirveli-in-the-case"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887270-mariam-lashxi-ert-ert-skolashi-klasshi-qvelas-ecva-porma-mxolod-erti-iqo-visac-ar-ecva-vkitxe-ratom-da-mipasuxa-me-zalian-momcons-da-minda-magram-deda-ar-macmevso-es-aris-klasikuri-machvenebeli-rogor-mokmedebs-mshobeli-sakutari-vicro-interesebis-gamo",
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887314-religiis-saagentos-delegaciam-dazvervis-memkvidreobis-centri-moinaxula",
+            "https://interpressnews.ge/ka/article/887385-ierusalimis-patriarkma-religiis-saagentosa-da-sakartvelos-martlmadidebeli-eklesiis-delegaciebi-miigo"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887321-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba",
+            "https://interpressnews.ge/ka/article/887408-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-kselshi-arsebuli-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887328-saavtomobilo-gzebis-departamenti-gzebze-arsebul-vitarebasa-da-mozraobis-shezgudvebtan-dakavshirebit-inpormacias-avrcelebs",
+            "https://interpressnews.ge/ka/article/887377-gzebis-departamenti-uxvi-nalekis-intensiuri-tovis-da-dabali-temperaturis-gamo-gzebis-calkeul-monakvetebze-shezgudvebia"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh",
+            "https://interpressnews.ge/en/article/151534-giorgi-sharashidze-following-the-forced-distribution-of-funds-businesses-might-no-longer-have-a-budget-left-to-for-example-take-ads-to-tv-company-palitra-this-means-that-televisions-that-shape-a-serious-atmosphere-will-find-themselves-under-very-serious-pressure"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887286-eipiem-terminals-poti-shua-derepnis-zrda-portebis-rkinigzisa-da-sazgvao-xazebis-ertobliv-mushaobazea-damokidebuli",
+            "https://interpressnews.ge/en/article/151538-apm-terminals-poti-middle-corridor-growth-depends-on-ports-rail-shipping-working-together"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi",
+            "https://interpressnews.ge/en/article/151541-mariam-lashkhi-asking-a-child-whether-they-are-hungry-or-not-does-not-mean-they-are-starving-free-school-meals-sounds-very-good-at-first-glance-sounds-populist-but-it-requires-proper-calculations"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887300-irakli-kobaxize-sakartveloshi-otxi-omis-gadatana-mogvicia-da-kargad-gvesmis-mshvidobis-realuri-pasi-scored-amitom-qvelapers-vaketebt-kveqanashi-mshvidobis-shesanarchuneblad-qvela-mtavrobam-qvelaperi-unda-gaaketos-omis-tavidan-asacileblad",
+            "https://interpressnews.ge/en/article/151546-irakli-kobakhidze-we-had-to-endure-four-wars-in-georgia-and-understand-the-real-price-of-peace-well-that-is-precisely-why-we-are-doing-everything-to-maintain-peace-in-the-country-every-government-must-do-everything-to-prevent-war"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887361-imeretis-municipalitetebshi-gzis-gacmenditi-samushaoebi-grzeldeba-mosaxleobis-nacili-kvlav-elektroenergiis-gareshea-darchenili",
+            "https://interpressnews.ge/en/article/151552-road-clearing-works-continue-in-imereti-municipalities-part-of-the-population-remains-without-electricity"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887396-shalva-papuashvili-chveni-mocodeba-rusetisadmi-kvlav-rcheba-rom-agiaros-teritoriuli-mtlianoba-da-am-barieris-moxsnis-shemdeg-agar-ikneba-dabrkoleba-ar-vici-dialogi-ras-shematebs-an-moaklebs-magram-amis-gadacqveta-rusets-martivad-sheuzlia",
+            "https://interpressnews.ge/en/article/151567-shalva-papuashvili-our-appeal-to-russia-remains-that-it-recognize-territorial-integrity-and-once-this-barrier-is-removed-there-will-be-no-other-obstacle-i-dont-know-what-dialogue-will-add-or-take-away-but-russia-can-easily-decide-this"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887435-gedevan-popxaze-specsamsaxurebi-mushaoben-qvela-partiashi-shegzavnilia-agentura-mtavari-amocanaa-gazapxulze-ertiani-prontit-gamovidet-grigol-vashazis-gancxadebebi-ki-mavnebluria-rasac-ocneba-iqenebs-rom-minsks-eaxlos-vasaluri-pirobebit",
+            "https://interpressnews.ge/en/article/151570-gedevan-popkhadze-intelligence-services-are-at-work-agents-have-been-planted-in-every-party-and-the-main-task-is-to-take-a-united-front-in-the-spring-grigol-vashadzes-statements-are-harmful-and-georgian-dream-is-using-them-as-a-pretext-to-approach-minsk-under-vassal-like-conditions"
+          ]
+        ],
+        "merged_total": 27,
+        "missed_total": 13
+      }
+    },
+    {
+      "config": "e5/title+excerpt/passage/centered",
+      "model": "intfloat/multilingual-e5-small",
+      "text": "title+excerpt",
+      "prefix": "passage",
+      "centered_by_language": true,
+      "params": {
+        "threshold": 0.45,
+        "cos_floor": 0.3,
+        "anchor_floor": 0.3,
+        "lexical_weight": 0.8,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.767,
+          "recall": 0.406,
+          "f1": 0.531,
+          "tp": 69,
+          "fp": 21,
+          "fn": 101
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 0.964,
+          "recall": 0.403,
+          "f1": 0.568,
+          "tp": 27,
+          "fp": 1,
+          "fn": 40
+        },
+        "bcubed": {
+          "precision": 0.903,
+          "recall": 0.882,
+          "f1": 0.892
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.712,
+          "recall": 0.738,
+          "f1": 0.725,
+          "tp": 141,
+          "fp": 57,
+          "fn": 50
+        },
+        "cross_publisher": {
+          "precision": 0.914,
+          "recall": 0.841,
+          "f1": 0.876,
+          "tp": 53,
+          "fp": 5,
+          "fn": 10
+        },
+        "cross_language": {
+          "precision": 0.909,
+          "recall": 0.606,
+          "f1": 0.727,
+          "tp": 20,
+          "fp": 2,
+          "fn": 13
+        },
+        "bcubed": {
+          "precision": 0.815,
+          "recall": 0.927,
+          "f1": 0.867
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3914",
+            "https://geostat.ge/en/single-news/3918"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3914",
+            "https://geostat.ge/en/single-news/3921"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3918",
+            "https://geostat.ge/en/single-news/3921"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country",
+            "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151487-cis-executive-secretary-general-we-are-interested-in-georgia-returning-to-the-framework-of-cis-cooperation",
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151487-cis-executive-secretary-general-we-are-interested-in-georgia-returning-to-the-framework-of-cis-cooperation",
+            "https://interpressnews.ge/en/article/151521-nikoloz-khatiashvili-the-cis-proposal-is-another-trap-that-russia-could-set-for-georgia-in-order-to-permanently-shut-the-door-on-western-integration-any-concession-to-moscow-means-we-will-have-to-make-more-concessions-in-the-future"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151490-lasha-parulava-with-the-rehabilitation-of-rustaveli-avenue-kaladze-has-erected-a-monument-to-corruption-under-his-own-rule-we-must-change-this-reality-together-on-december-12-at-1900-near-the-philharmonic-hall-let-the-corrupt-and-fraudulent-mayor-resign",
+            "https://interpressnews.ge/en/article/151495-kakha-kaladze-the-stone-ram-sculpture-is-being-kept-in-a-municipal-warehouse-whether-it-should-be-returned-to-rustaveli-avenue-should-be-decided-by-experts-in-the-field"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151495-kakha-kaladze-the-stone-ram-sculpture-is-being-kept-in-a-municipal-warehouse-whether-it-should-be-returned-to-rustaveli-avenue-should-be-decided-by-experts-in-the-field",
+            "https://interpressnews.ge/en/article/151519-lasha-parulava-kakha-kaladze-has-erected-a-monument-to-corrupt-governance-on-rustaveli-and-tells-us-that-tbilisi-will-be-a-city-of-traditions-perhaps-he-meant-thieves-in-law-traditions"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis",
+            "https://interpressnews.ge/en/article/151521-nikoloz-khatiashvili-the-cis-proposal-is-another-trap-that-russia-could-set-for-georgia-in-order-to-permanently-shut-the-door-on-western-integration-any-concession-to-moscow-means-we-will-have-to-make-more-concessions-in-the-future"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151508-levan-kirvalidze-has-been-remanded-in-custody-as-a-preventive-measure-according-to-the-prosecution-there-are-127-victims-in-the-case",
+            "https://interpressnews.ge/en/article/151515-lawyer-according-to-the-bank-statements-included-in-the-case-materials-concerning-levan-kirvalidze-the-transferred-funds-were-refunded-to-135-people-the-investigation-does-not-establish-any-involvement-of-any-other-individuals-or-any-form-of-participation-by-tv-pirveli-in-the-case"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887300-irakli-kobaxize-sakartveloshi-otxi-omis-gadatana-mogvicia-da-kargad-gvesmis-mshvidobis-realuri-pasi-scored-amitom-qvelapers-vaketebt-kveqanashi-mshvidobis-shesanarchuneblad-qvela-mtavrobam-qvelaperi-unda-gaaketos-omis-tavidan-asacileblad",
+            "https://interpressnews.ge/en/article/151546-irakli-kobakhidze-we-had-to-endure-four-wars-in-georgia-and-understand-the-real-price-of-peace-well-that-is-precisely-why-we-are-doing-everything-to-maintain-peace-in-the-country-every-government-must-do-everything-to-prevent-war"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ]
+        ],
+        "merged_total": 57,
+        "missed_total": 50
+      }
+    },
+    {
+      "config": "e5/title+excerpt/query",
+      "model": "intfloat/multilingual-e5-small",
+      "text": "title+excerpt",
+      "prefix": "query",
+      "centered_by_language": false,
+      "params": {
+        "threshold": 0.925,
+        "cos_floor": 0.8,
+        "anchor_floor": 0.75,
+        "lexical_weight": 0.2,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.882,
+          "recall": 0.353,
+          "f1": 0.504,
+          "tp": 60,
+          "fp": 8,
+          "fn": 110
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tp": 3,
+          "fp": 0,
+          "fn": 2
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.164,
+          "f1": 0.282,
+          "tp": 11,
+          "fp": 0,
+          "fn": 56
+        },
+        "bcubed": {
+          "precision": 0.962,
+          "recall": 0.826,
+          "f1": 0.889
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.879,
+          "recall": 0.838,
+          "f1": 0.858,
+          "tp": 160,
+          "fp": 22,
+          "fn": 31
+        },
+        "cross_publisher": {
+          "precision": 0.926,
+          "recall": 1.0,
+          "f1": 0.962,
+          "tp": 63,
+          "fp": 5,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.485,
+          "f1": 0.653,
+          "tp": 16,
+          "fp": 0,
+          "fn": 17
+        },
+        "bcubed": {
+          "precision": 0.916,
+          "recall": 0.922,
+          "f1": 0.919
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887270-mariam-lashxi-ert-ert-skolashi-klasshi-qvelas-ecva-porma-mxolod-erti-iqo-visac-ar-ecva-vkitxe-ratom-da-mipasuxa-me-zalian-momcons-da-minda-magram-deda-ar-macmevso-es-aris-klasikuri-machvenebeli-rogor-mokmedebs-mshobeli-sakutari-vicro-interesebis-gamo",
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887314-religiis-saagentos-delegaciam-dazvervis-memkvidreobis-centri-moinaxula",
+            "https://interpressnews.ge/ka/article/887385-ierusalimis-patriarkma-religiis-saagentosa-da-sakartvelos-martlmadidebeli-eklesiis-delegaciebi-miigo"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887314-religiis-saagentos-delegaciam-dazvervis-memkvidreobis-centri-moinaxula",
+            "https://interpressnews.ge/ka/article/887448-sakartvelos-dalegacia-kristes-agdgomis-tazars-ecvia"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887321-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba",
+            "https://interpressnews.ge/ka/article/887408-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-kselshi-arsebuli-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887328-saavtomobilo-gzebis-departamenti-gzebze-arsebul-vitarebasa-da-mozraobis-shezgudvebtan-dakavshirebit-inpormacias-avrcelebs",
+            "https://interpressnews.ge/ka/article/887377-gzebis-departamenti-uxvi-nalekis-intensiuri-tovis-da-dabali-temperaturis-gamo-gzebis-calkeul-monakvetebze-shezgudvebia"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887407-kibertaglitebi-qalbi-aplikaciebit-teleponebze-kontrolis-mopovebas-cdiloben",
+            "https://interpressnews.ge/ka/article/887424-kibertaglitobis-axali-skema-qalbi-aplikaciebit-taglitebi-momxmareblebis-mobilur-teleponebze-cvdomas-cdiloben"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887354-cageri-meles-monakvetze-avtotransportis-mozraoba-akrzalulia",
+            "https://interpressnews.ge/ka/article/887436-gudauriposta-kobis-monakvetze-avtotransportis-mozraoba-akrzalulia"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887385-ierusalimis-patriarkma-religiis-saagentosa-da-sakartvelos-martlmadidebeli-eklesiis-delegaciebi-miigo",
+            "https://interpressnews.ge/ka/article/887448-sakartvelos-dalegacia-kristes-agdgomis-tazars-ecvia"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887416-anonsi-12-dekemberi",
+            "https://interpressnews.ge/ka/article/887460-anonsi-13-dekemberi"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887286-eipiem-terminals-poti-shua-derepnis-zrda-portebis-rkinigzisa-da-sazgvao-xazebis-ertobliv-mushaobazea-damokidebuli",
+            "https://interpressnews.ge/en/article/151538-apm-terminals-poti-middle-corridor-growth-depends-on-ports-rail-shipping-working-together"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi",
+            "https://interpressnews.ge/en/article/151541-mariam-lashkhi-asking-a-child-whether-they-are-hungry-or-not-does-not-mean-they-are-starving-free-school-meals-sounds-very-good-at-first-glance-sounds-populist-but-it-requires-proper-calculations"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887361-imeretis-municipalitetebshi-gzis-gacmenditi-samushaoebi-grzeldeba-mosaxleobis-nacili-kvlav-elektroenergiis-gareshea-darchenili",
+            "https://interpressnews.ge/en/article/151552-road-clearing-works-continue-in-imereti-municipalities-part-of-the-population-remains-without-electricity"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ]
+        ],
+        "merged_total": 22,
+        "missed_total": 31
+      }
+    },
+    {
+      "config": "e5/title+excerpt/query/centered",
+      "model": "intfloat/multilingual-e5-small",
+      "text": "title+excerpt",
+      "prefix": "query",
+      "centered_by_language": true,
+      "params": {
+        "threshold": 0.375,
+        "cos_floor": 0.3,
+        "anchor_floor": 0.2,
+        "lexical_weight": 0.0,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.752,
+          "recall": 0.482,
+          "f1": 0.588,
+          "tp": 82,
+          "fp": 27,
+          "fn": 88
+        },
+        "cross_publisher": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 0.906,
+          "recall": 0.433,
+          "f1": 0.586,
+          "tp": 29,
+          "fp": 3,
+          "fn": 38
+        },
+        "bcubed": {
+          "precision": 0.898,
+          "recall": 0.896,
+          "f1": 0.897
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.754,
+          "recall": 0.723,
+          "f1": 0.738,
+          "tp": 138,
+          "fp": 45,
+          "fn": 53
+        },
+        "cross_publisher": {
+          "precision": 0.98,
+          "recall": 0.762,
+          "f1": 0.857,
+          "tp": 48,
+          "fp": 1,
+          "fn": 15
+        },
+        "cross_language": {
+          "precision": 0.9,
+          "recall": 0.818,
+          "f1": 0.857,
+          "tp": 27,
+          "fp": 3,
+          "fn": 6
+        },
+        "bcubed": {
+          "precision": 0.848,
+          "recall": 0.95,
+          "f1": 0.896
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3907"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3906",
+            "https://geostat.ge/en/single-news/3907"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3906",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3906",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3914",
+            "https://geostat.ge/en/single-news/3918"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3914",
+            "https://geostat.ge/en/single-news/3921"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3918",
+            "https://geostat.ge/en/single-news/3921"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151487-cis-executive-secretary-general-we-are-interested-in-georgia-returning-to-the-framework-of-cis-cooperation",
+            "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151494-kakha-kaladze-when-you-walk-along-rustaveli-avenue-you-will-no-longer-be-able-to-see-most-of-the-work-that-has-been-carried-out-as-it-is-underground-however-this-is-infrastructure-that-should-serve-our-city-for-decades-to-come",
+            "https://interpressnews.ge/en/article/151495-kakha-kaladze-the-stone-ram-sculpture-is-being-kept-in-a-municipal-warehouse-whether-it-should-be-returned-to-rustaveli-avenue-should-be-decided-by-experts-in-the-field"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ]
+        ],
+        "merged_total": 45,
+        "missed_total": 53
+      }
+    },
+    {
+      "config": "e5/title/query",
+      "model": "intfloat/multilingual-e5-small",
+      "text": "title",
+      "prefix": "query",
+      "centered_by_language": false,
+      "params": {
+        "threshold": 0.975,
+        "cos_floor": 0.8,
+        "anchor_floor": 0.75,
+        "lexical_weight": 0.8,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.381,
+          "recall": 0.376,
+          "f1": 0.379,
+          "tp": 64,
+          "fp": 104,
+          "fn": 106
+        },
+        "cross_publisher": {
+          "precision": 0.214,
+          "recall": 0.6,
+          "f1": 0.316,
+          "tp": 3,
+          "fp": 11,
+          "fn": 2
+        },
+        "cross_language": {
+          "precision": 0.565,
+          "recall": 0.194,
+          "f1": 0.289,
+          "tp": 13,
+          "fp": 10,
+          "fn": 54
+        },
+        "bcubed": {
+          "precision": 0.824,
+          "recall": 0.839,
+          "f1": 0.831
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.848,
+          "recall": 0.937,
+          "f1": 0.891,
+          "tp": 179,
+          "fp": 32,
+          "fn": 12
+        },
+        "cross_publisher": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.947,
+          "tp": 63,
+          "fp": 7,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 1.0,
+          "recall": 0.727,
+          "f1": 0.842,
+          "tp": 24,
+          "fp": 0,
+          "fn": 9
+        },
+        "bcubed": {
+          "precision": 0.884,
+          "recall": 0.944,
+          "f1": 0.913
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country",
+            "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151491-results-of-the-investment-portfolios-of-the-pension-fund-of-georgia-for-the-month-of-november-2026",
+            "https://geostat.ge/en/single-news/3924"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151494-kakha-kaladze-when-you-walk-along-rustaveli-avenue-you-will-no-longer-be-able-to-see-most-of-the-work-that-has-been-carried-out-as-it-is-underground-however-this-is-infrastructure-that-should-serve-our-city-for-decades-to-come",
+            "https://interpressnews.ge/en/article/151495-kakha-kaladze-the-stone-ram-sculpture-is-being-kept-in-a-municipal-warehouse-whether-it-should-be-returned-to-rustaveli-avenue-should-be-decided-by-experts-in-the-field"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887270-mariam-lashxi-ert-ert-skolashi-klasshi-qvelas-ecva-porma-mxolod-erti-iqo-visac-ar-ecva-vkitxe-ratom-da-mipasuxa-me-zalian-momcons-da-minda-magram-deda-ar-macmevso-es-aris-klasikuri-machvenebeli-rogor-mokmedebs-mshobeli-sakutari-vicro-interesebis-gamo",
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887314-religiis-saagentos-delegaciam-dazvervis-memkvidreobis-centri-moinaxula",
+            "https://interpressnews.ge/ka/article/887385-ierusalimis-patriarkma-religiis-saagentosa-da-sakartvelos-martlmadidebeli-eklesiis-delegaciebi-miigo"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887321-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba",
+            "https://interpressnews.ge/ka/article/887361-imeretis-municipalitetebshi-gzis-gacmenditi-samushaoebi-grzeldeba-mosaxleobis-nacili-kvlav-elektroenergiis-gareshea-darchenili"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887321-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba",
+            "https://interpressnews.ge/ka/article/887408-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-kselshi-arsebuli-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887286-eipiem-terminals-poti-shua-derepnis-zrda-portebis-rkinigzisa-da-sazgvao-xazebis-ertobliv-mushaobazea-damokidebuli",
+            "https://interpressnews.ge/en/article/151538-apm-terminals-poti-middle-corridor-growth-depends-on-ports-rail-shipping-working-together"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi",
+            "https://interpressnews.ge/en/article/151541-mariam-lashkhi-asking-a-child-whether-they-are-hungry-or-not-does-not-mean-they-are-starving-free-school-meals-sounds-very-good-at-first-glance-sounds-populist-but-it-requires-proper-calculations"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani",
+            "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887300-irakli-kobaxize-sakartveloshi-otxi-omis-gadatana-mogvicia-da-kargad-gvesmis-mshvidobis-realuri-pasi-scored-amitom-qvelapers-vaketebt-kveqanashi-mshvidobis-shesanarchuneblad-qvela-mtavrobam-qvelaperi-unda-gaaketos-omis-tavidan-asacileblad",
+            "https://interpressnews.ge/en/article/151546-irakli-kobakhidze-we-had-to-endure-four-wars-in-georgia-and-understand-the-real-price-of-peace-well-that-is-precisely-why-we-are-doing-everything-to-maintain-peace-in-the-country-every-government-must-do-everything-to-prevent-war"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887361-imeretis-municipalitetebshi-gzis-gacmenditi-samushaoebi-grzeldeba-mosaxleobis-nacili-kvlav-elektroenergiis-gareshea-darchenili",
+            "https://interpressnews.ge/en/article/151552-road-clearing-works-continue-in-imereti-municipalities-part-of-the-population-remains-without-electricity"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887396-shalva-papuashvili-chveni-mocodeba-rusetisadmi-kvlav-rcheba-rom-agiaros-teritoriuli-mtlianoba-da-am-barieris-moxsnis-shemdeg-agar-ikneba-dabrkoleba-ar-vici-dialogi-ras-shematebs-an-moaklebs-magram-amis-gadacqveta-rusets-martivad-sheuzlia",
+            "https://interpressnews.ge/en/article/151567-shalva-papuashvili-our-appeal-to-russia-remains-that-it-recognize-territorial-integrity-and-once-this-barrier-is-removed-there-will-be-no-other-obstacle-i-dont-know-what-dialogue-will-add-or-take-away-but-russia-can-easily-decide-this"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887435-gedevan-popxaze-specsamsaxurebi-mushaoben-qvela-partiashi-shegzavnilia-agentura-mtavari-amocanaa-gazapxulze-ertiani-prontit-gamovidet-grigol-vashazis-gancxadebebi-ki-mavnebluria-rasac-ocneba-iqenebs-rom-minsks-eaxlos-vasaluri-pirobebit",
+            "https://interpressnews.ge/en/article/151570-gedevan-popkhadze-intelligence-services-are-at-work-agents-have-been-planted-in-every-party-and-the-main-task-is-to-take-a-united-front-in-the-spring-grigol-vashadzes-statements-are-harmful-and-georgian-dream-is-using-them-as-a-pretext-to-approach-minsk-under-vassal-like-conditions"
+          ]
+        ],
+        "merged_total": 32,
+        "missed_total": 12
+      }
+    },
+    {
+      "config": "e5/title/query/centered",
+      "model": "intfloat/multilingual-e5-small",
+      "text": "title",
+      "prefix": "query",
+      "centered_by_language": true,
+      "params": {
+        "threshold": 0.35,
+        "cos_floor": 0.3,
+        "anchor_floor": 0.2,
+        "lexical_weight": 0.0,
+        "time_weight": 0.1,
+        "window_hours": 72.0,
+        "max_span_hours": 168.0
+      },
+      "tune": {
+        "all": {
+          "precision": 0.602,
+          "recall": 0.329,
+          "f1": 0.426,
+          "tp": 56,
+          "fp": 37,
+          "fn": 114
+        },
+        "cross_publisher": {
+          "precision": 0.385,
+          "recall": 1.0,
+          "f1": 0.556,
+          "tp": 5,
+          "fp": 8,
+          "fn": 0
+        },
+        "cross_language": {
+          "precision": 0.784,
+          "recall": 0.433,
+          "f1": 0.558,
+          "tp": 29,
+          "fp": 8,
+          "fn": 38
+        },
+        "bcubed": {
+          "precision": 0.869,
+          "recall": 0.865,
+          "f1": 0.867
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.583,
+          "recall": 0.55,
+          "f1": 0.566,
+          "tp": 105,
+          "fp": 75,
+          "fn": 86
+        },
+        "cross_publisher": {
+          "precision": 0.85,
+          "recall": 0.54,
+          "f1": 0.66,
+          "tp": 34,
+          "fp": 6,
+          "fn": 29
+        },
+        "cross_language": {
+          "precision": 0.815,
+          "recall": 0.667,
+          "f1": 0.733,
+          "tp": 22,
+          "fp": 5,
+          "fn": 11
+        },
+        "bcubed": {
+          "precision": 0.763,
+          "recall": 0.905,
+          "f1": 0.828
+        }
+      },
+      "test_errors": {
+        "merged": [
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3906"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3907"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3905",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3906",
+            "https://geostat.ge/en/single-news/3907"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3906",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3906",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3908"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3907",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3908",
+            "https://geostat.ge/en/single-news/3910"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3914",
+            "https://geostat.ge/en/single-news/3918"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3914",
+            "https://geostat.ge/en/single-news/3921"
+          ],
+          [
+            "https://geostat.ge/en/single-news/3918",
+            "https://geostat.ge/en/single-news/3921"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country",
+            "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ]
+        ],
+        "missed": [
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you",
+            "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response",
+            "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887300-irakli-kobaxize-sakartveloshi-otxi-omis-gadatana-mogvicia-da-kargad-gvesmis-mshvidobis-realuri-pasi-scored-amitom-qvelapers-vaketebt-kveqanashi-mshvidobis-shesanarchuneblad-qvela-mtavrobam-qvelaperi-unda-gaaketos-omis-tavidan-asacileblad",
+            "https://interpressnews.ge/en/article/151546-irakli-kobakhidze-we-had-to-endure-four-wars-in-georgia-and-understand-the-real-price-of-peace-well-that-is-precisely-why-we-are-doing-everything-to-maintain-peace-in-the-country-every-government-must-do-everything-to-prevent-war"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica",
+            "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo",
+            "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case",
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt"
+          ],
+          [
+            "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs",
+            "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs"
+          ],
+          [
+            "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence",
+            "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres"
+          ]
+        ],
+        "merged_total": 75,
+        "missed_total": 86
+      }
+    }
+  ]
+}

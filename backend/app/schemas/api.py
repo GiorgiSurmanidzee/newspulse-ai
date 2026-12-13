@@ -40,6 +40,14 @@ class AnalysisOut(BaseModel):
     processed_at: datetime
 
 
+class StoryRef(BaseModel):
+    """The story an article belongs to (only stories with 2+ articles)."""
+
+    id: int
+    article_count: int
+    source_count: int
+
+
 class ArticleOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -58,6 +66,7 @@ class ArticleOut(BaseModel):
     analysis: AnalysisOut | None
     matched_keywords: list[str] = []
     relevance: float | None = None
+    story: StoryRef | None = None
 
 
 class RelatedArticle(BaseModel):
@@ -184,6 +193,7 @@ class DashboardOut(BaseModel):
     categories: list[NameCount]
     recent_articles: list[ArticleOut]
     latest_run: RunOut | None
+    trending_stories: list["StoryListItem"] = []
 
 
 class SeriesPoint(BaseModel):
@@ -271,3 +281,89 @@ class HealthOut(BaseModel):
     status: Literal["ok"]
     version: str
     environment: str
+
+
+# ---------------------------------------------------------------- stories
+
+
+class StoryPublisher(BaseModel):
+    publisher: str
+    name: str
+    article_count: int
+
+
+class StoryAIPreview(BaseModel):
+    """Title and overview per language from the latest grounded AI analysis."""
+
+    title: dict[str, str]
+    overview: dict[str, str]
+    model_version: str | None
+    generated_at: datetime
+
+
+class StoryListItem(BaseModel):
+    id: int
+    headline: str = Field(description="Rule-chosen headline: the member closest to the centroid")
+    representative_article_id: int | None
+    category: str | None
+    status: Literal["developing", "stable", "ended"]
+    article_count: int
+    source_count: int = Field(description="Distinct publishers; editions of one outlet count once")
+    publishers: list[StoryPublisher]
+    first_published_at: datetime
+    last_published_at: datetime
+    articles_24h: int
+    trend_score: float
+    activity: list[DailyCount]
+    ai: StoryAIPreview | None = None
+
+
+class StoryTimelineEntry(BaseModel):
+    article_id: int
+    title: str
+    url: str
+    source: SourceRef
+    publisher: str
+    publisher_name: str
+    language: str
+    published_at: datetime
+    similarity: float
+    method: str
+
+
+class StoryTimeline(BaseModel):
+    story_id: int
+    entries: list[StoryTimelineEntry]
+    per_day: list[DailyCount]
+    publishers: list[StoryPublisher]
+
+
+class StoryCitation(BaseModel):
+    n: int
+    article_id: int
+    title: str
+    url: str
+    source: SourceRef
+    publisher_name: str
+    published_at: datetime
+
+
+class StoryAnalysisOut(BaseModel):
+    story_id: int
+    method: Literal["llm"] = "llm"
+    model_version: str | None
+    generated_at: datetime
+    analysed_article_count: int
+    current_article_count: int
+    languages: list[str]
+    content: dict[str, dict] = Field(
+        description="Per language: title, overview, key_developments, main_topics, key_facts, "
+        "coverage_differences, conflicts, uncertain, latest_development. [n] markers cite "
+        "`sources`."
+    )
+    sources: list[StoryCitation]
+    claims_dropped: int = Field(description="Generated claims removed by the grounding checks")
+
+
+# Forward reference: DashboardOut lists stories defined further down.
+DashboardOut.model_rebuild()

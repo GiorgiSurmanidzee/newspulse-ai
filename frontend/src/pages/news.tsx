@@ -148,7 +148,7 @@ export function NewsPage() {
                 </li>
               ))}
             </ul>
-            <Pagination page={d.page} pages={d.pages} total={d.total} noun={t('articles')} onPage={(p) => update({ page: String(p) })} />
+            <Pagination page={d.page} pages={d.pages} total={d.total} countLabel={(n) => t('{n} articles', { n })} onPage={(p) => update({ page: String(p) })} />
           </div>
         )}
       </QueryState>

@@ -41,6 +41,8 @@ export interface Article {
   analysis: Analysis | null
   matched_keywords: string[]
   relevance: number | null
+  /** The story this article belongs to (only stories with 2+ articles). */
+  story?: StoryRef | null
 }
 
 export interface RelatedArticle {
@@ -165,6 +167,7 @@ export interface Dashboard {
   categories: NameCount[]
   recent_articles: Article[]
   latest_run: Run | null
+  trending_stories?: StoryListItem[]
 }
 
 export interface SeriesPoint {
@@ -273,4 +276,108 @@ export interface Briefing {
   window_start: string
   window_end: string
   citations: Citation[]
+}
+
+// ---------------------------------------------------------------- Story Intelligence
+
+export interface StoryRef {
+  id: number
+  article_count: number
+  source_count: number
+}
+
+export type StoryStatus = 'developing' | 'stable' | 'ended'
+
+export interface StoryPublisher {
+  publisher: string
+  name: string
+  article_count: number
+}
+
+/** Title and overview per language from the latest grounded AI analysis. */
+export interface StoryAIPreview {
+  title: Partial<Record<'ka' | 'en', string>>
+  overview: Partial<Record<'ka' | 'en', string>>
+  model_version: string | null
+  generated_at: string
+}
+
+export interface StoryListItem {
+  id: number
+  /** Rule-chosen headline: the member article closest to the story centroid. */
+  headline: string
+  representative_article_id: number | null
+  category: string | null
+  status: StoryStatus
+  article_count: number
+  /** Distinct publishers; the Georgian and English editions of one outlet count once. */
+  source_count: number
+  publishers: StoryPublisher[]
+  first_published_at: string
+  last_published_at: string
+  articles_24h: number
+  trend_score: number
+  activity: DailyCount[]
+  ai: StoryAIPreview | null
+}
+
+export interface StoryTimelineEntry {
+  article_id: number
+  title: string
+  url: string
+  source: SourceRef
+  publisher: string
+  publisher_name: string
+  language: string
+  published_at: string
+  similarity: number
+  method: string
+}
+
+export interface StoryTimeline {
+  story_id: number
+  entries: StoryTimelineEntry[]
+  per_day: DailyCount[]
+  publishers: StoryPublisher[]
+}
+
+export interface StoryCitation {
+  n: number
+  article_id: number
+  title: string
+  url: string
+  source: SourceRef
+  publisher_name: string
+  published_at: string
+}
+
+export interface CoverageDifference {
+  aspect: string
+  detail: string
+}
+
+/** One language of a grounded analysis. Every claim carries [n] source markers. */
+export interface StoryContent {
+  title: string
+  overview: string
+  key_developments: string[]
+  main_topics: string[]
+  key_facts: string[]
+  coverage_differences: CoverageDifference[]
+  conflicts: string[]
+  uncertain: string[]
+  latest_development: string | null
+}
+
+export interface StoryAnalysis {
+  story_id: number
+  method: 'llm'
+  model_version: string | null
+  generated_at: string
+  analysed_article_count: number
+  current_article_count: number
+  languages: string[]
+  content: Partial<Record<'ka' | 'en', StoryContent>>
+  sources: StoryCitation[]
+  claims_dropped: number
 }

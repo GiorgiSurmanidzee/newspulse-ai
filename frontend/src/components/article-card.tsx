@@ -2,6 +2,7 @@ import { ExternalLink, Tag } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { CategoryBadge, SentimentBadge, SummaryLabel } from '@/components/badges'
+import { StoryLink } from '@/components/story'
 import { Badge } from '@/components/ui/badge'
 import { formatDateTime, formatRelative } from '@/lib/format'
 import { t, tData } from '@/lib/i18n'
@@ -56,7 +57,7 @@ export function ArticleCard({ article }: { article: Article }) {
       </h3>
       {text && (
         <div className={`mt-3 border-l-2 pl-3 ${method === 'llm' ? 'border-ai/35' : 'border-border'}`}>
-          <SummaryLabel method={method} modelVersion={a?.model_version} />
+          <SummaryLabel method={method} modelVersion={a?.model_version} subject={article.title} />
           <p className="mt-0.5 line-clamp-2 text-sm leading-relaxed text-body [overflow-wrap:anywhere]" lang={lang}>
             {text}
           </p>
@@ -74,8 +75,10 @@ export function ArticleCard({ article }: { article: Article }) {
             </Badge>
           ))}
         </div>
+        {article.story && <StoryLink story={article.story} className="hidden sm:inline-flex" />}
         <OriginalLink article={article} />
       </div>
+      {article.story && <StoryLink story={article.story} className="mt-2.5 sm:hidden" />}
     </article>
   )
 }
@@ -96,6 +99,7 @@ export function ArticleRow({ article }: { article: Article }) {
       >
         {article.title}
       </Link>
+      {article.story && <StoryLink story={article.story} className="mt-1" />}
     </li>
   )
 }

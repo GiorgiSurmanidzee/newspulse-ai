@@ -1,0 +1,458 @@
+# Story clustering evaluation set (Story Intelligence).
+#
+# Real articles collected from the configured sources between 2026-11-13 and
+# 2026-12-13 (pool built by eval/stories/mine.py). Only URLs and labels are stored;
+# titles and excerpts are read at evaluation time (eval/.cache, git-ignored).
+#
+# Labels were drafted by the AI assistant and reviewed against each article's title
+# and publisher excerpt. They are not an independent human annotation.
+#
+# Definition: two articles belong to the same story when their main news hook is the
+# same specific occurrence (an incident, decision, vote, meeting, statement or
+# publication). Follow-ups that add facts or reactions and explicitly refer to that
+# occurrence count. General commentary on the same theme does not. Different bill
+# readings, different meetings and repeated routine notices (road restrictions,
+# outages, exchange rates, Geostat releases, announcements) are separate stories.
+# An Interpressnews English item that translates a Georgian item is the same story
+# (and the same publisher).
+#
+# Articles without `event` are singletons (their own story).
+#
+# Split: by event, to avoid leakage between threshold tuning and the final result.
+# split = "test" if sha256(event id, or URL for a singleton)[0] is odd, else "tune".
+# Each split is clustered on its own, so no pair crosses the two splits.
+events:
+  keda-collapse: test
+  serbia-plant-explosion: test
+  serbia-second-plant-fire: tune
+  israel-new-government: tune
+  iberia-crvena-zvezda-match: tune
+  surrogacy-ban-final-reading: tune
+  stray-animals-law-final: test
+  stray-animals-protests: tune
+  gambling-law: test
+  palitra-advertising-proposal: tune
+  advertising-law-matikashvili: tune
+  gyla-human-rights: tune
+  kobakhidze-four-wars: test
+  uk-parliament-debate-on-georgia: tune
+  papuashvili-us-charge: test
+  malania-verdict: test
+  galuzin-zurabashvili: tune
+  trump-15-december-summit: test
+  vashadze-russia-statement-reactions: test
+  saakashvili-on-vashadze: tune
+  putin-10-december-remarks: tune
+  lukashenko-kobakhidze-meeting: tune
+  akubardia-lukashenko: tune
+  papuashvili-uk-minister: tune
+  us-ndaa-georgia: tune
+  khuchua-resignation: test
+  khorguani-zarkua-gorduladze: test
+  gba-mediation-forum: tune
+  imereti-road-clearing: test
+  500-global-demo-day: test
+  japaridze-price-increases: tune
+  japaridze-rizhvadze: tune
+  papuashvili-veto: tune
+  papuashvili-georgia-is-europe: test
+  comcom-tv-ratings: tune
+  popkhadze-agents: test
+  ti-elite-corruption: tune
+  ardi-vitamins: tune
+  apm-terminals-poti: test
+  papuashvili-appeal-to-russia: test
+  vera-murder-trial: test
+  sharashidze-palitra-advertising: test
+  north-ossetia-emergency: tune
+  lashkhi-school-meals: test
+  ngos-human-rights-day: test
+  civic-idea-ai-organization: tune
+  garibashvili-court-hearing: test
+  parulava-rustaveli-statement: test
+  muslim-holy-months-start: test
+articles:
+  - {url: "https://geostat.ge/en/single-news/3896"}
+  - {url: "https://geostat.ge/en/single-news/3902"}
+  - {url: "https://geostat.ge/en/single-news/3899"}
+  - {url: "https://geostat.ge/en/single-news/3900"}
+  - {url: "https://geostat.ge/en/single-news/3903"}
+  - {url: "https://geostat.ge/en/single-news/3904"}
+  - {url: "https://geostat.ge/en/single-news/3905"}
+  - {url: "https://geostat.ge/en/single-news/3906"}
+  - {url: "https://geostat.ge/en/single-news/3907"}
+  - {url: "https://geostat.ge/en/single-news/3908"}
+  - {url: "https://geostat.ge/en/single-news/3910"}
+  - {url: "https://geostat.ge/en/single-news/3911"}
+  - {url: "https://geostat.ge/en/single-news/3912"}
+  - {url: "https://geostat.ge/en/single-news/3913"}
+  - {url: "https://geostat.ge/en/single-news/3914"}
+  - {url: "https://geostat.ge/en/single-news/3916"}
+  - {url: "https://geostat.ge/en/single-news/3917"}
+  - {url: "https://geostat.ge/en/single-news/3918"}
+  - {url: "https://geostat.ge/en/single-news/3920"}
+  - {url: "https://geostat.ge/en/single-news/3921"}
+  - {url: "https://geostat.ge/en/single-news/3922"}
+  - {url: "https://geostat.ge/en/single-news/3923"}
+  - {url: "https://interpressnews.ge/en/article/151468-levan-makhashvili-it-is-impossible-to-read-the-statement-of-the-40-osce-member-states-without-a-smile-interference-in-the-internal-affairs-of-another-country-is-an-international-violation-and-in-this-matter-these-countries-should-not-become-like-the-one-they-criticize-every-day-namely-russia"}
+  - {url: "https://interpressnews.ge/en/article/151469-irakli-kadagishvili-the-draft-law-is-not-so-much-about-dogs-as-it-is-about-people-because-we-humans-are-the-source-of-why-so-called-stray-dogs-multiply-in-the-country"}
+  - {url: "https://interpressnews.ge/en/article/151467-tv-pirvelis-lawyer-being-questioned-at-investigation-service-of-ministry-of-finance"}
+  - {url: "https://interpressnews.ge/en/article/151470-alexander-lukashenko-to-irakli-kobakhidze-we-will-do-everything-to-deepen-and-continue-the-dialogue-between-russia-and-georgia-if-you-need-anything-tell-us-we-will-definitely-help-you", event: lukashenko-kobakhidze-meeting}
+  - {url: "https://interpressnews.ge/en/article/151471-fine-for-obstructing-an-authorized-body-during-the-transportation-of-an-animal-increases-to-2000-gel-while-a-repeated-offense-will-be-punishable-by-up-to-2-years-in-prison"}
+  - {url: "https://interpressnews.ge/en/article/151472-irakli-kobakhidze-on-vladimer-khuchua-his-political-affiliation-has-become-clear-which-is-incompatible-with-a-judges-robe-it-is-an-absolute-exposure-when-saakashvili-and-those-politicians-who-were-known-for-appropriating-the-courts-defend-you", event: khuchua-resignation}
+  - {url: "https://forbes.ge/saqarthvelos-banki-momkhmareblebs-saakhaltslod-teqnikis-0-iani-ganvadebith-shedzenas-sthavazobs"}
+  - {url: "https://interpressnews.ge/en/article/151473-shalva-papuashvili-in-2008-the-international-security-system-betrayed-us-and-it-is-important-that-it-does-not-betray-ukraine-now-the-countries-that-took-responsibility-for-the-international-order-must-ensure-this"}
+  - {url: "https://interpressnews.ge/en/article/151474-mikheil-saakashvili-we-already-have-the-head-of-the-future-free-judiciary-in-the-person-of-vladimer-khuchua-he-must-prepare-to-create-a-new-judicial-system-and-stand-at-its-helm", event: khuchua-resignation}
+  - {url: "https://interpressnews.ge/en/article/151475-irakli-kobakhidze-on-stray-animals-people-are-afraid-to-go-home-over-60000-bite-cases-are-recorded-in-a-single-year-we-know-by-sight-that-those-who-protest-the-new-regulations-are-politically-biased"}
+  - {url: "https://interpressnews.ge/en/article/151476-shalva-papuashvili-on-his-meeting-with-british-minister-our-main-offer-is-dialogue-we-see-where-a-lack-of-conversation-leads-us-we-explained-why-passing-the-transparency-law-was-inevitable-and-spoke-about-the-problem-of-interference-in-georgias-internal-affairs", event: papuashvili-uk-minister}
+  - {url: "https://forbes.ge/pasha-bankma-biznesliderebthan-erthad-regionis-ekonomikuri-kavshirebisa-da-zrdis-gansakhilvelad-biznesphorumi-gamartha"}
+  - {url: "https://interpressnews.ge/en/article/151477-irakli-garibashvili-former-sssg-head-geladze-former-deputy-prime-minister-mdinaradze-and-the-prosecutor-general-were-accomplices-in-pressuring-me-the-prosecutors-office-exposed-the-system-itself-even-in-a-fledgling-democracy-this-would-have-met-with-an-immediate-response", event: garibashvili-court-hearing}
+  - {url: "https://interpressnews.ge/en/article/151478-global-tech-weekend-2027-officially-launched-for-the-first-time-ever-startups-pitched-to-investors-inside-ferris-wheel-cabins"}
+  - {url: "https://forbes.ge/italia-msophlios-aphrthkhilebs-rom-teqnologiuri-bushti-2008-tslis-phinansur-kriziss-hgavs"}
+  - {url: "https://interpressnews.ge/en/article/151479-another-georgian-fighter-reportedly-dies-in-ukraine"}
+  - {url: "https://interpressnews.ge/en/article/151480-parliament-approves-in-the-first-reading-amendments-introducing-tax-benefits-for-so-called-crypto-companies"}
+  - {url: "https://interpressnews.ge/en/article/151481-with-82-votes-in-favor-and-7-against-parliament-approves-in-the-first-reading-legislative-package-related-to-domestic-companion-animals"}
+  - {url: "https://interpressnews.ge/en/article/151482-rasa-jukneviciene-on-the-photo-of-the-kobakhidze-lukashenko-meeting-everything-you-need-to-know-about-bidzina-ivanishvilis-georgia-today", event: lukashenko-kobakhidze-meeting}
+  - {url: "https://forbes.ge/nyt-ma-ai-is-tsvrthnisas-saavtoro-uphlebebis-darghvevisthvis-spacexsi-s-uchivla"}
+  - {url: "https://interpressnews.ge/en/article/151485-irakli-garibashvili-to-the-prosecutor-do-not-interrupt-me-you-usually-organize-political-talk-shows-in-court-and-now-are-you-surprised-by-me", event: garibashvili-court-hearing}
+  - {url: "https://interpressnews.ge/en/article/151483-citizens-protesting-draft-law-on-stray-animals-outside-parliament-with-the-slogan-you-will-not-legalize-slaughter", event: stray-animals-protests}
+  - {url: "https://interpressnews.ge/en/article/151484-vladimer-khuchua-i-have-made-the-decision-to-leave-the-position-of-a-judge-appointed-for-life-but-i-am-not-giving-up-the-fight-for-an-independent-judiciary", event: khuchua-resignation}
+  - {url: "https://interpressnews.ge/en/article/151486-media-advocacy-coalition-georgian-dreams-draft-law-creates-additional-risks-due-to-cooperation-with-sanctioned-media-it-serves-the-financial-survival-of-the-propaganda-machine-at-the-expense-of-the-private-sector-and-the-free-market"}
+  - {url: "https://interpressnews.ge/en/article/151487-cis-executive-secretary-general-we-are-interested-in-georgia-returning-to-the-framework-of-cis-cooperation"}
+  - {url: "https://interpressnews.ge/en/article/151488-patriarchate-the-church-welcomes-the-governments-effective-steps-but-views-the-initiative-as-only-one-stage-in-a-long-term-effort-the-ultimate-goal-should-be-a-complete-ban-on-gambling"}
+  - {url: "https://interpressnews.ge/en/article/151518-dmg-group-to-submit-revised-urban-development-concept-for-laguna-vere-and-the-former-silk-and-tobacco-factory-site"}
+  - {url: "https://interpressnews.ge/en/article/151489-draft-us-national-defense-authorization-act-a-report-on-foreign-intelligence-activities-in-georgia-must-be-prepared-and-a-five-year-strategy-for-the-development-of-bilateral-relations-must-be-drawn-up", event: us-ndaa-georgia}
+  - {url: "https://interpressnews.ge/en/article/151490-lasha-parulava-with-the-rehabilitation-of-rustaveli-avenue-kaladze-has-erected-a-monument-to-corruption-under-his-own-rule-we-must-change-this-reality-together-on-december-12-at-1900-near-the-philharmonic-hall-let-the-corrupt-and-fraudulent-mayor-resign", event: parulava-rustaveli-statement}
+  - {url: "https://interpressnews.ge/en/article/151491-results-of-the-investment-portfolios-of-the-pension-fund-of-georgia-for-the-month-of-november-2026"}
+  - {url: "https://geostat.ge/en/single-news/3924"}
+  - {url: "https://interpressnews.ge/en/article/151492-statistical-data-of-the-pension-fund-of-georgia-as-of-november-30"}
+  - {url: "https://interpressnews.ge/en/article/151493-the-capitals-main-christmas-tree-and-new-year-illuminations-will-be-lit-on-december-13-the-main-slogan-will-be-tbilisi-full-of-traditions"}
+  - {url: "https://interpressnews.ge/en/article/151494-kakha-kaladze-when-you-walk-along-rustaveli-avenue-you-will-no-longer-be-able-to-see-most-of-the-work-that-has-been-carried-out-as-it-is-underground-however-this-is-infrastructure-that-should-serve-our-city-for-decades-to-come"}
+  - {url: "https://interpressnews.ge/en/article/151495-kakha-kaladze-the-stone-ram-sculpture-is-being-kept-in-a-municipal-warehouse-whether-it-should-be-returned-to-rustaveli-avenue-should-be-decided-by-experts-in-the-field"}
+  - {url: "https://interpressnews.ge/en/article/151496-grigol-gegelia-the-us-continues-to-pay-attention-to-georgia-as-for-the-directive-to-review-relations-this-means-that-what-we-previously-had-in-the-form-of-a-close-partnership-has-been-called-into-question-because-of-the-dream-partys-reckless-actions", event: us-ndaa-georgia}
+  - {url: "https://interpressnews.ge/en/article/151497-nugzar-tsiklauri-business-relations-with-sanctioned-television-channels-will-have-fatal-consequences-for-businesses-while-the-decision-regarding-gambling-is-merely-cosmetic-the-tone-of-the-patriarchates-statement-also-shows-that-it-is-dissatisfied-casinos-are-the-main-problem"}
+  - {url: "https://interpressnews.ge/en/article/151498-salome-samadashvili-it-appears-that-russia-expects-and-may-even-be-demanding-georgias-return-to-the-cis-we-must-become-part-of-the-western-security-space-rather-than-return-to-the-process-of-joining-the-cis"}
+  - {url: "https://interpressnews.ge/en/article/151499-nika-simonishvili-creating-a-flawed-electoral-system-banning-political-parties-and-removing-vladimir-khuchua-are-all-steps-aimed-at-the-next-elections-summoning-the-lawyer-of-tv-pirveli-for-questioning-is-tantamount-to-summoning-a-priest-and-demanding-that-he-reveal-the-secrets-of-confession"}
+  - {url: "https://interpressnews.ge/en/article/151500-palitra-media-appeals-to-members-of-parliament", event: palitra-advertising-proposal}
+  - {url: "https://interpressnews.ge/en/article/151501-aleko-elisashvilis-lawyers-are-appealing-to-the-public-defender-to-examine-the-case-concerning-restrictions-on-his-communication-with-family-members-they-are-also-submitting-the-case-materials-to-the-council-of-europes-committee-for-the-prevention-of-torture"}
+  - {url: "https://interpressnews.ge/en/article/151502-archil-gorduladze-to-the-gakharia-party-you-say-we-do-not-trust-the-regulatory-commission-this-shows-your-attitude-towards-constitutional-bodies-and-that-is-precisely-why-you-are-being-held-accountable-the-only-thing-you-consider-appropriate-is-going-around-seeking-external-support-and-relying-on-foreign-credibility"}
+  - {url: "https://interpressnews.ge/en/article/151503-government-parliamentary-secretary-if-after-the-law-comes-into-force-a-person-caring-for-an-animal-is-unable-to-fence-off-the-territory-the-animal-will-be-classified-as-a-stray-however-this-will-not-result-in-the-killing-of-stray-animals-or-a-ban-on-feeding-them-the-state-will-continue-to-care-for-these-animals-just-as-it-does-now"}
+  - {url: "https://interpressnews.ge/en/article/151504-eka-gigauri-whenever-we-publish-documents-exposing-corruption-schemes-georgian-dream-attacks-us-they-want-us-to-remain-silent-but-that-will-not-happen-people-have-the-right-to-know-where-their-money-is-going-we-pledge-to-continue-this-work"}
+  - {url: "https://interpressnews.ge/en/article/151505-kakha-khazaradze-on-the-new-advertising-regulations-this-is-interference-in-business-operations-it-is-unclear-why-businesses-should-not-be-free-to-decide-for-themselves-where-to-place-their-advertisements-any-unplanned-decision-creates-a-new-source-of-stress-and-businesses-already-have-enough-stress-to-deal-with"}
+  - {url: "https://interpressnews.ge/en/article/151506-levan-kirvalidzes-lawyer-compensation-has-been-paid-to-everyone-who-transferred-money-during-a-specific-period-the-process-of-gathering-information-is-ongoing-to-establish-the-total-number-of-victims-and-the-overall-amount-of-damages"}
+  - {url: "https://interpressnews.ge/en/article/151507-tsotne-ivanishvili-has-been-appointed-deputy-chair-of-the-events-commission-of-the-international-chess-federation"}
+  - {url: "https://interpressnews.ge/en/article/151508-levan-kirvalidze-has-been-remanded-in-custody-as-a-preventive-measure-according-to-the-prosecution-there-are-127-victims-in-the-case"}
+  - {url: "https://interpressnews.ge/en/article/151509-zaza-lominadze-the-number-of-georgian-surrogate-mothers-is-declining-while-the-number-of-women-brought-in-from-foreign-countries-is-increasing-there-have-also-been-cases-of-death-including-one-just-two-weeks-ago-our-position-on-this-issue-is-firm-and-i-am-confident-that-it-resonates-deeply-with-every-person"}
+  - {url: "https://interpressnews.ge/en/article/151510-parliament-has-approved-the-amendments-to-the-law-on-advertising-in-the-second-reading"}
+  - {url: "https://interpressnews.ge/en/article/151511-parliament-has-unanimously-approved-in-the-first-reading-a-legislative-package-that-would-result-in-a-complete-ban-on-surrogacy-in-georgia"}
+  - {url: "https://interpressnews.ge/en/article/151512-palitranews-tv-has-submitted-a-legislative-proposal-to-the-authors-of-the-planned-amendments-to-the-law-on-advertising", event: palitra-advertising-proposal}
+  - {url: "https://interpressnews.ge/en/article/151513-levan-machavariani-the-law-regulates-the-protection-of-dogs-rights-but-human-safety-is-no-less-of-a-priority-than-any-other-issue-in-developed-countries-stray-dogs-are-virtually-non-existent"}
+  - {url: "https://interpressnews.ge/en/article/151514-marat-kambolov-cooperation-between-south-ossetia-and-georgia-is-impossible-without-recognition-of-independence-russia-is-our-strategic-partner-and-guarantor-of-security"}
+  - {url: "https://interpressnews.ge/en/article/151515-lawyer-according-to-the-bank-statements-included-in-the-case-materials-concerning-levan-kirvalidze-the-transferred-funds-were-refunded-to-135-people-the-investigation-does-not-establish-any-involvement-of-any-other-individuals-or-any-form-of-participation-by-tv-pirveli-in-the-case"}
+  - {url: "https://interpressnews.ge/en/article/151516-archil-gorduladze-to-giorgi-gakharias-party-lies-and-gakharia-are-synonyms-you-are-no-longer-even-a-political-party-you-are-an-association-of-liars-populists-and-people-engaged-in-parasitic-activities-gathered-around-one-individual"}
+  - {url: "https://interpressnews.ge/en/article/151517-british-minister-in-meeting-with-shalva-papuashvili-democracy-human-rights-and-the-rule-of-law-are-the-foundations-of-peace-security-and-prosperity-in-europe-i-once-again-urged-georgian-dream-to-uphold-these-values", event: papuashvili-uk-minister}
+  - {url: "https://interpressnews.ge/en/article/151519-lasha-parulava-kakha-kaladze-has-erected-a-monument-to-corrupt-governance-on-rustaveli-and-tells-us-that-tbilisi-will-be-a-city-of-traditions-perhaps-he-meant-thieves-in-law-traditions", event: parulava-rustaveli-statement}
+  - {url: "https://interpressnews.ge/en/article/151520-salome-zourabichvili-on-the-tv-advertising-bill-this-is-a-new-stage-of-terror-that-directly-targets-business-nobody-has-ever-dreamed-up-anything-like-this-except-george-orwell-i-think-we-need-to-return-to-an-intensive-reading-of-him"}
+  - {url: "https://interpressnews.ge/en/article/151521-nikoloz-khatiashvili-the-cis-proposal-is-another-trap-that-russia-could-set-for-georgia-in-order-to-permanently-shut-the-door-on-western-integration-any-concession-to-moscow-means-we-will-have-to-make-more-concessions-in-the-future"}
+  - {url: "https://interpressnews.ge/en/article/151522-irakli-kupradze-the-motivation-behind-the-law-is-for-neutral-or-critical-tv-channels-to-disappear-should-kirtskhalia-gorduladze-and-cheishvili-count-our-time-income-and-words-soon-theyll-even-tell-us-whether-to-wear-suits-or-sit-around-in-bathrobes"}
+  - {url: "https://interpressnews.ge/en/article/151539-ardi-vitamins-turns-10-to-mark-the-anniversary-the-company-offers-special-terms-and-gifts-to-policyholders", event: ardi-vitamins}
+  - {url: "https://interpressnews.ge/en/article/151524-eagle-hills-announces-ten-bangkok-a-landmark-luxury-mixed-use-destination-with-planned-investment-of-nearly-us5-billion"}
+  - {url: "https://interpressnews.ge/en/article/151523-physical-clash-breaks-out-in-tbilisi-between-georgian-fans-and-crvena-zvezda-supporters", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/en/article/151525-heavy-snowfall-causes-disruptions-in-the-imereti-region"}
+  - {url: "https://interpressnews.ge/en/article/151526-what-happens-to-your-pension-contribution-the-pension-fund-publishes-a-blog"}
+  - {url: "https://interpressnews.ge/en/article/151527-from-international-recognition-to-investment-performance-what-drives-the-success-of-the-georgian-pension-fund-interview-with-ana-nachkhebia"}
+  - {url: "https://interpressnews.ge/en/article/151528-ministry-of-internal-affairs-launches-investigation-into-physical-clash-in-tbilisi-between-georgian-fans-and-serbian-crvena-zvezda-supporters", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887267-saertashoriso-gamchvirvaloba-2026-clis-30-ivlisamde-elituri-korupciis-340-savaraudo-shemtxveva-agiricxa-romlebshic-280-ze-meti-mokmedi-tu-qopili-magali-tanamdebobis-piri-pigurirebs-es-shemtxvevebi-calkeul-gadacdomebs-agar-hgavs-isini-ert-sistemad-ikvreba", event: ti-elite-corruption}
+  - {url: "https://interpressnews.ge/ka/article/887268-kutaisi-chiaturis-matarebeli-uamindobis-gamo-gacherebulia"}
+  - {url: "https://interpressnews.ge/en/article/151529-traffic-restrictions-in-effect-on-certain-road-sections-due-to-severe-weather"}
+  - {url: "https://interpressnews.ge/ka/article/887269-zurab-japarize-kartul-ocnebas-pasebis-zrdaze-ar-arsebobs-mesijboksi-romelsac-botebs-chaugdebt-da-am-temidan-gamogazvrent-qvela-tquils-shegazelt-saxeshi", event: japaridze-price-increases}
+  - {url: "https://interpressnews.ge/ka/article/887270-mariam-lashxi-ert-ert-skolashi-klasshi-qvelas-ecva-porma-mxolod-erti-iqo-visac-ar-ecva-vkitxe-ratom-da-mipasuxa-me-zalian-momcons-da-minda-magram-deda-ar-macmevso-es-aris-klasikuri-machvenebeli-rogor-mokmedebs-mshobeli-sakutari-vicro-interesebis-gamo"}
+  - {url: "https://interpressnews.ge/en/article/151530-protest-underway-outside-parliament-where-discussion-of-amendments-on-stray-animals-is-set-to-continue-today", event: stray-animals-protests}
+  - {url: "https://interpressnews.ge/ka/article/887271-israelis-parlamentshi-axali-mtavrobis-damtkicebis-shesaxeb-kenchisqra-gaimarteba", event: israel-new-government}
+  - {url: "https://interpressnews.ge/en/article/151531-transparency-international-340-alleged-cases-of-elite-corruption-recorded-up-to-july-30-2026-involving-over-280-current-or-former-high-ranking-officials-these-cases-no-longer-resemble-isolated-misconduct-they-are-coalescing-into-a-single-system", event: ti-elite-corruption}
+  - {url: "https://interpressnews.ge/ka/article/887272-giga-parulava-surogaciis-akrzalva-namdvilad-unda-moxdes-me-mxars-davucher", event: surrogacy-ban-final-reading}
+  - {url: "https://geostat.ge/en/single-news/3926"}
+  - {url: "https://interpressnews.ge/ka/article/887280-ardis-vitaminebi-10-clisaa-saiubileod-kompania-dazgveulebs-specialur-pirobebsa-da-sachukrebs-stavazobs", event: ardi-vitamins}
+  - {url: "https://interpressnews.ge/ka/article/887274-moskovshi-qopili-karxnis-teritoriaze-mdebare-angars-xanzari-gauchnda"}
+  - {url: "https://interpressnews.ge/ka/article/887275-iqide-rac-mteli-celi-gagqveba-20-iani-pasdakleba-avtodazgvevaze-aldagshi"}
+  - {url: "https://interpressnews.ge/ka/article/887276-suniti-muslimebi-samtveulis-pirveli-paraskevis-ragaibis-games-agnishnaven", event: muslim-holy-months-start}
+  - {url: "https://interpressnews.ge/ka/article/887277-muslimebi-samtveulis-dasacqiss-agnishnaven", event: muslim-holy-months-start}
+  - {url: "https://interpressnews.ge/en/article/151532-zurab-japaridze-to-georgian-dream-on-price-increases-there-is-no-message-box-you-can-feed-to-bots-to-wriggle-out-of-this-topic-i-will-smear-every-lie-in-your-face", event: japaridze-price-increases}
+  - {url: "https://interpressnews.ge/ka/article/887278-ombudsmenis-aparati-saxalxo-damcveli-ulocavs-sazogadoebas-adamianis-uplebata-dacvis-dges-da-xazs-usvams-adamianis-uplebebis-dacvis-mnishvnelobas-moucodebs-pasuxismgebel-ucqebebs-gaazlieron-zalisxmeva-adamianis-uplebata-dacvis-kutxit-arsebuli-gamocvevebis-agmosapxvrelad"}
+  - {url: "https://interpressnews.ge/ka/article/887279-giorgi-sharashize-tanxebis-izulebit-ganacilebis-shemdeg-sheizleba-bizness-agar-darches-biujeti-rom-magalitad-reklama-telekompania-palitrashi-caigos-es-ki-nishnavs-rom-televiziebi-romlebic-seriozul-aminds-kmnian-agmochndebian-zalian-seriozuli-cnexis-kvesh", event: sharashidze-palitra-advertising}
+  - {url: "https://interpressnews.ge/ka/article/887281-davit-matikashvili-saakashvilistvis-xabeishvilistvis-da-matquara-agentebistvis-situaciis-gadasxvaperebis-mcdeloba-imtavitve-damaxasiatebelia-mati-mxridan-paktebis-da-realobis-modelireba-axali-ar-aris"}
+  - {url: "https://interpressnews.ge/en/article/151533-giga-parulava-surrogacy-definitely-needs-to-be-banned-i-will-support-it", event: surrogacy-ban-final-reading}
+  - {url: "https://interpressnews.ge/ka/article/887282-rusuli-media-chrdiloet-osetshi-sakartvelostan-sazgvarze-satransporto-sashualebebis-tavmoqris-gamo-sagangebo-mdgomareoba-gamocxadda", event: north-ossetia-emergency}
+  - {url: "https://interpressnews.ge/ka/article/887283-saia-2026-cels-sakartveloshi-adamianis-uplebebis-mdgomareoba-kidev-upro-gauaresda-kveqanashi-mqardeba-mmartveloba-romelic-zgudavs-kritikul-azrs-mshvidobian-protestsa-da-mmartveli-zalisgan-damoukidebel-sakmianobas", event: gyla-human-rights}
+  - {url: "https://interpressnews.ge/en/article/151534-giorgi-sharashidze-following-the-forced-distribution-of-funds-businesses-might-no-longer-have-a-budget-left-to-for-example-take-ads-to-tv-company-palitra-this-means-that-televisions-that-shape-a-serious-atmosphere-will-find-themselves-under-very-serious-pressure", event: sharashidze-palitra-advertising}
+  - {url: "https://interpressnews.ge/ka/article/887284-davit-matikashvili-reklamis-shesaxeb-kanonshi-cvlilebebze-saprtxe-ra-shuashia-1-ze-zemot-reitingis-mkone-televiziebs-exeba-gadanacilebis-sistema-da-1-ze-kvemot-reitingis-mkoneebs-ara", event: advertising-law-matikashvili}
+  - {url: "https://interpressnews.ge/ka/article/887285-kartuli-delegacia-israelshi-mcxovreb-kartvelebs-shexvda"}
+  - {url: "https://interpressnews.ge/ka/article/887286-eipiem-terminals-poti-shua-derepnis-zrda-portebis-rkinigzisa-da-sazgvao-xazebis-ertobliv-mushaobazea-damokidebuli", event: apm-terminals-poti}
+  - {url: "https://interpressnews.ge/en/article/151535-russian-media-state-of-emergency-declared-in-north-ossetia-due-to-accumulation-of-vehicles-at-the-border-with-georgia", event: north-ossetia-emergency}
+  - {url: "https://interpressnews.ge/ka/article/887289-pikria-chixraze-miusapari-cxovelebis-problema-xelisuplebam-ise-gadacqvita-rogorc-pashistebi-cqvetdnen-kaxa-kalazis-mxridan-tradiciebit-savse-kalakze-laparaki-ki-utiprobaa-mas-shemdeg-rac-rustavelis-gamzirze-chaidina"}
+  - {url: "https://interpressnews.ge/en/article/151538-apm-terminals-poti-middle-corridor-growth-depends-on-ports-rail-shipping-working-together", event: apm-terminals-poti}
+  - {url: "https://interpressnews.ge/en/article/151536-gyla-the-human-rights-situation-in-georgia-deteriorated-further-in-2026-a-mode-of-governance-is-taking-hold-in-the-country-that-restricts-critical-opinion-peaceful-protest-and-activities-independent-of-the-ruling-force", event: gyla-human-rights}
+  - {url: "https://interpressnews.ge/ka/article/887287-shalva-papuashvili-sakartvelo-tavad-aris-evropa-mas-ar-schirdeba-aranairi-danamati-aranairi-mashasadame-rom-chven-evropeloba-vamtkicot-chven-vart-tavad-evropis-shemokmedebi-am-sitqvis-ara-mxolod-kulturuli-politikuri-gagebitac", event: papuashvili-georgia-is-europe}
+  - {url: "https://interpressnews.ge/en/article/151537-davit-matikashvili-on-amendments-to-the-law-on-advertising-what-does-threat-have-to-do-with-it-the-distribution-system-applies-to-tv-channels-with-a-rating-above-1-and-not-to-those-below-1", event: advertising-law-matikashvili}
+  - {url: "https://interpressnews.ge/ka/article/887288-zhurnalisturi-etikis-kartia-kartul-ocnebas-moucodebs-gaicvios-reklamis-shesaxeb-kanonshi-dagegmili-cvlilebebi-romlebic-martivad-ikitxeba-rogorc-shuriszieba-damoukidebel-mediaze-propagandistuli-televiziebis-dasankcirebis-gamo"}
+  - {url: "https://interpressnews.ge/en/article/151540-shalva-papuashvili-georgia-itself-is-europe-it-needs-no-add-on-no-therefore-to-prove-our-europeanness-we-are-the-creators-of-europe-itself-not-only-in-the-cultural-sense-of-the-word-but-in-the-political-sense-as-well", event: papuashvili-georgia-is-europe}
+  - {url: "https://interpressnews.ge/ka/article/887290-mariam-lashxi-rodesac-bavshvs-ekitxebian-shia-tu-ar-shia-es-ar-nishnavs-rom-shimshilobs-upaso-saskolo-kveba-erti-shexedvit-zalian-kargad-zhgers-populisturad-zhgers-magram-amas-schirdeba-shesabamisi-gatvlebi", event: lashkhi-school-meals}
+  - {url: "https://interpressnews.ge/ka/article/887291-teona-akubardia-lukashenko-rusettan-sherigebashi-kartul-interess-ar-gaatarebs-es-ikneba-mediatoroba-rusetis-interesit-shalva-papuashvilma-ki-rac-ar-unda-ibakibukos-britaneli-ministri-ar-axsenebs-sakartvelos-xelisuplebas-da-saubrobs-kartul-ocnebaze", event: akubardia-lukashenko}
+  - {url: "https://interpressnews.ge/ka/article/887292-vladimer-putini-mteri-prontis-xazze-ukan-ixevs-chveni-bichebi-cin-miiceven", event: putin-10-december-remarks}
+  - {url: "https://interpressnews.ge/ka/article/887294-daagrove-meti-plus-kula-qoveldgiuri-shenazenebit-isargeble-sakartvelos-bankis-mravalperovani-shetavazebebit"}
+  - {url: "https://interpressnews.ge/ka/article/887295-didi-britanetis-parlamentshi-sakartvelos-shesaxeb-debatebi-gaimarteba", event: uk-parliament-debate-on-georgia}
+  - {url: "https://interpressnews.ge/en/article/151541-mariam-lashkhi-asking-a-child-whether-they-are-hungry-or-not-does-not-mean-they-are-starving-free-school-meals-sounds-very-good-at-first-glance-sounds-populist-but-it-requires-proper-calculations", event: lashkhi-school-meals}
+  - {url: "https://interpressnews.ge/en/article/151542-teona-akubardia-lukashenko-will-not-advance-georgian-interests-in-reconciliation-with-russia-it-will-be-mediation-in-russias-interest-and-no-matter-how-much-shalva-papuashvili-boasts-the-british-minister-does-not-mention-the-georgian-government-and-speaks-about-georgian-dream", event: akubardia-lukashenko}
+  - {url: "https://interpressnews.ge/en/article/151543-debates-on-georgia-to-be-held-in-the-uk-parliament", event: uk-parliament-debate-on-georgia}
+  - {url: "https://interpressnews.ge/en/article/151544-datafest-tbilisi-when-technological-knowledge-knows-no-age-or-geography"}
+  - {url: "https://interpressnews.ge/ka/article/887296-arasamtavrobo-organizaciebi-adamianis-uplebata-dacvis-saertashoriso-dges-sakartvelo-xvdeba-cixeebshi-ateulobit-sindisis-patimrit-magram-amave-orcliani-daugalavi-cinaagmdegobit-es-dge-amtkicebs-rom-shishma-ver-shecvala-xalxis-archevani", event: ngos-human-rights-day}
+  - {url: "https://interpressnews.ge/ka/article/887297-samegrelo-zemo-svanetis-saxelmcipo-rcmunebulis-administracia-didtovlobam-problemebi-shekmna-da-regionis-ramdenime-sopels-elektroenergia-ar-miecodeba-intensiurad-icmindeba-gzebi"}
+  - {url: "https://interpressnews.ge/ka/article/887298-premieri-chineti-tanamedrove-msoplioshi-ertaderti-mshvidobiani-zesaxelmcipoa-scored-amitom-aris-misi-roli-zalian-mnishvnelovani-chineti-sheizleba-magaliti-iqos-sxva-zesaxelmcipoebistvis-mshvidobastan-dakavshirebit-mtkice-xedvis-shenarchunebistvis"}
+  - {url: "https://interpressnews.ge/ka/article/887299-sopio-xorguani-archil-gordulazes-baton-muktaxoras-baton-archils-vetqvi-rom-sakrebulos-is-cevrebi-romlebsac-xelpasi-unda-gauzardon-arian-muktaxorebi-sakrebulo-ar-mushaobs-ik-sxedan-muktaxorebi"}
+  - {url: "https://interpressnews.ge/ka/article/887300-irakli-kobaxize-sakartveloshi-otxi-omis-gadatana-mogvicia-da-kargad-gvesmis-mshvidobis-realuri-pasi-scored-amitom-qvelapers-vaketebt-kveqanashi-mshvidobis-shesanarchuneblad-qvela-mtavrobam-qvelaperi-unda-gaaketos-omis-tavidan-asacileblad", event: kobakhidze-four-wars}
+  - {url: "https://interpressnews.ge/en/article/151545-non-governmental-organizations-georgia-marks-international-human-rights-day-with-dozens-of-prisoners-of-conscience-in-prisons-but-also-with-two-years-of-tireless-resistance-this-day-proves-that-fear-has-not-changed-the-peoples-choice", event: ngos-human-rights-day}
+  - {url: "https://interpressnews.ge/ka/article/887301-vladimer-putini-kvlav-mimachnia-rom-rusebi-da-ukrainelebi-erti-xalxia", event: putin-10-december-remarks}
+  - {url: "https://interpressnews.ge/en/article/151546-irakli-kobakhidze-we-had-to-endure-four-wars-in-georgia-and-understand-the-real-price-of-peace-well-that-is-precisely-why-we-are-doing-everything-to-maintain-peace-in-the-country-every-government-must-do-everything-to-prevent-war", event: kobakhidze-four-wars}
+  - {url: "https://interpressnews.ge/ka/article/887302-parlamentma-reklamis-shesaxeb-kanonshi-cvlilebebi-mesame-saboloo-mosmenit-miigo"}
+  - {url: "https://interpressnews.ge/en/article/151547-parliament-adopts-amendments-to-the-law-on-advertising-in-the-third-and-final-reading"}
+  - {url: "https://interpressnews.ge/ka/article/887303-stu-is-rektori-akademikosi-davit-gurgenize-saprangetis-diplomatiuri-da-saganmanatleblo-ucqebebis-carmomadgenlebs-shexvda"}
+  - {url: "https://interpressnews.ge/ka/article/887305-iranis-elchi-qochis-kandakebaze-es-gamosaxuleba-upro-parto-istoriul-geograpiul-sivrceshi-gavrcelebul-tradicias-ukavshirdeba-iranshi-gavrcelebuli-kvis-lomebic-am-memkvidreobis-cnobili-nimushebia"}
+  - {url: "https://interpressnews.ge/ka/article/887304-azartuli-tamashebis-shesaxeb-kanonshi-cvlilebebi-parlamentma-daamtkica", event: gambling-law}
+  - {url: "https://interpressnews.ge/en/article/151548-parliament-approves-amendments-to-the-law-on-gambling", event: gambling-law}
+  - {url: "https://interpressnews.ge/ka/article/887306-rusuli-media-azerbaijanis-elchi-rusetis-sagareo-sakmeta-saministroshi-daibares"}
+  - {url: "https://interpressnews.ge/ka/article/887307-kalta-mimart-genderuli-zaladobis-kampaniis-parglebshi-prokurorebma-mosaxleobastan-shexvedrebi-gamartes"}
+  - {url: "https://interpressnews.ge/ka/article/887308-nikol-pashiniani-samushao-vizitit-rusetshi-gaemgzavra"}
+  - {url: "https://interpressnews.ge/ka/article/887309-sakartvelos-advokatta-asociaciis-tavmjdomare-mediaciis-qovelcliur-porumshi-monacileobda", event: gba-mediation-forum}
+  - {url: "https://interpressnews.ge/ka/article/887310-verona-telavis-monakvetze-avtotransportis-mozraoba-tavisupalia"}
+  - {url: "https://interpressnews.ge/ka/article/887312-generaluri-prokurori-giorgi-gvarakize-qirgizetis-respublikis-sagangebo-da-sruluplebian-elchs-maksat-mamitkanovs-shexvda"}
+  - {url: "https://interpressnews.ge/ka/article/887313-vladimer-putini-rusets-ashsh-stan-urtiertobebis-gasanadgureblad-nabiji-ar-gadaudgams", event: putin-10-december-remarks}
+  - {url: "https://interpressnews.ge/ka/article/887314-religiis-saagentos-delegaciam-dazvervis-memkvidreobis-centri-moinaxula"}
+  - {url: "https://interpressnews.ge/ka/article/887315-reuters-rusetshi-birtvul-centrshi-momxdari-apetkebis-shedegad-dagupulebs-shoris-mecnierebi-arian-romlebic-eksperimentul-samxedro-proektebze-mushaobdnen"}
+  - {url: "https://interpressnews.ge/ka/article/887316-surogaciis-akrzalvis-shesaxeb-sakanonmdeblo-paketi-parlamentma-mesame-mosmenit-daamtkica", event: surrogacy-ban-final-reading}
+  - {url: "https://interpressnews.ge/ka/article/887317-parlamentma-miusapar-cxovelebtan-dakavshirebuli-sakanonmdeblo-cvlilebebi-sabolood-miigo", event: stray-animals-law-final}
+  - {url: "https://interpressnews.ge/en/article/151549-parliament-has-approved-the-legislative-package-on-banning-surrogacy-in-its-third-reading", event: surrogacy-ban-final-reading}
+  - {url: "https://interpressnews.ge/ka/article/887318-ashsh-dolaris-opicialuri-girebuleba-25880-lari-gaxda"}
+  - {url: "https://interpressnews.ge/ka/article/887319-kalta-mimart-zaladobis-cinaagmdeg-globaluri-kampaniis-parglebshi-prokuraturis-carmomadgenlebma-samegrelos-regionshi-shexvedrebi-gamartes"}
+  - {url: "https://interpressnews.ge/en/article/151550-parliament-has-given-final-approval-to-legislative-amendments-concerning-stray-animals", event: stray-animals-law-final}
+  - {url: "https://interpressnews.ge/ka/article/887320-gudauriposta-kobis-monakvetze-avtotransportis-mozraoba-akrzalulia"}
+  - {url: "https://interpressnews.ge/ka/article/887321-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba"}
+  - {url: "https://interpressnews.ge/ka/article/887322-galt-tagartma-somxetshi-ebrd-isa-da-evrokavshiris-kapitalis-bazris-mxardacheris-programis-shemajamebeli-goniszieba-gamarta"}
+  - {url: "https://interpressnews.ge/ka/article/887323-vladimer-putini-zelenskim-piradad-shexvedris-sakitxi-araertxel-daaqena-chamovides-rusetis-dedakalakshi-amashi-cudi-ra-aris-dae-chamovides", event: putin-10-december-remarks}
+  - {url: "https://interpressnews.ge/ka/article/887324-anonsi-11-dekemberi"}
+  - {url: "https://interpressnews.ge/ka/article/887325-mixeil-mesxis-stadionze-sadac-iberia-1999-s-da-crvena-zvezdas-shoris-matchia-dagegmili-usaprtxoebis-gansakutrebuli-zomebia-migebuli", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887326-mobiluri-paketebi-da-gamartivebuli-gadaxdebi-sakartvelos-bankis-biznes-mobilbanki-ganaxlda"}
+  - {url: "https://interpressnews.ge/ka/article/887327-chiatura-kacxis-monakvetze-avtotransportis-mozraoba-akrzalulia"}
+  - {url: "https://interpressnews.ge/ka/article/887328-saavtomobilo-gzebis-departamenti-gzebze-arsebul-vitarebasa-da-mozraobis-shezgudvebtan-dakavshirebit-inpormacias-avrcelebs"}
+  - {url: "https://interpressnews.ge/ka/article/887329-shss-movucodebt-gulshematkivrebs-ar-ahqvnen-provokaciul-mocodebebs-tavi-sheikavon-kanonsacinaagmdego-kmedebebisgan-kanondargvevis-titoeul-pakts-mohqveba-dauqovneblivi-da-mkacri-samartlebrivi-reagireba", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887330-volodimir-zelenski-acxadebs-rom-ruseti-kaliningradis-olkshi-40-000-ze-meti-adamianisgan-shemdgari-kombinirebuli-armiis-shekmnas-gegmavs"}
+  - {url: "https://interpressnews.ge/ka/article/887331-shss-tbilisshi-kartvel-da-serb-gulshematkivrebs-shoris-momxdar-pizikur-dapirispirebasa-da-samartlebriv-reagirebastan-dakavshirebit-inpormacias-avrcelebs"}
+  - {url: "https://interpressnews.ge/ka/article/887332-parlamenttan-saprotesto-akcia-lozungit-ara-miusapari-cxovelebis-genocids-kvlav-gaimarta", event: stray-animals-protests}
+  - {url: "https://interpressnews.ge/ka/article/887333-shs-ministri-matchze-maksimalurad-arian-mobilizebuli-specialuri-sapolicio-danaqopebi-qvelapers-gaaketeben-rata-mokalakeebis-usaprtxoeba-da-sazogadoebrivi-cesrigi-iknas-daculi-sportuli-gonisziebis-dros", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887334-donald-trampi-vpikrob-aizenkoti-israelis-shesanishnavi-premier-ministri-ikneba", event: israel-new-government}
+  - {url: "https://interpressnews.ge/ka/article/887335-giorgi-antaze-ruseti-arasodes-qopila-saxelmcipo-romelsac-dautmob-da-tavze-xels-gadagisvams-moskovi-sakartvelos-mimart-sul-civsisxlianad-mokmedebda-rac-sheexeba-axal-kanonebs-ocnebas-zgvari-akvs-cashlili-saparlamento-punkcia-pikciaa"}
+  - {url: "https://interpressnews.ge/ka/article/887336-iberia-1999-s-da-crvena-zvezdas-matchi-daicqo-kartveli-da-serbi-komagebis-tribunebi-gamijnulia-mat-shoris-policiis-kordoni-dgas", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887337-levan-sanikize-tornike-rizhvaze-clebi-martavda-acharas-txa-da-gigos-codnit-da-axla-gadacqvita-rom-codnaa-sachiro-schirdeba-londonis-skolashi-scavla-aba-ar-schirdeba-is-rom-tkvas-rac-satkmeli-akvs-albat-ar-acocxleben"}
+  - {url: "https://interpressnews.ge/ka/article/887338-ukrainis-sagareo-ucqebis-presspikeri-zelenskis-moskovshi-micveva-putinis-mcdelobaa-tavi-aaridos-realur-shexvedras-partniorebi-ar-unda-aqvnen-putinis-tamashebs", event: putin-10-december-remarks}
+  - {url: "https://interpressnews.ge/ka/article/887339-policiam-mixeil-mesxis-stadionis-teritoriidan-erti-piri-gaiqvana", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887391-grigol-vashaze-unda-davxurot-qvela-telearxi-amovida-qelshi-bodvebis-mosmena"}
+  - {url: "https://interpressnews.ge/ka/article/887340-maka-bochorishvili-chexetis-saparlamento-delegacias-shexvda"}
+  - {url: "https://interpressnews.ge/ka/article/887341-mixeil-mesxis-stadionze-iberiasa-da-crvena-zvezdas-matchi-dasrulda", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887342-dimitri-ckitishvili-tvalsachinoa-rom-moskovi-praktikulad-isrutavs-sakartvelos-tavis-politikur-sistemashi-lukashenko-ki-tamashobs-mediatoris-rols-rom-sheiputos-pormati-minski-neitraluri-ver-ikneba-radgan-mtlianad-okupirebulia-da-rusetis-xelshia"}
+  - {url: "https://interpressnews.ge/ka/article/887344-sandro-baramize-qvelam-icis-vin-arian-crvena-zvezdas-ultrasebi-da-ar-ushveben-evropis-camqvan-kveqnebshi-chvenc-uari-unda-gvetkva-saidan-moxvda-amdeni-adamianis-xelshi-xelketebi-ritac-kartvelebs-daerivnen-ramdeni-xuligani-serbi-daakaves", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887343-mixeil-mesxis-stadionis-mimdebared-xmauri-da-dapirispireba-iqo", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887345-israelis-parlamentma-axali-mtavroba-daamtkica-premier-ministri-gadi-aizenkoti-gaxda", event: israel-new-government}
+  - {url: "https://interpressnews.ge/ka/article/887346-kartveli-komagebis-nacilma-mixeil-mesxis-saxelobis-stadionis-teritoria-datova-adgilze-rcheba-policia", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887347-serbuli-crvena-zvezdas-komagebma-mixeil-mesxis-stadioni-avtobusebit-datoves", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887348-donald-trampis-gancxadebit-gadi-aizenkoti-tetr-saxlshi-miicvia", event: israel-new-government}
+  - {url: "https://interpressnews.ge/ka/article/887349-kaia-kalasi-vulocav-premier-ministr-gadi-aizenkots-axali-mtavrobis-chamoqalibebas-romelic-regionshi-cvlilebebis-shesazleblobas-hkmnis", event: israel-new-government}
+  - {url: "https://interpressnews.ge/ka/article/887350-ursula-pon-der-laieni-vulocav-gadi-aizenkots-gamoviqenot-es-shesazlebloba-evropasa-da-israels-shoris-urtiertobebis-gadatvirtvistvis", event: israel-new-government}
+  - {url: "https://interpressnews.ge/ka/article/887351-kievshi-rusetis-mxridan-tavdasxmis-shedegad-samxretis-xidi-da-metro-dazianda-arian-dagupulebi"}
+  - {url: "https://interpressnews.ge/ka/article/887352-azerbaijanis-sagareo-saministro-evrokavshiris-gancxadeba-ali-kerimlis-shesaxeb-blokis-ormagi-standartebis-kidev-erti-magalitia"}
+  - {url: "https://interpressnews.ge/ka/article/887407-kibertaglitebi-qalbi-aplikaciebit-teleponebze-kontrolis-mopovebas-cdiloben"}
+  - {url: "https://interpressnews.ge/ka/article/887405-tibisis-mxardacherit-metro-logistikma-axali-sasacqobe-meurneoba-gaxsna"}
+  - {url: "https://interpressnews.ge/ka/article/887394-alte-universitetis-propesiebis-porumi-zugdidshi-carmatebit-dasrulda"}
+  - {url: "https://interpressnews.ge/ka/article/887389-isurve-axali-saxli-saaxalclod-da-isargeble-57-000-laramde-pasdaklebit-avenew-shi"}
+  - {url: "https://interpressnews.ge/ka/article/887364-biblusshi-11-dekembers-saaxalclo-gamis-marketi-gaimarteba-pasdakleba-sachukrebi-kvesti-da-gasartobi-programa"}
+  - {url: "https://interpressnews.ge/ka/article/887358-sheizinet-sasurveli-hiundai-tibisi-lizingis-gansakutrebuli-pirobebit"}
+  - {url: "https://interpressnews.ge/ka/article/887353-volodimir-zelenski-ashsh-ze-davinaxe-shezgudvebi-sadazvervo-monacemebshi-shezgudvebi-patriot-is-raketebze-ar-minda-am-tamashis-tamashi"}
+  - {url: "https://interpressnews.ge/ka/article/887354-cageri-meles-monakvetze-avtotransportis-mozraoba-akrzalulia"}
+  - {url: "https://interpressnews.ge/ka/article/887355-media-ursula-pon-der-laieni-da-antonio-koshta-si-zinpins-shexvdebian"}
+  - {url: "https://interpressnews.ge/ka/article/887356-ra-sad-rodis-niu-iorkshi-sakartvelos-bankis-mxardacherit-kartuli-diasporistvis-intelektualuri-turniri-gaimarteba"}
+  - {url: "https://interpressnews.ge/ka/article/887357-giorgi-melashvili-ruseti-ar-tvlis-rom-okupacia-soxumsa-da-cxinvalshi-misi-saelchoebi-man-unda-gamoascoros-es-barieri-sakartvelom-unda-gadalaxos-okupaciis-pirobebshi-normalizacias-gvtavazoben-dst-shi-dabruneba-ki-am-realobas-de-pakto-legitimacias-mianichebda"}
+  - {url: "https://interpressnews.ge/ka/article/887359-ashsh-is-carmomadgenelta-palatam-iranis-cinaagmdeg-omis-shecqvetastan-dakavshirebul-rezolucias-mxari-dauchira"}
+  - {url: "https://interpressnews.ge/ka/article/887360-ursula-pon-der-laieni-acxadebs-rom-evrokomisiis-prezidentis-postze-mesame-vadit-darchenas-ar-gegmavs"}
+  - {url: "https://interpressnews.ge/en/article/151551-the-pension-fund-of-georgia-publishes-a-new-blog-your-guide-to-the-procedures-for-receiving-and-assigning-a-funded-pension"}
+  - {url: "https://interpressnews.ge/ka/article/887361-imeretis-municipalitetebshi-gzis-gacmenditi-samushaoebi-grzeldeba-mosaxleobis-nacili-kvlav-elektroenergiis-gareshea-darchenili", event: imereti-road-clearing}
+  - {url: "https://interpressnews.ge/en/article/151552-road-clearing-works-continue-in-imereti-municipalities-part-of-the-population-remains-without-electricity", event: imereti-road-clearing}
+  - {url: "https://interpressnews.ge/ka/article/887362-media-marko-rubiom-shesazloa-tanamdeboba-2027-clis-pirvelive-tveebshi-datovos-da-saprezidento-kampania-daicqos"}
+  - {url: "https://interpressnews.ge/ka/article/887363-ekpertizis-daskvnit-veraze-17-clis-nikoloz-gunashvilis-mkvlelobistvis-da-3-piris-mkvlelobis-mcdelobistvis-dakavebuli-42-clis-nika-kapanaze-sheracxadia", event: vera-murder-trial}
+  - {url: "https://interpressnews.ge/en/article/151553-according-to-the-forensic-examination-conclusion-42-year-old-nika-kapanadze-arrested-for-the-murder-of-17-year-old-nikoloz-ghunashvili-and-the-attempted-murder-of-3-individuals-in-vera-is-legally-sane", event: vera-murder-trial}
+  - {url: "https://interpressnews.ge/ka/article/887365-samokalako-idea-xelovnuri-intelektis-tanamshromlobis-msoplio-organizaciis-dapuznebis-shesaxeb-shetanxmebis-ratipicireba-asaxavs-sagareo-politikuri-kursis-cvlilebis-kidev-ert-gamovlinebas-da-achens-seriozul-kitxvebs", event: civic-idea-ai-organization}
+  - {url: "https://interpressnews.ge/ka/article/887366-iranis-erovnuli-usaprtxoebis-umaglesi-sabchos-mdivani-beniamin-netaniahuze-gazas-qasabi-romelic-iranis-damarcxebaze-ocnebobda-damarcxda-da-xelisuplebas-chamoshorda"}
+  - {url: "https://interpressnews.ge/ka/article/887367-veraze-nikoloz-gunashvilis-mkvlelobistvis-da-3-piris-mkvlelobis-mcdelobistvis-braldebuli-nikoloz-kapanazis-mimart-prokuratura-uvado-tavisuplebis-agkvetas-itxovs", event: vera-murder-trial}
+  - {url: "https://interpressnews.ge/en/article/151554-civic-idea-the-ratification-of-the-agreement-on-the-establishment-of-the-world-artificial-intelligence-cooperation-organization-reflects-another-manifestation-of-a-foreign-policy-shift-and-raises-serious-questions", event: civic-idea-ai-organization}
+  - {url: "https://interpressnews.ge/en/article/151555-prosecution-demands-life-imprisonment-for-nikoloz-kapanadze-accused-of-the-murder-of-nikoloz-ghunashvili-and-the-attempted-murder-of-3-individuals-in-vera", event: vera-murder-trial}
+  - {url: "https://interpressnews.ge/ka/article/887368-shs-ministris-qopili-moadgilis-merab-malanias-shvili-giorgi-malania-giga-avalianis-sakmeze-sasamartlom-damnashaved-cno", event: malania-verdict}
+  - {url: "https://interpressnews.ge/ka/article/887369-irakli-kobaxize-gulitadad-vulocav-gadi-aizenkots-israelis-premier-ministrobas-moutmenlad-veli-chveni-ormxrivi-partniorobis-kidev-upro-gazlierebas", event: israel-new-government}
+  - {url: "https://interpressnews.ge/en/article/151556-court-finds-giorgi-malania-son-of-former-deputy-minister-of-internal-affairs-merab-malania-guilty-in-the-giga-avaliani-case", event: malania-verdict}
+  - {url: "https://interpressnews.ge/ka/article/887370-sopio-xorguani-irakli-zarkua-da-archil-gordulaze-gansakutrebuli-muktaxorebi-arian-zarkuas-hgonia-rom-parlamentshi-misi-mtavari-punkciaa-kaxa-kalazis-damcveli-iqos-gordulazis-punkcia-ki-lanzgva-tatxvaa", event: khorguani-zarkua-gorduladze}
+  - {url: "https://interpressnews.ge/en/article/151557-irakli-kobakhidze-i-warmly-congratulate-gadi-eisenkot-on-becoming-prime-minister-of-israel-i-look-forward-to-further-strengthening-our-bilateral-partnership", event: israel-new-government}
+  - {url: "https://interpressnews.ge/ka/article/887371-tvitneburad-dakavebul-micis-nakvetebze-sakutrebis-uplebis-agiareba-2029-clis-pirvel-ianvramde-gagrzeldeba"}
+  - {url: "https://interpressnews.ge/ka/article/887372-nika-cherkezishvili-tbilisis-meriam-rustavelis-gamziris-reabilitaciastan-dakavshirebit-5-tenderi-gamoacxada-me-6-tenderi-am-dromde-mimdinarea-ekvsive-tendershi-konkurencia-aris-nulovani-es-shemtxveviti-garemoeba-ar-aris-romlis-ugulebelqopac-sheizleba"}
+  - {url: "https://interpressnews.ge/ka/article/887373-eka-kupataze-giorgi-malanias-damnashaved-cnobaze-sakartvelo-chven-es-omi-ertad-moviget-da-amistvis-madloba-vkvdebi-qovel-tkmaze-magram-ho-giga-avalians-gvelivit-gauchechkves-tavi-maksimaluri-sasjelis-molodini-makvs", event: malania-verdict}
+  - {url: "https://interpressnews.ge/en/article/151558-sopho-khorguani-irakli-zarkua-and-archil-gorduladze-are-exceptional-freeloaders-zarkua-thinks-his-main-function-in-parliament-is-to-defend-kakha-kaladze-while-gorduladzes-function-is-scolding-and-berating", event: khorguani-zarkua-gorduladze}
+  - {url: "https://interpressnews.ge/ka/article/887374-sakartvelos-teknikur-universitetshi-mtis-saertashoriso-dgisadmi-mizgvnili-gonisziebebis-kvireuli-sazeimo-dajildoebis-ceremoniit-dasrulda"}
+  - {url: "https://interpressnews.ge/en/article/151559-eka-kupatadze-on-giorgi-malanias-conviction-georgia-we-won-this-war-together-and-thank-you-for-this-i-die-every-time-i-say-it-yet-yes-giga-avalianis-head-was-crushed-like-a-snake-i-expect-the-maximum-sentence", event: malania-verdict}
+  - {url: "https://interpressnews.ge/ka/article/887375-zura-sharashenize-kartvel-komagebze-rac-gushin-stadionze-xdeboda-kavshirshi-ar-iqo-sakartvelostan-kartveli-gulshematkivari-aseti-ar-aris-es-iqo-gabrazebuli-xalxi-da-shedegmac-ar-daaqovna-cavaget-serbebma-caiges-is-rac-undodat", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887376-nacionaluri-mozraoba-tbilisis-merias-rustavelis-gamzirsa-da-mis-mimdebared-gantavsebuli-sashualo-da-mcire-biznesis-dasaxmareblad-6-punktian-gegmas-stavazobs"}
+  - {url: "https://interpressnews.ge/en/article/151560-zura-sharashenidze-on-georgian-fans-what-happened-at-the-stadium-yesterday-had-nothing-to-do-with-georgia-a-georgian-supporter-is-not-like-that-that-was-angry-people-and-the-result-followed-immediately-we-lost-the-serbs-took-what-they-wanted", event: iberia-crvena-zvezda-match}
+  - {url: "https://interpressnews.ge/ka/article/887377-gzebis-departamenti-uxvi-nalekis-intensiuri-tovis-da-dabali-temperaturis-gamo-gzebis-calkeul-monakvetebze-shezgudvebia"}
+  - {url: "https://interpressnews.ge/ka/article/887378-jorjia-meloni-libia-ukrainis-omshi-ar-unda-chaitrion-es-aris-citeli-xazi-romlis-gadakvetac-daushvebelia"}
+  - {url: "https://interpressnews.ge/ka/article/887379-giorgi-sharashize-grigol-vashazis-rusettan-damokidebuleba-cnobilia-da-am-mxriv-misi-sentimentebi-ar-gamkvirvebia-magram-tavad-pakti-rom-ruseti-angarishgasacevi-zalaa-suleli-unda-iqo-adamiani-ar-agiaro", event: vashadze-russia-statement-reactions}
+  - {url: "https://interpressnews.ge/ka/article/887380-merab-malania-misi-shvilis-damnashaved-cnobaze-martla-shokshi-var-ar-velodi-aset-usamartlobas-mosamartlem-utquar-mtkicebulebebad-chatvala-is-varaudebi-romelic-sakmeshi-mdidari-pantaziis-mkone-adamianebma-chaceres", event: malania-verdict}
+  - {url: "https://interpressnews.ge/en/article/151561-giorgi-sharashidze-grigol-vashadzes-attitude-toward-russia-is-known-so-his-sentiments-in-this-regard-did-not-surprise-me-but-as-for-the-fact-itself-that-russia-is-a-force-to-be-reckoned-with-one-would-have-to-be-a-fool-not-to-acknowledge-it", event: vashadze-russia-statement-reactions}
+  - {url: "https://interpressnews.ge/ka/article/887381-akaki-aladashvili-grigol-vashazis-gancxadeba-chemtvis-saintereso-ar-aris-is-2008-clis-omis-shemdeg-pirdapir-ambobda-rom-rusuli-kulturis-adamiania", event: vashadze-russia-statement-reactions}
+  - {url: "https://interpressnews.ge/ka/article/887382-tegetas-jildom-romelic-tanamshromlebistvis-sheikmna-a-design-award-sa-da-london-design-awards-ze-gaimarjva"}
+  - {url: "https://interpressnews.ge/en/article/151562-merab-malania-on-his-sons-conviction-i-am-truly-in-shock-i-did-not-expect-such-injustice-the-judge-considered-assumptions-written-into-the-case-by-people-with-rich-imaginations-as-indisputable-evidence", event: malania-verdict}
+  - {url: "https://interpressnews.ge/ka/article/887383-galt-tagarti-qazaxetis-ekonomikis-shesaxeb-axal-angarishs-akveqnebs-da-centraluri-aziis-kveqnebis-kvlevas-apartoebs"}
+  - {url: "https://interpressnews.ge/ka/article/887384-sakartvelos-advokatta-asociaciam-mediaciis-qovelcliur-porums-mediacia-advokatebistvis-umaspinzla", event: gba-mediation-forum}
+  - {url: "https://interpressnews.ge/ka/article/887386-giorgi-malanias-advokati-mosamartlis-mier-migebuli-gadacqvetileba-arasamartliani-araobiekturi-da-ukanonoa-bunebrivia-shesabamis-shepasebas-mivcemt-da-saapelacio-sasamartloshi-gavasachivrebt", event: malania-verdict}
+  - {url: "https://interpressnews.ge/ka/article/887385-ierusalimis-patriarkma-religiis-saagentosa-da-sakartvelos-martlmadidebeli-eklesiis-delegaciebi-miigo"}
+  - {url: "https://interpressnews.ge/ka/article/887387-comcom-i-reklamis-shesaxeb-kanonis-shesabamisad-televiziebis-reitingebs-2027-clis-ianvridan-gamoakveqnebs", event: comcom-tv-ratings}
+  - {url: "https://interpressnews.ge/en/article/151563-comcom-to-publish-tv-ratings-starting-january-2027-under-the-law-on-advertising", event: comcom-tv-ratings}
+  - {url: "https://interpressnews.ge/ka/article/887388-kievis-centrshi-avtomobilis-apetkebis-shedegad-4-adamiani-daigupa"}
+  - {url: "https://interpressnews.ge/ka/article/887390-prokuratura-mascavlebel-giga-avalianis-janmrtelobis-jgupurad-ganzrax-mzime-dazianebashi-daxmarebis-paktze-giorgi-malanias-damnashaved-cnobastan-dakavshirebit-inpormacias-avrcelebs", event: malania-verdict}
+  - {url: "https://interpressnews.ge/ka/article/887392-zurab-japarize-tornike-rizhvazes-radgan-gamochndi-ramdenime-kitxva-makvs-cerili-tu-martla-sheni-dacerilia-vin-gabralebda-rom-barigebs-mparvelobdi-tvitmkvlelobamde-vin-migiqvana-da-es-tvitmkvlelobis-mcdeloba-iqo-tu-vinmem-gesrola", event: japaridze-rizhvadze}
+  - {url: "https://interpressnews.ge/ka/article/887393-mixeil-saakashvili-grigol-vashazeze-chems-gverdze-politikuri-gigantebi-gushin-carmatebuli-saxelmcipo-msaxurebi-dges-ras-carmoadgenen-luzerebs-moqiqine-tavebs-da-arapers-sxvas", event: saakashvili-on-vashadze}
+  - {url: "https://interpressnews.ge/en/article/151564-zurab-japaridze-to-tornike-rizhvadze-since-youve-popped-up-i-have-a-few-questions-was-the-note-really-written-by-you-who-was-accusing-you-of-covering-for-drug-dealers-who-drove-you-to-suicide-and-was-it-a-suicide-attempt-or-did-someone-shoot-you", event: japaridze-rizhvadze}
+  - {url: "https://interpressnews.ge/ka/article/887395-shalva-papuashvili-vetos-upleba-aris-mtavari-instrumenti-mcire-kveqnistvis-da-amis-chamortmevit-evrokavshiri-ubralod-ikceva-ramdenime-zlieri-saxelmcipos-dominaciis-kvesh-mqop-gaertianebad-romelsac-agaraperi-ekneba-saerto-evrokavshiris-girebulebebtan", event: papuashvili-veto}
+  - {url: "https://interpressnews.ge/en/article/151565-mikheil-saakashvili-on-grigol-vashadze-what-are-political-giants-at-my-side-successful-civil-servants-yesterday-today-losers-croaking-heads-and-nothing-else", event: saakashvili-on-vashadze}
+  - {url: "https://interpressnews.ge/en/article/151566-shalva-papuashvili-the-right-of-veto-is-the-main-instrument-for-a-small-country-and-by-taking-this-away-the-eu-simply-turns-into-an-association-dominated-by-a-few-powerful-states-that-will-have-nothing-in-common-with-eu-values", event: papuashvili-veto}
+  - {url: "https://interpressnews.ge/ka/article/887396-shalva-papuashvili-chveni-mocodeba-rusetisadmi-kvlav-rcheba-rom-agiaros-teritoriuli-mtlianoba-da-am-barieris-moxsnis-shemdeg-agar-ikneba-dabrkoleba-ar-vici-dialogi-ras-shematebs-an-moaklebs-magram-amis-gadacqveta-rusets-martivad-sheuzlia", event: papuashvili-appeal-to-russia}
+  - {url: "https://interpressnews.ge/ka/article/887397-evrokavshiris-elchma-daadastura-rom-evrokomisiam-ukrainis-mtavrobas-cerili-gaugzavna-romelic-kveqnis-mier-nakisri-valdebulebebis-shesrulebis-tempi-iqo-gakritikebuli"}
+  - {url: "https://interpressnews.ge/en/article/151567-shalva-papuashvili-our-appeal-to-russia-remains-that-it-recognize-territorial-integrity-and-once-this-barrier-is-removed-there-will-be-no-other-obstacle-i-dont-know-what-dialogue-will-add-or-take-away-but-russia-can-easily-decide-this", event: papuashvili-appeal-to-russia}
+  - {url: "https://interpressnews.ge/ka/article/887398-shalva-papuashvili-tornike-rizhvazeze-rodesac-aseti-nabijis-cin-datovebs-cerils-adamiani-ar-mgonia-rom-tquili-daceros-vendobi-im-ganmartebas-rac-mashin-vnaxet-mis-cerilshi-sxva-raime-satkmeli-rom-hkonoda-baton-tornikes-itqoda"}
+  - {url: "https://interpressnews.ge/ka/article/887399-shalva-papuashvili-did-britanetshi-sakartvelos-shesaxeb-dagegmil-debatebze-es-didi-britanetis-parlamentis-cevrebis-sakmea-nebismier-sakitxze-sheuzliat-debatebi-chven-michveuli-vart-tavdasxmebs-chemi-rcheva-martivia-pativi-scen-sakartvelos-suverenitets", event: uk-parliament-debate-on-georgia}
+  - {url: "https://interpressnews.ge/ka/article/887400-sakartvelos-bankis-mxardacherit-merani-molshi-dressup-is-axali-magaziebi-gaixsna"}
+  - {url: "https://interpressnews.ge/ka/article/887401-mixail-galuzini-zurabashviltan-shexvedras-mtlianobashi-sasargeblod-vapasebt-rig-sakitxebze-konkretul-shetanxmebebs-mivagciet-vadasturebt-chvens-giaobas-kartvel-momlaparakeblebtan-chavatarot-shemdgomi-shexvedrebi", event: galuzin-zurabashvili}
+  - {url: "https://interpressnews.ge/en/article/151568-shalva-papuashvili-on-planned-debates-on-georgia-in-the-uk-this-is-a-matter-for-members-of-the-uk-parliament-they-can-debate-any-issue-we-are-used-to-attacks-my-advice-is-simple-respect-georgias-sovereignty", event: uk-parliament-debate-on-georgia}
+  - {url: "https://interpressnews.ge/ka/article/887402-shalva-papuashvili-manipulaciaa-titkos-vinmes-hiperpopulaciis-problemis-agmopxvris-gzad-carmoudgenia-evtanazia-mtavari-problema-aris-upasuxismgeblo-mepatroneebi-romlebic-lekvebs-agdeben-kuchashi-saxelmcipo-apirebs-seriozulad-miudges-am-sakitxs"}
+  - {url: "https://interpressnews.ge/en/article/151569-mikhail-galuzin-we-assess-the-meeting-with-zurabashvili-as-useful-overall-we-reached-concrete-agreements-on-a-number-of-issues-we-confirm-our-openness-to-holding-further-meetings-with-georgian-negotiators", event: galuzin-zurabashvili}
+  - {url: "https://interpressnews.ge/ka/article/887403-shalva-papuashvili-sakartveloshi-ashsh-is-elchis-movaleobis-shemsrulebels-shexvda", event: papuashvili-us-charge}
+  - {url: "https://interpressnews.ge/ka/article/887404-shalva-papuashvili-ashsh-is-elchis-movaleobis-shemsrulebeltan-gamovtkvi-mzaoba-sando-partnioroba-vachvenot-tumca-sachiroa-ashsh-sganac-iqos-shesabamisi-nabijebi-chveni-azria-rom-namdvil-xelshesaxeb-partniorobas-chavuqarot-sapuzveli", event: papuashvili-us-charge}
+  - {url: "https://interpressnews.ge/ka/article/887406-chinetis-tavdacvis-saministro-chineti-da-britaneti-samxedro-kavshirebis-gazlierebasa-da-tanamshromlobis-gapartoebaze-shetanxmdnen"}
+  - {url: "https://interpressnews.ge/ka/article/887408-gegmuri-sareabilitacio-samushaoebis-gamo-energo-pro-jorjias-kselshi-arsebuli-abonentebis-nacils-elektroenergiis-micodeba-sheezgudeba"}
+  - {url: "https://interpressnews.ge/ka/article/887409-rusebma-zaporozhieshi-mikroavtobuss-daartqes-5-adamiani-daigupa-da-7-dashavda"}
+  - {url: "https://forbes.ge/sashualo-zomis-satsarmoebshi-khelphasi-mskhvili-kompaniebisas-414-larith-aghemateba"}
+  - {url: "https://interpressnews.ge/ka/article/887410-sakartvelos-teknikuri-universitetis-mecnierebma-uclan-cyprus-shi-saertashoriso-proekt-eric-ge-is-parglebshi-trenerta-treningshi-miiges-monacileoba"}
+  - {url: "https://interpressnews.ge/ka/article/887411-sakartvelos-delegaciam-jvris-monasteri-moiloca"}
+  - {url: "https://interpressnews.ge/ka/article/887412-ashsh-dolaris-opicialuri-girebuleba-25876-lari-gaxda"}
+  - {url: "https://interpressnews.ge/ka/article/887413-evrokavshiris-sabchom-ukrainistvis-daxmarebis-saxit-kidev-3-miliardamde-evros-gamoqopa-daamtkica"}
+  - {url: "https://interpressnews.ge/ka/article/887414-mcerali-guram-petriashvili-gardaicvala"}
+  - {url: "https://forbes.ge/telegraphi-msophlios-16-ulamazes-sastumros-shorisaa"}
+  - {url: "https://interpressnews.ge/ka/article/887415-sakartvelos-bankis-mxardacherit-500-global-in-eurasia-s-me-11-nakadis-demo-dge-gaimarta", event: 500-global-demo-day}
+  - {url: "https://interpressnews.ge/ka/article/887416-anonsi-12-dekemberi"}
+  - {url: "https://forbes.ge/saqarthvelos-bankis-mkhardatcherith-500-global-in-eurasia-s-me-11-nakadis-demo-dghe-gaimartha", event: 500-global-demo-day}
+  - {url: "https://interpressnews.ge/ka/article/887424-kibertaglitobis-axali-skema-qalbi-aplikaciebit-taglitebi-momxmareblebis-mobilur-teleponebze-cvdomas-cdiloben"}
+  - {url: "https://interpressnews.ge/ka/article/887417-levan-xabeishvili-tamazashvili-anu-bizinas-shs-ministri-turketshi-quris-asacevad-daibares"}
+  - {url: "https://interpressnews.ge/ka/article/887418-salome-zurabishvili-usamshoblo-rezhimi-provokacias-provokaciaze-gvicqobs-dge-ar-gadis-axali-gaugonari-kanoni-ar-gamoagoron-kveqana-saglejad-gadasces-korupciasa-da-kriminalur-samqaros-es-ori-rusetis-mparvelobit-ganagebs-akaurobas-ar-sheveguot"}
+  - {url: "https://interpressnews.ge/ka/article/887419-narkotikuli-sashualebis-ukanono-shezenis-shenaxvis-da-realizaciis-xelshecqobis-paktze-braldebulebs-19-19-clit-tavisuplebis-agkveta-miesajat"}
+  - {url: "https://interpressnews.ge/ka/article/887420-evrokavshiris-elchi-rodesac-tavisupali-media-ar-arsebobs-mokalake-cqdeba-realobas-shecdomashia-sheqvanili-da-manipulaciis-msxverpli-xdeba-zhurnalistika-am-rtul-periodshi-unda-ara-mxolod-gadarches-is-unda-darches-zlieri"}
+  - {url: "https://interpressnews.ge/ka/article/887421-tbilisi-enerji-gazsadenze-dagegmili-samushaoebis-gamo-nucubizis-perdobisa-da-mimdebare-teritoriaze-8-000-abonents-gazmomarageba-droebit-sheucqdeba"}
+  - {url: "https://interpressnews.ge/ka/article/887422-volodimir-zelenski-vetanxmebi-nato-s-generaluri-mdivnisa-da-cia-is-direktoris-shepasebas-rom-putini-ar-ikneba-molaparakebebistvis-mzad-gazapxulamde-magram-vin-tkva-rom-mzad-ikneba-gazapxulze"}
+  - {url: "https://interpressnews.ge/ka/article/887423-solo-momxmareblebi-merani-molshi-arsebul-dressup-is-magaziebshi-20-iani-pasdaklebit-isargebleben"}
+  - {url: "https://interpressnews.ge/ka/article/887425-nikoloz-vashakize-sakartvelos-ucnauri-cnobierebis-adamianebi-martaven-partniori-agar-dagvrcha-ar-aris-gamoricxuli-rusettan-urtiertobis-gamcvavebac-vis-daeqrdnobian-chinets-meti-sakme-ar-akvs-chaerios-pekintan-urtiertoba-xapangia"}
+  - {url: "https://interpressnews.ge/ka/article/887426-premieri-kutaisis-aeroportshi-vxsnit-damoukidebeli-sakartvelos-istoriashi-qvelaze-grzel-3-500-metrian-asapren-dasapren-zols-kveqanas-akvs-qvela-piroba-ikces-regionul-saaviacio-da-logistikur-centrad-da-zalisxmevas-ar-davishurebt"}
+  - {url: "https://interpressnews.ge/ka/article/887427-jared-kushneri-acxadebs-rom-ashsh-m-ukrainam-da-evropam-ukrainis-armiis-omisshemdgomi-ricxovnobisa-da-strukturis-sakitxi-ganixiles"}
+  - {url: "https://interpressnews.ge/ka/article/887428-politico-evrokavshiri-rusetis-cinaagmdeg-sankciebis-22-e-paketze-shetanxmda"}
+  - {url: "https://interpressnews.ge/ka/article/887429-maka-bochorishvili-ashsh-s-sakmeta-droebit-rcmunebuls-kortni-ostrians-shevxvdi-mimovixilet-sakartvelosa-da-ashsh-s-shoris-urtiertobebis-dgis-cesrigi-da-perspektivebi"}
+  - {url: "https://interpressnews.ge/ka/article/887430-donald-trampi-vladimer-putini-sadgesascaulo-cecxlis-shecqvetas-datanxmda-sabolood-shevtanxmdit-tqveta-gacvlaze-ra-drosac-3-404-patimari-shezlebs-saxlshi-sakutar-ojaxebtan-dabrunebas-tito-kveqnidan-1-702"}
+  - {url: "https://interpressnews.ge/ka/article/887431-giorgi-sharashize-tornike-rizhvazes-migebuli-akvs-instrukcia-tvitcenzuris-rezhimshia-adamians-romelmac-sikvdils-chaxeda-tvalebshi-kitxvebze-pasuxis-gambedaoba-ver-ekneba-saxelmcipo-imarteba-mapiozur-kriminaluri-garchevebit"}
+  - {url: "https://interpressnews.ge/ka/article/887432-parlamenttan-mokalakeebma-shinaur-da-binadar-cxovelebtan-dakavshirebuli-kanoni-kvlav-gaaprotestes-da-misi-gacveva-moitxoves", event: stray-animals-protests}
+  - {url: "https://interpressnews.ge/ka/article/887433-murman-dumbaze-rizhvaze-moadga-sarpis-sabazhos-magram-ivanishvilma-agar-miigo-da-gabrunda-scavla-parsi-mgonia-rodidan-scavlobs-ra-puli-gadaixada-rogor-shevida-britanetshi-300-milioni-rom-moipara-es-aris-gansakutrebuli-reputacia"}
+  - {url: "https://interpressnews.ge/ka/article/887434-marneulshi-avtosagzao-shemtxvevas-erti-piri-emsxverpla"}
+  - {url: "https://interpressnews.ge/ka/article/887435-gedevan-popxaze-specsamsaxurebi-mushaoben-qvela-partiashi-shegzavnilia-agentura-mtavari-amocanaa-gazapxulze-ertiani-prontit-gamovidet-grigol-vashazis-gancxadebebi-ki-mavnebluria-rasac-ocneba-iqenebs-rom-minsks-eaxlos-vasaluri-pirobebit", event: popkhadze-agents}
+  - {url: "https://interpressnews.ge/ka/article/887436-gudauriposta-kobis-monakvetze-avtotransportis-mozraoba-akrzalulia"}
+  - {url: "https://interpressnews.ge/ka/article/887437-stiv-uitkopi-trampis-mizani-nateli-rcheba-omis-damtavreba-konpliktis-ganaxlebis-riskis-shemcireba-da-xangrzlivi-mshvidobisa-da-ketildgeobistvis-niadagis-momzadeba"}
+  - {url: "https://interpressnews.ge/en/article/151570-gedevan-popkhadze-intelligence-services-are-at-work-agents-have-been-planted-in-every-party-and-the-main-task-is-to-take-a-united-front-in-the-spring-grigol-vashadzes-statements-are-harmful-and-georgian-dream-is-using-them-as-a-pretext-to-approach-minsk-under-vassal-like-conditions", event: popkhadze-agents}
+  - {url: "https://interpressnews.ge/ka/article/887438-reuters-ashsh-is-senatma-shatdaunis-tavidan-asacileblad-dapinansebis-kanonproekti-miigo"}
+  - {url: "https://interpressnews.ge/ka/article/887439-serbetis-dedakalak-belgradis-maxloblad-mdebare-sacarmoshi-zlieri-apetkeba-moxda-arian-dashavebulebi", event: serbia-plant-explosion}
+  - {url: "https://interpressnews.ge/ka/article/887440-volodimir-zelenski-ashsh-is-prezidentma-shobisa-da-saaxalclo-dgesascaulebis-periodshi-cecxlis-shecqveta-shemogvtavaza-da-ukraina-amas-mxars-uchers-es-cxra-dge-adamianebs-shesazleblobas-miscems-igrznon-rom-diplomatia-mushaobs"}
+  - {url: "https://interpressnews.ge/ka/article/887441-reuters-ashsh-is-kalak-miluokishi-sheiaragebulma-pirma-islamur-centrtan-cecxli-gaxsna-rasac-msxverpli-mohqva"}
+  - {url: "https://interpressnews.ge/ka/article/887442-shss-policiam-ukanono-cecxlsasroli-iaragi-da-sabrzolo-masala-mat-shoris-8-pistoleti-erti-avtomati-mchidebi-da-ateulobit-vazna-amoigo-dakavebulia-7-piri"}
+  - {url: "https://interpressnews.ge/ka/article/887443-media-serbetshi-momxdari-apetkebis-shedegad-daaxloebit-300-adamiani-dashavda", event: serbia-plant-explosion}
+  - {url: "https://interpressnews.ge/ka/article/887444-gzebis-departamenti-uxvi-nalekis-intensiuri-tovis-dabali-temperaturisa-da-karbukis-gamo-saavtomobilo-gzebis-calkeul-monakvetebze-gadaadgilebis-rtuli-pirobebia"}
+  - {url: "https://interpressnews.ge/ka/article/887445-rusuli-media-rusetshi-ec-kanonieri-kurdi-badri-koguashvili-daakaves"}
+  - {url: "https://forbes.ge/thibisi-biznesdajildoeba-athi-tslisaa-proeqti-ganvlil-athtsleuls-ajamebs-da-saiubileo-tharighs-siakhleebith-khvdeba"}
+  - {url: "https://interpressnews.ge/ka/article/887446-iuri-ushakovi-donald-trampma-zavisa-da-tqveebis-gacvlis-shesaxeb-vladimer-putinis-cinadadebas-mxari-dauchira"}
+  - {url: "https://interpressnews.ge/ka/article/887447-shss-tbilisshi-dakavebulia-piri-romelic-9-dekembers-shenigbuli-xelshi-rkinis-joxit-mivida-ert-erti-sacxovrebeli-korpusis-saparkinge-sivrceshi-saidanac-magali-zabvis-kabeli-moipara-da-shemtxvevis-adgilidan-miimala"}
+  - {url: "https://interpressnews.ge/en/article/151571-ministry-of-internal-affairs-an-individual-has-been-arrested-in-tbilisi-for-stealing-a-high-voltage-cable-from-the-parking-area-of-a-residential-building"}
+  - {url: "https://interpressnews.ge/ka/article/887448-sakartvelos-dalegacia-kristes-agdgomis-tazars-ecvia"}
+  - {url: "https://interpressnews.ge/ka/article/887449-rusebis-mier-zaporozhieshi-sazogadoebriv-transportze-ganxorcielebuli-dartqmebis-shedegad-dagupulta-ricxvi-27-mde-gaizarda"}
+  - {url: "https://interpressnews.ge/ka/article/887450-reuters-evropul-aviakompaniebze-kibershetevebi-ganxorcielda"}
+  - {url: "https://interpressnews.ge/ka/article/887451-media-belgradis-maxloblad-momxdari-apetkebis-shedegad-dashavebulta-ricxvi-700-s-agcevs-aris-msxverpli", event: serbia-plant-explosion}
+  - {url: "https://bm.ge/news/serbetshi-qarkhanashi-momkhdari-afetqebebis-shedegad-asobit-adamiani-dashavda", event: serbia-plant-explosion}
+  - {url: "https://interpressnews.ge/ka/article/887452-axios-donald-trampsa-da-volodimir-zelenskis-shoris-saubari-martivi-ar-qopila-trampma-satelepono-saubrisas-xmasac-ki-aucia"}
+  - {url: "https://bm.ge/news/sabanko-informatsia-khelukhlebelia-wizz-air-kiberintsidentze-gantskhadebas-avrtselebs"}
+  - {url: "https://bm.ge/news/kibertavdaskhmebis-talghis-gamo-merilendshi-sagangebo-mdgomareoba-gamotskhadda"}
+  - {url: "https://bm.ge/news/12-13-dekembers-gaeros-qalta-organizatsia-metsarme-qalebis-produqtebis-gamofena-gayidvas-martavs"}
+  - {url: "https://interpressnews.ge/ka/article/887453-kataloniis-qopili-lideri-karles-puchdemoni-espanetshi-dabrunda"}
+  - {url: "https://interpressnews.ge/ka/article/887454-serbetis-tavdacvis-ministris-movaleobis-shemsrulebeli-belgradis-maxloblad-momxdari-apetkebis-mizezi-shesazloa-diversia-iqos", event: serbia-plant-explosion}
+  - {url: "https://interpressnews.ge/ka/article/887455-media-serbetshi-xanzari-kidev-ert-tavdacvis-sacarmos-gauchnda", event: serbia-second-plant-fire}
+  - {url: "https://bm.ge/news/surogatsiis-srulad-akrdzalvaze-uflebebi-saqartvelo-sakonstitutsio-samartaltsarmoebas-itsyebs"}
+  - {url: "https://bm.ge/news/vakis-raionshi-sagzao-infrastruqturis-motsesrigebaze-gel524-atasi-daikharja-meria"}
+  - {url: "https://interpressnews.ge/ka/article/887456-antonio-koshtam-volodimir-zelenski-briuselshi-samushao-shexvedraze-miicvia"}
+  - {url: "https://bm.ge/news/serbetshi-ramdenime-saatis-intervalit-khandzari-meore-tavdatsvit-satsarmoshi-gachnda", event: serbia-second-plant-fire}
+  - {url: "https://interpressnews.ge/ka/article/887457-media-serbetshi-momxdari-apetkebis-shedegad-dashavebulta-ricxvma-1000-s-gadaacharba-dagupulta-raodenoba-ucnobia", event: serbia-plant-explosion}
+  - {url: "https://bm.ge/news/ghvinis-gzis-benefitsiarta-ritskhvi-429-mde-gaizarda-mziskarshi-ki-25-obieqtia-chartuli-turizmis-administratsia"}
+  - {url: "https://bm.ge/news/ameli-2027-tsels-ghonisdziebebis-mimartulebis-gafartoebashi-investirebas-gegmavs"}
+  - {url: "https://interpressnews.ge/ka/article/887461-elene-xoshtaria-adamianebs-movucodebdi-xma-miecat-grigol-vashazistvis-ristvisac-bodishs-vixdi-es-iqo-zalian-didi-shecdoma"}
+  - {url: "https://interpressnews.ge/ka/article/887458-rusuli-media-ashsh-shi-dakavebuli-rusetis-pirveli-arxis-zhurnalisti-gaatavisuples"}
+  - {url: "https://bm.ge/news/dedaqalaqis-mtavari-nadzvis-khe-da-iluminatsiebi-13-dekembers-ainteba"}
+  - {url: "https://interpressnews.ge/ka/article/887459-media-belgradis-maxloblad-momxdari-apetkebis-shedegad-sul-mcire-11-adamiani-daigupa-da-1642-dashavda", event: serbia-plant-explosion}
+  - {url: "https://interpressnews.ge/ka/article/887460-anonsi-13-dekemberi"}
+  - {url: "https://bm.ge/news/parlamenttan-miusafari-tskhovelebis-dasatsavad-aqtsia-mimdinareobs", event: stray-animals-protests}
+  - {url: "https://bm.ge/news/chektan-gatanabrebuli-dokumentis-gamoyeneba-turistul-gidebsats-sheedzlebat-brdzaneba"}
+  - {url: "https://bm.ge/news/serbetshi-afetqebis-shedegad-dashavebulta-raodenoba-1600-mde-gaizarda-aris-mskhverplits", event: serbia-plant-explosion}
+  - {url: "https://interpressnews.ge/ka/article/887462-kedashi-ert-erti-magaziis-saxuravi-da-iataki-chaingra", event: keda-collapse}
+  - {url: "https://bm.ge/news/sabiujeto-krizisis-fonze-belgiis-mtavroba-gadadga"}
+  - {url: "https://interpressnews.ge/ka/article/887463-kedashi-magaziis-saxuravis-chamongrevis-shedegad-nangrevebidan-kideb-erti-piri-amoiqvanes-oris-mdgomareoba-mat-shoris-arasrulclovnis-shedarebit-mzimea", event: keda-collapse}
+  - {url: "https://interpressnews.ge/ka/article/887463-kedashi-magaziis-saxuravis-chamongrevis-shedegad-nangrevebidan-kidev-erti-piri-amoiqvanes-oris-mdgomareoba-mat-shoris-arasrulclovnis-shedarebit-mzimea", event: keda-collapse}
+  - {url: "https://bm.ge/news/batumis-portma-11-tveshi-ufro-meti-tvirti-gadaamushava-vidre-gasul-tsels-jamurad"}
+  - {url: "https://interpressnews.ge/ka/article/887464-volodimir-zelenski-tu-ar-shegizliat-ukrainelebis-zogiert-kitxvaze-girseuli-pasuxis-povna-chumad-qopna-jobia-vidre-imis-gameoreba-rom-umadurebi-vart-es-ar-aris-simartle"}
+  - {url: "https://bm.ge/news/yvavilebis-maghaziebis-raodenobis-zrda-importzets-aisakha-ameli"}
+  - {url: "https://bm.ge/news/qedashi-maghaziis-sakhuravi-da-iataki-chaingra-arian-dashavebulebi", event: keda-collapse}
+  - {url: "https://bm.ge/news/qedashi-maghaziis-iataki-chaingra-arian-dashavebulebi", event: keda-collapse}
+  - {url: "https://interpressnews.ge/ka/article/887465-rustavelis-gamzirze-sloganit-gadadges-tbilisis-mteri-shabatis-marshi-mimdinareobs"}
+  - {url: "https://bm.ge/news/porsche-m-51-000-ze-meti-avtomobili-gaitsvia"}
+  - {url: "https://interpressnews.ge/ka/article/887466-ekimis-inpormaciit-arasrulclovans-romelic-kedashi-magaziis-saxuravis-chamongrevis-shedegad-dashavda-pexis-travmuli-amputacia-akvs", event: keda-collapse}
+  - {url: "https://bm.ge/news/noembershi-eleqtromobilebis-globaluri-gayidvebi-rekordul-226-milionamde-gaizarda"}
+  - {url: "https://interpressnews.ge/ka/article/887469-aleks-raupoglu-trampi-somxetis-azerbaijanis-uzbeketis-da-qazaxetis-liderebs-miigebs-15-dekembers-centralur-aziasa-da-samxret-kavkasiashi-xangrzliv-mshvidobasa-da-ketildgeobaze-pokusirebuli-mravalmxrivi-xelmoceris-ceremoniistvis", event: trump-15-december-summit}
+  - {url: "https://interpressnews.ge/ka/article/887467-giga-lemonjava-15-dekembers-trampi-umaspinzlebs-somxetis-azerbaijanis-uzbeketisa-da-qazaxetis-liderebs-xeli-moecereba-xelshekrulebas-mshvidobisa-da-ketildgeobis-shesaxeb-samxret-kavkasiasa-da-centralur-aziashi-sad-aris-am-dros-sakartvelo", event: trump-15-december-summit}
+  - {url: "https://interpressnews.ge/ka/article/887468-irakli-kupraze-kaxa-kalaze-agrzelebs-tbiliselebis-zarcvas-da-kulturuli-memkvidreobis-ganadgurebas-mas-ar-esmis-tbilisis-suli-da-ar-ainteresebs-mosaxleobis-neba-is-unda-gadadges"}
+  - {url: "https://bm.ge/news/tsarmoebis-gafartoeba-da-eqsporti-bakh-is-gegmebi"}
+  - {url: "https://interpressnews.ge/ka/article/887470-the-financial-times-satelepono-saubris-dros-trampi-zelenskis-moskovshi-chasvlas-stavazobda"}
+  - {url: "https://interpressnews.ge/ka/article/887471-kedashi-nangrevebidan-mexute-adamiani-12-clis-gogona-amoiqvanes", event: keda-collapse}
+  - {url: "https://bm.ge/news/irani-ghrma-ekonomikur-depresiashia-skot-besenti"}
+  - {url: "https://bm.ge/news/qedashi-maghaziis-nangrevebidan-mekhute-adamiani-amoiyvanes", event: keda-collapse}
+  - {url: "https://interpressnews.ge/ka/article/887472-acharis-jandacvis-ministri-kedashi-nangrevebidan-amoqvanilebze-xuti-pacientis-mdgomareoba-hemodinamikurad-stabiluria-dashavebulebs-ziritadad-akvt-politravma-travmuli-shoki-da-kala-tvinis-dazianeba-sxvadasxva-xarisxit", event: keda-collapse}
+  - {url: "https://bm.ge/news/shav-zghvaze-blokadis-gagrdzelebis-shemtkhvevashi-ukrainis-ekonomika-shesadzloa-2-3-it-shemtsirdes-taras-visotski"}
+  - {url: "https://interpressnews.ge/ka/article/887473-kedashi-nangrevebshi-mashvelebma-erti-adamianis-cxedari-ipoves-gardacvlili-30-clamde-kalia", event: keda-collapse}
+  - {url: "https://bm.ge/news/ormagi-efeqti-eqneba-ras-moutans-sainvestitsio-fondebis-mkhardacheris-programa-seqtors"}
+  - {url: "https://bm.ge/news/qedashi-maghaziis-nangrevebshi-erti-adamianis-tskhedari-ipoves", event: keda-collapse}
+  - {url: "https://bm.ge/news/ai-sastsrafod-unda-daregulirdes-microsoft-is-prezidenti"}
+  - {url: "https://bm.ge/news/maikl-jordani-nba-is-yofili-kalatburtelebis-mkhardasacherad-20-milion-dolars-gaighebs"}
+  - {url: "https://bm.ge/news/audi-germaniashi-damatebit-12-500-samushao-adgilis-shemtsirebas-gegmavs"}
+  - {url: "https://interpressnews.ge/ka/article/887474-zurab-pataraze-kedashi-momxdarze-ert-ert-komerciul-obiektze-chamoishala-betonis-pila-ramac-gamoicvia-ngreva-vezebt-kidev-ert-adamians", event: keda-collapse}
+  - {url: "https://bm.ge/news/netflix-i-2027-tslis-qalta-msoflio-chempionats-eqskluziurad-gaashuqebs"}
+  - {url: "https://interpressnews.ge/ka/article/887475-kedashi-nangrevebidan-axalgazrda-mamakacis-cxedari-amoasvenes", event: keda-collapse}
+  - {url: "https://bm.ge/news/13-dekemberi-rogori-amindia-mosalodneli-saqartveloshi-393495"}
+  - {url: "https://bm.ge/news/utskhour-kompaniebtan-ertad-proeqtebis-shesruleba-qartuli-kompaniebis-imijs-aamaghlebs-insi"}
+  - {url: "https://interpressnews.ge/ka/article/887476-klinikis-direktori-kedashi-ngrevis-shedegad-dashavebul-arasrulclovnebze-mdgomareoba-stabiluria-ert-erts-xeli-hkonda-dazianebuli-tumca-kidurebi-shenarchunebulia-16-clis-mozards-terpis-nacilobrivi-amputacia-daschirda", event: keda-collapse}
+  - {url: "https://bm.ge/news/gasuli-kviris-mnishvnelovani-movlenebi-saqartvelos-ekonomikasa-da-biznesshi-7-13-dekemberi"}
+  - {url: "https://interpressnews.ge/ka/article/887477-donald-trampi-vladimer-putini-didi-oceulis-samits-zoom-is-sashualebit-daescreba-zelenski-didi-oceulis-cevri-ar-aris-ruseti-aris-amashia-gansxvaveba"}
+  - {url: "https://bm.ge/news/qedashi-komertsiul-obieqtze-betonis-chamoshlis-shedegad-ori-adamiani-daighupa-khuti-dashavda", event: keda-collapse}
+  - {url: "https://interpressnews.ge/ka/article/887478-rusuli-media-italiashi-ec-kanonieri-kurdi-merab-jangvelaze-daakaves"}
+  - {url: "https://bm.ge/news/teqnologiurma-gigantebma-organizatsiebs-postkvanturi-kriptografiis-danergvisken-moutsodes"}
+  - {url: "https://interpressnews.ge/ka/article/887479-martlmadidebeli-eklesia-cm-andria-pirvelcodebuls-ixseniebs"}
+  - {url: "https://bm.ge/news/ertaderti-qveyana-vart-sadats-in-vitro-ganayofiereba-ar-finansdeba-rats-dzalian-samtsukharoa-nino-museridze"}

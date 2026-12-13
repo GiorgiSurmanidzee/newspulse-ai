@@ -1,4 +1,4 @@
-import { Activity, BarChart3, BookOpen, Code2, FileText, LayoutDashboard, Newspaper, Radio, Search, Tags, type LucideIcon } from 'lucide-react'
+import { Activity, BarChart3, BookOpen, Code2, FileText, Layers, LayoutDashboard, Newspaper, Radio, Search, Tags, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 
@@ -42,6 +42,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     items: [
       { to: '/', label: 'Overview', icon: LayoutDashboard },
       { to: '/news', label: 'News Feed', icon: Newspaper },
+      { to: '/stories', label: 'Story Intelligence', icon: Layers },
       { to: '/keywords', label: 'Keyword Monitoring', icon: Tags },
     ],
   },
@@ -164,6 +165,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
 function useCrumbs(): { label: string; to?: string }[] {
   const { pathname } = useLocation()
   if (pathname.startsWith('/articles/')) return [{ label: t('News Feed'), to: '/news' }, { label: t('article') }]
+  if (/^\/stories\/\d+/.test(pathname)) return [{ label: t('Story Intelligence'), to: '/stories' }, { label: t('story') }]
   if (/^\/logs\/\d+/.test(pathname)) return [{ label: t('Automation Logs'), to: '/logs' }, { label: t('run') }]
   if (/^\/reports\/\d+/.test(pathname)) return [{ label: t('AI Reports') }]
   const item = NAV.find((n) => isActive(pathname, n.to))

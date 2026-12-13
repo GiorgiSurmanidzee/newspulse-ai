@@ -26,6 +26,7 @@ export const JOB_LABEL: Record<string, string> = {
   collect: 'Collect',
   process: 'Analyse backlog',
   report: 'Daily report',
+  stories: 'Story grouping',
 }
 const AI_MODE: Record<string, string> = { llm: 'Full AI analysis', 'embeddings-only': 'Topics only, no AI summaries', 'no-llm': 'No AI summaries', 'not-run': 'Not run', skipped: 'Skipped' }
 const TRIGGER_LABEL: Record<string, string> = { schedule: 'Scheduled', manual: 'Manual', local: 'Local', admin: 'Admin' }
@@ -196,7 +197,7 @@ function RunList() {
           page={query.data.page}
           pages={query.data.pages}
           total={query.data.total}
-          noun={t('runs')}
+          countLabel={(n) => t('{n} runs', { n })}
           onPage={(p) => update({ page: String(p) })}
         />
       )}
@@ -332,6 +333,7 @@ function RunDetailView({ r }: { r: RunDetail }) {
         ))}
       </dl>
       {r.message && <p className="rounded-md border bg-card p-3 text-sm">{r.message}</p>}
+      <StoryStats details={r.details} />
       {sourceRows.length > 0 && (
         <Card>
           <CardHeader>
@@ -401,5 +403,36 @@ function RunDetailView({ r }: { r: RunDetail }) {
         </Card>
       )}
     </div>
+  )
+}
+
+type StoryDetails = { clustered?: number; new_stories?: number; joined?: number; deferred?: number }
+type StoryAnalysisDetails = { completed?: number; failed?: number; unchanged?: number }
+
+/** Story grouping (rule-based) and story analysis (AI) counts, when the run did them. */
+function StoryStats({ details }: { details: Record<string, unknown> }) {
+  const s = details.stories as StoryDetails | undefined
+  const a = details.story_analysis as StoryAnalysisDetails | undefined
+  if (!s && !a) return null
+  const items: [string, string][] = []
+  if (s) {
+    items.push(['Articles grouped', formatNumber(s.clustered ?? 0)])
+    items.push(['Joined a story', formatNumber(s.joined ?? 0)])
+    items.push(['New stories', formatNumber(s.new_stories ?? 0)])
+    if (s.deferred) items.push(['Waiting for more history', formatNumber(s.deferred)])
+  }
+  if (a) items.push(['Story analyses', t('{done} done, {failed} failed', { done: formatNumber(a.completed ?? 0), failed: formatNumber(a.failed ?? 0) })])
+  return (
+    <section aria-labelledby="story-stats-heading">
+      <h2 id="story-stats-heading" className="mb-2 text-subsection">{t('Story Intelligence')}</h2>
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {items.map(([label, value]) => (
+          <div key={label} className="rounded-lg border bg-card p-3">
+            <dt className="text-xs text-muted-foreground">{t(label)}</dt>
+            <dd className="mt-0.5 font-medium tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   )
 }

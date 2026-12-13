@@ -41,6 +41,11 @@ class FastEmbedEmbedder:
     def embed_query(self, text: str) -> list[float]:
         return self._embed([self._query_prefix + text])[0]
 
+    def embed_queries(self, texts: list[str]) -> list[list[float]]:
+        """Symmetric embeddings (every text gets the query prefix), which is what e5
+        recommends for comparing texts of the same kind, e.g. two headlines."""
+        return self._embed([self._query_prefix + t for t in texts])
+
 
 def normalize(v: np.ndarray) -> np.ndarray:
     norm = np.linalg.norm(v)

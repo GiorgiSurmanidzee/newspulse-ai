@@ -67,6 +67,10 @@ class Source(TimestampMixin, Base):
     display_excerpt: Mapped[bool] = mapped_column(Boolean, default=False)
     terms_url: Mapped[str | None] = mapped_column(String(512))
     terms_note: Mapped[str | None] = mapped_column(Text)
+    # Publisher identity across editions (seeded from the registry). Nullable for
+    # expand/contract: the deployed API does not read it yet.
+    publisher: Mapped[str | None] = mapped_column(String(64))
+    publisher_name: Mapped[str | None] = mapped_column(String(128))
 
     articles: Mapped[list["Article"]] = relationship(back_populates="source")
 
@@ -271,6 +275,110 @@ class PreparedAnswer(Base):
     model_version: Mapped[str | None] = mapped_column(String(160))
     window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     window_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    generated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class ArticleClusterVector(Base):
+    """Embedding of title + stored excerpt, used only for story clustering.
+
+    Separate from `article_analyses.embedding`, which exists only after the LLM step
+    and was computed from in-memory lead text that cannot be reproduced later.
+    """
+
+    __tablename__ = "article_cluster_vectors"
+
+    article_id: Mapped[int] = mapped_column(
+        ForeignKey("articles.id", ondelete="CASCADE"), primary_key=True
+    )
+    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM))
+    model: Mapped[str] = mapped_column(String(160))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Story(TimestampMixin, Base):
+    """Articles from one or more publishers about the same real-world event.
+
+    Grouping is rule-based on embeddings (see app/services/stories.py), not generative.
+    """
+
+    __tablename__ = "stories"
+    __table_args__ = (
+        Index("ix_stories_last_published_at", "last_published_at"),
+        Index("ix_stories_coverage", "source_count", "last_published_at"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    first_published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    article_count: Mapped[int] = mapped_column(Integer, default=1)
+    # Distinct publishers (not editions): Interpressnews KA + EN count once.
+    source_count: Mapped[int] = mapped_column(Integer, default=1)
+    # Normalised mean of the member vectors, recomputed from members on every change.
+    centroid: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM))
+    # The seed article's vector. New members must also stay close to it, which stops
+    # the centroid drifting away from the original event through a chain of members.
+    anchor: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM))
+    representative_article_id: Mapped[int | None] = mapped_column(
+        ForeignKey("articles.id", ondelete="SET NULL")
+    )
+    category: Mapped[str | None] = mapped_column(String(32))
+    member_fingerprint: Mapped[str] = mapped_column(String(64))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    members: Mapped[list["StoryArticle"]] = relationship(
+        back_populates="story", cascade="all, delete-orphan"
+    )
+
+
+class StoryArticle(Base):
+    __tablename__ = "story_articles"
+    __table_args__ = (Index("ix_story_articles_story_id", "story_id"),)
+
+    # Primary key on article_id: an article belongs to at most one story.
+    article_id: Mapped[int] = mapped_column(
+        ForeignKey("articles.id", ondelete="CASCADE"), primary_key=True
+    )
+    story_id: Mapped[int] = mapped_column(ForeignKey("stories.id", ondelete="CASCADE"))
+    similarity: Mapped[float] = mapped_column(Float)  # cosine to the centroid at assignment
+    anchor_similarity: Mapped[float] = mapped_column(Float)
+    lexical_overlap: Mapped[float] = mapped_column(Float)
+    score: Mapped[float] = mapped_column(Float)
+    method: Mapped[str] = mapped_column(String(16), default="similarity")  # similarity | seed
+    assigned_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    story: Mapped[Story] = relationship(back_populates="members")
+
+
+class StoryAnalysis(Base):
+    """LLM analysis of one story, for one exact set of member articles."""
+
+    __tablename__ = "story_analyses"
+    __table_args__ = (
+        UniqueConstraint("story_id", "member_fingerprint"),
+        Index("ix_story_analyses_story_generated", "story_id", "generated_at"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    story_id: Mapped[int] = mapped_column(ForeignKey("stories.id", ondelete="CASCADE"))
+    member_fingerprint: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(16))  # completed | failed
+    attempts: Mapped[int] = mapped_column(Integer, default=1)
+    article_count: Mapped[int] = mapped_column(Integer)
+    model_version: Mapped[str | None] = mapped_column(String(160))
+    prompt_version: Mapped[str | None] = mapped_column(String(32))
+    # {"en": {...StoryAnalysisOutput}, "ka": {...}}; citation numbers refer to `sources`.
+    payload: Mapped[dict] = mapped_column(JSONB, default=dict)
+    # [{"n": 1, "article_id": 42}, ...]: stable mapping of citation numbers to articles.
+    sources: Mapped[list] = mapped_column(JSONB, default=list)
+    # Grounding checks applied before storing (items dropped, reasons).
+    checks: Mapped[dict] = mapped_column(JSONB, default=dict)
+    error: Mapped[str | None] = mapped_column(Text)
     generated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

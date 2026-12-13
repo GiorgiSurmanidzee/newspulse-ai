@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-13T11:11:44+00:00",
+  "model": "qwen3.5-4b",
+  "stories": [
+    {
+      "story_id": 29,
+      "status": "completed",
+      "articles": 5,
+      "publishers": 2,
+      "languages": [
+        "en",
+        "ka"
+      ]
+    },
+    {
+      "story_id": 169,
+      "status": "completed",
+      "articles": 2,
+      "publishers": 2,
+      "languages": [
+        "en",
+        "ka"
+      ]
+    },
+    {
+      "story_id": 182,
+      "status": "completed",
+      "articles": 9,
+      "publishers": 2,
+      "languages": [
+        "en",
+        "ka"
+      ]
+    },
+    {
+      "story_id": 188,
+      "status": "completed",
+      "articles": 2,
+      "publishers": 2,
+      "languages": [
+        "en",
+        "ka"
+      ]
+    },
+    {
+      "story_id": 201,
+      "status": "completed",
+      "articles": 14,
+      "publishers": 2,
+      "languages": [
+        "en",
+        "ka"
+      ]
+    }
+  ],
+  "by_language": {
+    "en": {
+      "outputs": 5,
+      "attempts_1": 5,
+      "claims": 54,
+      "claims_removed": 12,
+      "kept": 5,
+      "language_match": 5,
+      "removed_share": 0.222,
+      "removed_by_reason": {
+        "no_citation": 6,
+        "unsupported_name": 1,
+        "unsupported_number": 4,
+        "single_publisher": 1
+      }
+    },
+    "ka": {
+      "outputs": 5,
+      "attempts_1": 5,
+      "claims": 56,
+      "claims_removed": 15,
+      "kept": 5,
+      "language_match": 5,
+      "removed_share": 0.268,
+      "removed_by_reason": {
+        "no_citation": 11,
+        "unsupported_number": 2,
+        "no_text": 2
+      }
+    }
+  }
+}

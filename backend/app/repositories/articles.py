@@ -15,8 +15,17 @@ from app.models import (
     ArticleKeywordMatch,
     MonitoringKeyword,
     Source,
+    Story,
+    StoryArticle,
 )
-from app.schemas.api import AnalysisOut, ArticleDetail, ArticleOut, RelatedArticle, SourceRef
+from app.schemas.api import (
+    AnalysisOut,
+    ArticleDetail,
+    ArticleOut,
+    RelatedArticle,
+    SourceRef,
+    StoryRef,
+)
 
 
 def latest_analysis_subquery():
@@ -40,6 +49,7 @@ class ArticleFilters:
     keyword: str | None = None
     date_from: datetime | None = None
     date_to: datetime | None = None
+    story_id: int | None = None
 
 
 SORTS = {"newest", "oldest", "relevance"}
@@ -87,6 +97,12 @@ def _base_query(f: ArticleFilters):
                 .where(MonitoringKeyword.slug == f.keyword)
             )
         )
+    if f.story_id:
+        conds.append(
+            Article.id.in_(
+                select(StoryArticle.article_id).where(StoryArticle.story_id == f.story_id)
+            )
+        )
     if conds:
         stmt = stmt.where(and_(*conds))
     return stmt, rank, LA
@@ -107,8 +123,13 @@ async def list_articles(
     else:
         stmt = stmt.add_columns(literal(None).label("rank")).order_by(desc(Article.published_at))
     rows = (await session.execute(stmt.limit(page_size).offset((page - 1) * page_size))).all()
-    keywords = await _matched_keywords(session, [r[0].id for r in rows])
-    items = [to_article_out(a, s, an, keywords.get(a.id, []), rank=r) for a, s, an, r in rows]
+    ids = [r[0].id for r in rows]
+    keywords = await _matched_keywords(session, ids)
+    stories = await story_refs(session, ids)
+    items = [
+        to_article_out(a, s, an, keywords.get(a.id, []), rank=r, story=stories.get(a.id))
+        for a, s, an, r in rows
+    ]
     return items, total or 0
 
 
@@ -119,7 +140,10 @@ async def get_article(session: AsyncSession, article_id: int) -> ArticleDetail |
         return None
     article, source, analysis = row
     keywords = await _matched_keywords(session, [article.id])
-    base = to_article_out(article, source, analysis, keywords.get(article.id, []))
+    stories = await story_refs(session, [article.id])
+    base = to_article_out(
+        article, source, analysis, keywords.get(article.id, []), story=stories.get(article.id)
+    )
     related = await related_articles(session, analysis, article.id) if analysis else []
     return ArticleDetail(**base.model_dump(), related=related)
 
@@ -176,7 +200,12 @@ async def _matched_keywords(session: AsyncSession, ids: list[int]) -> dict[int, 
 
 
 def to_article_out(
-    a: Article, s: Source, an: ArticleAnalysis | None, keywords: list[str], rank=None
+    a: Article,
+    s: Source,
+    an: ArticleAnalysis | None,
+    keywords: list[str],
+    rank=None,
+    story: StoryRef | None = None,
 ) -> ArticleOut:
     return ArticleOut(
         id=a.id,
@@ -204,7 +233,20 @@ def to_article_out(
         else None,
         matched_keywords=keywords,
         relevance=round(float(rank), 4) if rank is not None else None,
+        story=story,
     )
+
+
+async def story_refs(session: AsyncSession, article_ids: list[int]) -> dict[int, StoryRef]:
+    """Listed stories (2+ articles) for a set of articles, for article cards."""
+    if not article_ids:
+        return {}
+    rows = await session.execute(
+        select(StoryArticle.article_id, Story.id, Story.article_count, Story.source_count)
+        .join(Story, Story.id == StoryArticle.story_id)
+        .where(StoryArticle.article_id.in_(article_ids), Story.article_count >= 2)
+    )
+    return {aid: StoryRef(id=sid, article_count=n, source_count=p) for aid, sid, n, p in rows.all()}
 
 
 async def ping(session: AsyncSession) -> bool:

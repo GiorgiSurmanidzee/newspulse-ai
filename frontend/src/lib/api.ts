@@ -13,6 +13,9 @@ import type {
   Run,
   RunDetail,
   Source,
+  StoryAnalysis,
+  StoryListItem,
+  StoryTimeline,
   WatchTerm,
 } from './types'
 import { t, tData } from './i18n'
@@ -83,6 +86,18 @@ export interface ArticleQuery {
   sort?: 'newest' | 'oldest' | 'relevance'
 }
 
+export interface StoryQuery {
+  page?: number
+  page_size?: number
+  q?: string
+  category?: string
+  status?: string
+  multi_source?: boolean
+  date_from?: string
+  date_to?: string
+  sort?: 'latest' | 'coverage' | 'trending'
+}
+
 /** Server-side sort keys for the runs table (the API accepts only these). */
 export type RunSortKey =
   | 'started_at'
@@ -118,4 +133,10 @@ export const api = {
   runs: (page: number, jobType?: string, signal?: AbortSignal, sort?: RunSortKey, order?: 'asc' | 'desc') =>
     request<Page<Run>>('/collection-runs', { params: { page, page_size: 25, job_type: jobType, sort, order }, signal }),
   run: (id: number, signal?: AbortSignal) => request<RunDetail>(`/collection-runs/${id}`, { signal }),
+  stories: (query: StoryQuery, signal?: AbortSignal) =>
+    request<Page<StoryListItem>>('/stories', { params: { ...query }, signal }),
+  story: (id: number, signal?: AbortSignal) => request<StoryListItem>(`/stories/${id}`, { signal }),
+  storyArticles: (id: number, signal?: AbortSignal) => request<Article[]>(`/stories/${id}/articles`, { signal }),
+  storyTimeline: (id: number, signal?: AbortSignal) => request<StoryTimeline>(`/stories/${id}/timeline`, { signal }),
+  storyAnalysis: (id: number, signal?: AbortSignal) => request<StoryAnalysis>(`/stories/${id}/analysis`, { signal }),
 }

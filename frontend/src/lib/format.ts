@@ -53,6 +53,12 @@ function parts(d: Date, timeZone: string) {
 
 const ka = () => getLang() === 'ka'
 
+/** Calendar day (YYYY-MM-DD) of a moment in Tbilisi. */
+export function tbilisiDay(iso: string): string {
+  const p = parts(new Date(iso), TIMEZONE)
+  return `${p.year}-${String(p.month + 1).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`
+}
+
 export function formatDate(iso: string) {
   if (!ka()) return fmt().date.format(new Date(iso))
   const p = parts(new Date(iso), TIMEZONE)

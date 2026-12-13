@@ -43,6 +43,16 @@ runs:
         curl -fsSL -o "models/${MODEL_FILE}" "${MODEL_URL}"
         echo "${MODEL_SHA256}  models/${MODEL_FILE}" | sha256sum -c -
 
+    - name: Download embedding models into the cache
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: backend
+      # Both models (classifier + story clustering), whichever workflow fills the cache.
+      run: >
+        uv run --no-sync python -c "from app.ai.embeddings import get_embedder;
+        from app.core.config import Settings; s = Settings();
+        get_embedder(s.embedding_model); get_embedder(s.story_embedding_model)"
+
     - name: Start llama-server
       if: inputs.start-llm == 'true'
       shell: bash

@@ -9,6 +9,7 @@ deployed as three pieces that each fit a free tier.
                     │     collect: HttpClient (robots.txt, 1 req/s/host, retries) → parse → dedupe → INSERT         │
  public news sites ─┼──►  analyse: lead text (memory only) → llama-server (Qwen3.5-4B, local) + fastembed (MiniLM)    │
                     │              → summary, keywords, category, sentiment, embedding → keyword rules              │
+                    │     stories: e5 embeddings → rule-based grouping → multi-source LLM analysis (cited)          │
                     │  report.yml   daily    daily report + prepared briefings (grounded RAG) + storage pruning     │
                     │  deploy.yml   on main  alembic upgrade (advisory lock) → Render deploy hook                   │
                     └──────────────────────────────────────────┬──────────────────────────────────────────────────┘
@@ -63,6 +64,25 @@ pending ──claim (FOR UPDATE SKIP LOCKED, attempts+1)──► processing ─
    - relevance = min(1, (3·title + body) / 6).
 
 `model_version` = `llm | embedder | prompt version`, stored with every analysis.
+
+## Story Intelligence
+
+Runs at the end of every pipeline run (and as `python -m app.jobs.stories` for backfills):
+
+1. **Group (rule-based, embeddings only).** Up to 3 × 200 unassigned articles, oldest
+   first, are embedded with multilingual-e5-small (headline + publisher excerpt, stored
+   in `article_cluster_vectors`), centred per language, and assigned online to the best
+   open story or a new one (`app/services/stories.py`). Each assignment stores its
+   cosine, anchor cosine and score in `story_articles`. Thresholds come from the
+   evaluation in [ai-evaluation.md](ai-evaluation.md#story-intelligence-grouping-articles-into-stories).
+2. **Analyse (LLM).** Stories with 2+ publishers whose membership changed get a
+   multi-source analysis in Georgian and English, numbered sources only, with
+   citation and grounding checks (`app/services/story_analysis.py`). Stored per member
+   fingerprint in `story_analyses`, so an unchanged story is never regenerated.
+
+Status (developing ≤ 12 h, stable ≤ 72 h, ended) and the trending score
+(`articles_24h · (1 + 0.5 · (publishers_24h − 1))`) are computed at read time. The API
+lists only stories with 2+ articles; singletons stay internal so later articles can join.
 
 ## AI Search modes
 

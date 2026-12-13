@@ -135,3 +135,135 @@ uv run --extra ai python -m eval.run_eval --llm-url http://127.0.0.1:8088 \
 uv run --extra ai python -m eval.run_eval \
     --embedding sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 ```
+
+# Story Intelligence: grouping articles into stories
+
+Story grouping is **rule-based** (no text generation): each headline + publisher excerpt
+is embedded, and an article joins the best open story when
+
+```
+score = cos(article, story centroid) + lexical_weight · title-stem overlap
+        − time_weight · hours outside the story's span / 72
+score ≥ threshold,  cos ≥ cos_floor,  cos(article, story anchor) ≥ anchor_floor,
+within 72 h of the story's activity, and the story spans ≤ 7 days.
+```
+
+The **anchor** is the story's first article. Comparing every new article with it (not
+only with the moving centroid) stops drift: a chain A≈B, B≈C cannot pull C into A's
+story when A and C are unrelated. The span limit bounds long-running chains.
+`source_count` counts **publishers**: Interpressnews Georgian and English are one.
+
+## Dataset (`backend/eval/stories/events.yaml`)
+
+- 384 real articles from all five sources, 13 Nov – 13 Dec 2026 (mostly 8–13 Dec),
+  collected by `eval/stories/mine.py` through `HttpClient`. Only URLs and labels are
+  committed; titles and excerpts are read at run time into the git-ignored cache.
+- 49 events with 2+ articles (155 articles); the other 229 articles are singletons.
+- **Definition:** same story = the main news hook is the same specific occurrence
+  (incident, decision, vote, meeting, statement, publication). Follow-ups and reactions
+  that refer to that occurrence count; commentary on the same theme does not. Different
+  bill readings, different meetings and repeated routine notices (road restrictions,
+  outages, exchange rates, Geostat releases) are separate stories.
+- Labels were drafted by the AI assistant from candidate pairs (embedding neighbours,
+  shared names transliterated across scripts) and reviewed against titles and
+  excerpts. Not double-annotated.
+- **Split by event, not by article**, so no event contributes to both threshold tuning
+  and the result: `test` if `sha256(event id)[0]` is odd, else `tune` (singletons by
+  URL). Each split is clustered on its own. Tune: 182 articles, 25 events, 170
+  same-story pairs. Test: 202 articles, 24 events, 191 pairs.
+
+## Metrics
+
+Pairwise precision / recall / F1 over all article pairs of a split, also restricted to
+**cross-publisher** pairs (what the multi-source view relies on) and **cross-language**
+pairs; B-cubed F1 over articles. Thresholds are chosen per configuration by tune F1
+(among settings within 0.01 F1 of the best, the strictest drift guards win); the
+configuration with the best tune F1 is chosen. Test numbers are only reported.
+
+## Results (`backend/eval/results/stories_clustering.json`)
+
+| Configuration | Tune F1 | Test P | Test R | Test F1 | Cross-publisher P / R | Cross-language F1 | B-cubed F1 |
+|---|---|---|---|---|---|---|---|
+| MiniLM, title + excerpt (first implementation) | 0.443 | 0.516 | 0.581 | 0.547 | 1.00 / 0.73 | 0.596 | 0.887 |
+| MiniLM, title + excerpt, centred | 0.444 | 0.478 | 0.518 | 0.497 | 1.00 / 0.62 | 0.596 | 0.871 |
+| e5-small, passage prefix | 0.364 | 0.868 | 0.932 | 0.899 | 0.90 / 1.00 | 0.821 | 0.916 |
+| e5-small, query prefix | 0.504 | 0.879 | 0.838 | 0.858 | 0.93 / 1.00 | 0.653 | 0.919 |
+| e5-small, passage prefix, centred | 0.531 | 0.712 | 0.738 | 0.725 | 0.91 / 0.84 | 0.727 | 0.867 |
+| **e5-small, query prefix, centred (chosen)** | **0.588** | **0.754** | **0.723** | **0.738** | **0.98 / 0.76** | **0.857** | **0.896** |
+
+Chosen settings: `intfloat/multilingual-e5-small`, "query: " prefix on every text
+(symmetric similarity), vectors centred per language, threshold 0.375, cos floor 0.30,
+anchor floor 0.20, lexical weight 0, time weight 0.10, window 72 h, span 7 days.
+
+**Centring.** Sentence embeddings of one language share a large common component, so
+unrelated Georgian headlines score cosine 0.9+ (MiniLM also truncates long Georgian
+titles). Subtracting each language's mean vector, estimated without labels from the
+last 30 days of stored vectors, spreads the scores and aligns Georgian with English.
+The job waits (records `deferred`) until 50 vectors exist rather than cluster with
+uncentred scores.
+
+**Reading the table honestly.** Two uncentred e5 settings score higher on *test* than
+the chosen one but lower on *tune*: the splits differ in what dominates them (test
+pairs are 55% one 15-article event, the Keda collapse; tune pairs are 54% the
+Iberia–Crvena Zvezda match, whose articles range from a fan clash to politicians'
+statements). Choosing by test would be leakage, so the tune choice stands, and the
+spread between rows is a measure of how uncertain these numbers are.
+
+## Limitations
+
+- Small: 49 events, 361 same-story pairs; a few large events dominate pairwise
+  metrics. Only 5 events have two or more publishers, because the sources overlap
+  little (bm.ge has no paginated archive, so the pool is mostly Interpressnews).
+- Cross-language pairs are almost all Interpressnews translating itself: they test
+  Georgian–English matching, not cross-publisher agreement.
+- Routine series (Geostat releases, road-restriction notices, announcements) look alike
+  and are sometimes merged; they are counted as errors.
+- Same-speaker statements on one day can merge (a politician's several remarks).
+
+# Story analysis (LLM)
+
+Multi-source analysis runs only for stories with 2+ articles from 2+ publishers, when
+the member set changed (fingerprint), up to 4 stories per run within a 300 s budget.
+The model returns structured JSON (`story_analysis_v1`); then each claim is checked:
+
+1. every sentence or item cites valid source numbers `[n]`;
+2. every number in it appears in a cited source (publisher name and time included);
+3. Latin-script names appear in a cited Latin-script source;
+4. coverage differences and conflicts cite at least two publishers.
+
+A sentence with fewer than 8 letters once citations are removed (a stray `[1, 2]`
+left by sentence splitting) is not a claim and is removed as `no_text`.
+
+Ungrounded claims are removed and recorded in `checks.removed`; an overview with no
+grounded sentence fails the analysis (retried next run, at most 3 attempts).
+
+## Results (local run, 13 Dec 2026)
+
+`eval/stories/analysis_report.py` summarises what the model actually produced for the
+5 multi-publisher stories in the local database (2–14 articles, all from Interpressnews,
+Business Media Georgia or Forbes Georgia). Model: Qwen3.5-4B Q4_K_M via llama.cpp, the
+same runtime as the scheduled jobs. Output: `eval/results/story_analysis_qwen3.5-4b.json`.
+
+| Language | Valid JSON on 1st attempt | Claims | Removed | Removed by reason | Output in the right language |
+|---|---|---|---|---|---|
+| English | 5/5 | 54 | 12 (22%) | no citation 6, number 4, name 1, single publisher 1 | 5/5 |
+| Georgian | 5/5 | 56 | 15 (27%) | no citation 11, number 2, no text 2 | 5/5 |
+
+How to read it:
+
+- **Every analysis was kept**, but about a quarter of the claims were removed. The most
+  common cause is an uncited opening sentence of the overview: the model writes a
+  general summary first and cites only the details.
+- **Some removals are false alarms.** The number check removed dates such as
+  "December 8, 2026" because the sources give the date without the year. The name check
+  removed one sentence over the word "Parliament". The checks are deliberately strict:
+  losing a correct sentence is cheaper than showing an unsupported one.
+- **Real errors it caught:** a casualty count that no single cited source gave
+  ("2 dead, 5 injured"), and a "difference" between publishers that cited only one of
+  them.
+- **What the checks cannot see:** a claim whose numbers and names appear in the cited
+  source but whose meaning is wrong. Grounding is checked at the level of citations,
+  numbers and names, not meaning. Some kept "differences" are also thin: for the
+  500 Global demo day, one is only that the two outlets named the event differently.
+- 5 stories is a small sample; the figures describe this run, not a general error rate.
+

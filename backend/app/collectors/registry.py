@@ -28,6 +28,10 @@ class SourceSpec:
     terms_url: str | None
     terms_note: str
     collector: type[BaseCollector]
+    # One publisher can run several editions (Interpressnews KA + EN). Story coverage
+    # counts publishers, so two editions of one outlet are never "two sources".
+    publisher: str = ""
+    publisher_name: str = ""
 
 
 SOURCES: list[SourceSpec] = [
@@ -45,6 +49,8 @@ SOURCES: list[SourceSpec] = [
             "are assumed reserved: we show headline, our own summary and a link only."
         ),
         collector=BmGeCollector,
+        publisher="bm.ge",
+        publisher_name="Business Media Georgia",
     ),
     SourceSpec(
         slug="ipn_ka",
@@ -61,6 +67,8 @@ SOURCES: list[SourceSpec] = [
             "summary and a link only."
         ),
         collector=IpnKaCollector,
+        publisher="interpressnews.ge",
+        publisher_name="Interpressnews",
     ),
     SourceSpec(
         slug="ipn_en",
@@ -73,6 +81,8 @@ SOURCES: list[SourceSpec] = [
         terms_url="https://www.interpressnews.ge/en/article/234526-masalis-gamokenebis-pirobebi",
         terms_note="Same publisher and terms as the Georgian edition.",
         collector=IpnEnCollector,
+        publisher="interpressnews.ge",
+        publisher_name="Interpressnews",
     ),
     SourceSpec(
         slug="geostat_en",
@@ -88,6 +98,8 @@ SOURCES: list[SourceSpec] = [
             "sharing data for commercial and non-commercial purposes with attribution to Geostat."
         ),
         collector=GeostatCollector,
+        publisher="geostat.ge",
+        publisher_name="Geostat",
     ),
     SourceSpec(
         slug="forbes_ge",
@@ -103,6 +115,8 @@ SOURCES: list[SourceSpec] = [
             "with no explicit excerpt licence: headline, our own summary and a link only."
         ),
         collector=ForbesGeorgiaCollector,
+        publisher="forbes.ge",
+        publisher_name="Forbes Georgia",
     ),
 ]
 

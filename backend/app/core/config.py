@@ -50,6 +50,25 @@ class Settings(BaseSettings):
     max_processing_attempts: int = 3
     stale_processing_minutes: int = 30
 
+    # Story Intelligence (rule-based clustering; thresholds chosen in eval/stories, see
+    # docs/ai-evaluation.md). Scores combine cosine, title-stem overlap and time distance.
+    # Story clustering embeds headlines with its own model (symmetric e5 embeddings,
+    # centred per language), chosen by eval/stories/run_story_eval.py.
+    story_embedding_model: str = "intfloat/multilingual-e5-small"
+    story_center_days: int = 30
+    story_center_min_vectors: int = 50
+    story_threshold: float = 0.375
+    story_cos_floor: float = 0.30
+    story_anchor_floor: float = 0.20
+    story_lexical_weight: float = 0.0
+    story_time_weight: float = 0.10
+    story_window_hours: float = 72.0
+    story_max_span_hours: float = 168.0
+    story_batch_size: int = 200
+    story_analysis_max_per_run: int = 4
+    story_analysis_budget_seconds: int = 300
+    story_analysis_max_attempts: int = 3
+
     # Public rate limits (slowapi syntax)
     rate_limit_default: str = "120/minute"
     rate_limit_ai_search: str = "10/minute"

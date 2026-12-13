@@ -12,10 +12,11 @@ backend/   FastAPI API, SQLAlchemy models, Alembic migrations, collectors, AI pi
   app/api/v1/        HTTP routes (read-only, plus token-gated admin)
   app/collectors/    HttpClient (robots, throttle, retries) + one collector per source
   app/ai/            providers (OpenAI-compatible), embeddings, classifier, versioned prompts
-  app/services/      collection, processing, keywords, reports, ai_search, query_parser
+  app/services/      collection, processing, keywords, reports, ai_search, query_parser,
+                     stories (rule-based grouping), story_analysis (cited LLM analysis)
   app/repositories/  read queries for the API
-  app/jobs/          CLI entry points run by GitHub Actions (pipeline, process, report, collect)
-  eval/              AI evaluation set (URLs + labels only) and runner
+  app/jobs/          CLI entry points run by GitHub Actions (pipeline, process, report, collect, stories)
+  eval/              AI evaluation set (URLs + labels only) and runner; eval/stories: grouping eval
 frontend/  Vite + React 19 + TS + Tailwind v4 + shadcn/ui; TanStack Query; Recharts
 .github/   CI, deploy (the only place migrations run), scheduled jobs
 docs/      architecture, sources, AI evaluation, deployment

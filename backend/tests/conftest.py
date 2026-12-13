@@ -90,6 +90,9 @@ class HashEmbedder:
     def embed_query(self, text):
         return self._vec(text)
 
+    def embed_queries(self, texts):
+        return [self._vec(t) for t in texts]
+
 
 @pytest.fixture
 def embedder():

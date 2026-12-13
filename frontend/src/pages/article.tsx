@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ExternalLink, Info, Tag } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Info, Layers, Tag } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { CategoryBadge, SentimentBadge, SummaryLabel } from '@/components/badges'
 import { ErrorBlock, LoadingBlock, QueryState } from '@/components/query-state'
+import { coverageLine } from '@/components/story'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { api } from '@/lib/api'
@@ -103,6 +104,20 @@ function ArticleView({ a }: { a: ArticleDetail }) {
             </p>
           )}
         </section>
+
+        {a.story && (
+          <section aria-labelledby="story-heading" className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-5 py-4">
+            <div className="min-w-0">
+              <h2 id="story-heading" className="flex items-center gap-2 text-subsection">
+                <Layers className="size-4 text-primary" aria-hidden="true" /> {t('Part of a story')}
+              </h2>
+              <p className="mt-0.5 text-sm text-text-secondary">{coverageLine(a.story.article_count, a.story.source_count)}</p>
+            </div>
+            <Link to={`/stories/${a.story.id}`} className="text-sm font-medium text-link hover:underline">
+              {t('See the timeline and how publishers covered it')}
+            </Link>
+          </section>
+        )}
 
         <section aria-labelledby="related-heading" className="mt-8 border-t pt-6">
           <h2 id="related-heading" className="text-subsection">

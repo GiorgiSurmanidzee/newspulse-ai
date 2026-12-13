@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.collectors.registry import SOURCES
 from app.core.config import Settings
 from app.jobs.common import base_parser, make_analyzer, make_http, make_llm, run_job
+from app.jobs.stories import run_story_steps
 from app.models import RunStatus
 from app.services.collection import collect_all
 from app.services.processing import process_articles
@@ -57,6 +58,11 @@ def main() -> None:
                         http=http,
                         lead_chars=settings.lead_text_chars,
                     )
+            # Story Intelligence: clustering needs only embeddings (runs with --skip-ai
+            # too); the multi-source analysis runs only when the local LLM is up.
+            await run_story_steps(
+                settings, sessionmaker, run, llm, max_batches=3, analyse=llm is not None
+            )
         except Exception as exc:
             run.error("pipeline", exc)
             await run.finish(RunStatus.FAILED, message=f"{type(exc).__name__}: {exc}"[:500])

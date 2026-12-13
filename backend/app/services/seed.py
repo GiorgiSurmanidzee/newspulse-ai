@@ -101,6 +101,8 @@ async def seed_reference_data(session: AsyncSession) -> None:
             "display_excerpt": spec.display_excerpt,
             "terms_url": spec.terms_url,
             "terms_note": spec.terms_note,
+            "publisher": spec.publisher or spec.slug,
+            "publisher_name": spec.publisher_name or spec.name,
         }
         stmt = insert(Source).values(enabled=True, **values)
         # Upsert keeps metadata current but never re-enables a source an operator disabled.

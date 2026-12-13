@@ -9,15 +9,17 @@ export function Pagination({
   pages,
   total,
   onPage,
-  noun,
+  countLabel,
 }: {
   page: number
   pages: number
   total: number
   onPage: (page: number) => void
-  noun?: string
+  /** Builds the total line, e.g. (n) => t('{n} articles', { n }); Georgian needs the singular after a number. */
+  countLabel?: (n: string) => string
 }) {
-  const count = t('{n} {noun}', { n: formatNumber(total), noun: noun ?? t('results') })
+  const n = formatNumber(total)
+  const count = countLabel ? countLabel(n) : t('{n} results', { n })
   if (pages <= 1) return <p className="mt-4 text-sm text-muted-foreground">{count}</p>
   return (
     <nav aria-label={t('Pagination')} className="mt-4 flex items-center justify-between gap-2">

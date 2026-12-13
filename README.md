@@ -18,6 +18,7 @@ source-grounded search through a read-only API and a React dashboard.
 |---|---|---|
 | Overview | Volume, top sources, sentiment, categories, trending keywords, latest run | SQL aggregates over stored analyses |
 | News Feed | Filterable, searchable feed (Georgian and English) with filters in the URL | Postgres full-text + trigram search; AI summary per article |
+| Story Intelligence | Articles about the same event from different publishers and languages, grouped into stories with a timeline, a per-publisher comparison and a cited analysis | Rule-based grouping on e5 embeddings (evaluated: test P 0.75 / R 0.72, cross-publisher P 0.98); LLM analysis with citation and grounding checks (model name shown) |
 | Keyword Monitoring | Shared keywords with 7/30-day trends, plus a personal watchlist kept in your browser | Rule-based matching (labelled as such) |
 | Analytics | Volume by source, category and sentiment over 7–90 days, each chart with a table view | SQL aggregates |
 | AI Reports | One daily brief with numbered citations | Rule-based story selection + LLM overview (model name shown) |
@@ -65,8 +66,8 @@ More in [docs/architecture.md](docs/architecture.md).
 
 - **Generated text always shows the model name.** This covers summaries, report
   overviews and briefings.
-- **Rule-based output is never called AI.** This covers keyword matches, statistics and
-  story selection.
+- **Rule-based output is never called AI.** This covers keyword matches, statistics,
+  story selection and story grouping.
 - **Production search is extractive.** It returns ranked articles with their stored
   summaries, under a "No generated answer" banner, and is never styled as an answer.
 - **Prepared briefings are generative.** The daily job produces them with retrieval
