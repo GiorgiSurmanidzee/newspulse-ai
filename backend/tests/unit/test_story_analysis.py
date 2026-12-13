@@ -10,6 +10,7 @@ from app.ai.providers import LLMResponse
 from app.ai.schemas import StoryAnalysisOutput
 from app.services.story_analysis import (
     MAX_SOURCES,
+    analyse_language,
     check_claim,
     complete_text,
     generate,
@@ -251,3 +252,37 @@ def test_georgian_quotes_replace_straight_quotes_everywhere():
         "key_facts": ["„x“ [1]."],
         "n": None,
     }
+
+
+SOURCE_BY_N = {s["n"]: {**s, **SOURCES[s["n"]]} for s in SOURCE_ROWS}
+
+
+async def test_missing_citations_get_one_repair_call():
+    uncited = output(overview="An explosion near Belgrade killed at least 11 people.")
+    repaired = output(overview="An explosion near Belgrade killed at least 11 people [1].")
+    llm = ScriptedLLM([uncited.model_dump_json(), repaired.model_dump_json()])
+    grounded, check = await analyse_language(llm, SOURCE_ROWS, SOURCE_BY_N, "English", "en")
+    assert len(llm.calls) == 2
+    assert "killed at least 11 people." in llm.calls[1][-1]["content"]
+    assert check["citation_repair"] == "used" and check["first_try"] == {"no_citation": 1}
+    assert grounded["overview"].endswith("[1].")
+
+
+async def test_repair_that_adds_a_wrong_citation_is_still_checked():
+    uncited = output(overview="An explosion near Belgrade killed at least 11 people.")
+    wrong = output(overview="An explosion near Belgrade killed at least 11 people [2].")
+    llm = ScriptedLLM([uncited.model_dump_json(), wrong.model_dump_json()])
+    grounded, check = await analyse_language(llm, SOURCE_ROWS, SOURCE_BY_N, "English", "en")
+    assert grounded is None  # source 2 does not state "11", so the number check removes it
+    assert check["citation_repair"] == "not_better"
+
+
+async def test_invalid_repair_keeps_the_first_answer_and_cited_output_skips_repair():
+    partly = output(key_facts=["At least 11 people were killed."])
+    llm = ScriptedLLM([partly.model_dump_json(), "not json"])
+    grounded, check = await analyse_language(llm, SOURCE_ROWS, SOURCE_BY_N, "English", "en")
+    assert grounded is not None and check["citation_repair"] == "invalid"
+
+    llm = ScriptedLLM([output().model_dump_json()])
+    _, check = await analyse_language(llm, SOURCE_ROWS, SOURCE_BY_N, "English", "en")
+    assert len(llm.calls) == 1 and "citation_repair" not in check

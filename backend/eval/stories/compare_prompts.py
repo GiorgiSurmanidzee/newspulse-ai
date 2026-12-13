@@ -32,9 +32,7 @@ from app.jobs.common import make_llm
 from app.models import Story
 from app.services.story_analysis import (
     LANGUAGES,
-    generate,
-    georgian_quotes,
-    ground,
+    analyse_language,
     select_sources,
     source_text,
     split_sentences,
@@ -94,15 +92,13 @@ async def run_prompt(llm, prompt: str, sources: list[dict], by_n: dict) -> dict:
     result: dict = {}
     for code, language in LANGUAGES.items():
         try:
-            out, attempts = await generate(llm, sources, language, code, prompt_name=prompt)
+            grounded, check = await analyse_language(llm, sources, by_n, language, code, prompt)
         except (LLMError, ValueError) as exc:
             result[code] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
             continue
-        grounded, check = ground(out, by_n)
-        if grounded and code == "ka":
-            grounded = georgian_quotes(grounded)
         result[code] = {
-            "attempts": attempts,
+            "attempts": check["attempts"],
+            "citation_repair": check.get("citation_repair"),
             "claims": check.get("claims", 0),
             "dropped": check["dropped"],
             "removed": check["removed"],
@@ -127,6 +123,9 @@ def summarise(stories: list[dict], key: str) -> dict:
             "outputs": len(runs),
             "valid": len(ok),
             "attempts_1": sum(r["attempts"] == 1 for r in ok),
+            "citation_repair": dict(
+                Counter(r["citation_repair"] for r in ok if r["citation_repair"])
+            ),
             "kept": sum(r["grounded"] is not None for r in ok),
             "claims": claims,
             "claims_removed": sum(removed.values()),

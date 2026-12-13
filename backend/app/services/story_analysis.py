@@ -31,7 +31,7 @@ from app.repositories.articles import latest_analysis_subquery
 
 log = get_logger(__name__)
 
-PROMPT = "story_analysis_v1"
+PROMPT = "story_analysis_v2"
 MAX_SOURCES = 10
 # Output languages, Georgian (the site default) first; English only if time remains.
 LANGUAGES = {"ka": "Georgian (ქართული)", "en": "English"}
@@ -311,6 +311,76 @@ async def generate(
     raise ValueError(f"story analysis failed validation: {last_error}")
 
 
+def _kept(check: dict) -> int:
+    return check.get("claims", 0) - len(check.get("removed", []))
+
+
+async def repair_citations(
+    llm: LLMProvider,
+    sources: list[dict],
+    language: str,
+    code: str,
+    out: StoryAnalysisOutput,
+    uncited: list[str],
+    prompt_name: str | None = None,
+) -> StoryAnalysisOutput | None:
+    """One extra call when sentences came back without [n]: ask the model to add the
+    source numbers that support them, or delete them. The repaired output goes through
+    the same grounding checks, so a citation added here must still pass the number and
+    name checks. Returns None if the reply is not valid."""
+    prompt = load_prompt(prompt_name or PROMPT)
+    messages = prompt.build_messages(language=language, sources=format_sources(sources))
+    listed = "\n".join(f"- {t}" for t in uncited)
+    messages += [
+        {"role": "assistant", "content": out.model_dump_json()},
+        {
+            "role": "user",
+            "content": (
+                "These sentences have no source numbers and will be deleted:\n"
+                f"{listed}\n\n"
+                "Return the complete JSON again. End each of them with the number(s) of the "
+                "sources that state it, e.g. [2] or [1, 3]. Delete any of them that no source "
+                "states. Do not change anything else."
+            ),
+        },
+    ]
+    try:
+        resp = await llm.complete_json(
+            messages, StoryAnalysisOutput.model_json_schema(), max_tokens=MAX_TOKENS[code]
+        )
+        return StoryAnalysisOutput.model_validate(extract_json(resp.content))
+    except (LLMError, ValidationError, ValueError) as exc:
+        log.info("story.citation_repair_invalid", error=str(exc)[:200])
+        return None
+
+
+async def analyse_language(
+    llm: LLMProvider,
+    sources: list[dict],
+    by_n: dict[int, dict],
+    language: str,
+    code: str,
+    prompt_name: str | None = None,
+) -> tuple[dict | None, dict]:
+    """Generate, ground, and when sentences lack citations, try one citation repair.
+    The repaired version is used only if it keeps more grounded claims."""
+    out, attempts = await generate(llm, sources, language, code, prompt_name=prompt_name)
+    grounded, check = ground(out, by_n)
+    uncited = [r["text"] for r in check["removed"] if r["reason"] == "no_citation"]
+    if uncited:
+        fixed = await repair_citations(llm, sources, language, code, out, uncited, prompt_name)
+        repaired, repaired_check = ground(fixed, by_n) if fixed else (None, {})
+        if repaired is not None and (grounded is None or _kept(repaired_check) > _kept(check)):
+            grounded, check = repaired, {**repaired_check, "first_try": check["dropped"]}
+            check["citation_repair"] = "used"
+        else:
+            check["citation_repair"] = "not_better" if fixed else "invalid"
+    check["attempts"] = attempts
+    if grounded and code == "ka":
+        grounded = georgian_quotes(grounded)
+    return grounded, check
+
+
 # ---------------------------------------------------------------- database job
 
 
@@ -401,16 +471,14 @@ async def analyse_story(
             checks[code] = {"skipped": "time_budget"}
             continue
         try:
-            out, attempts = await generate(llm, sources, language, code)
+            grounded, check = await analyse_language(llm, sources, by_n, language, code)
         except (LLMError, ValueError) as exc:
             error = f"{code}: {exc}"[:500]
             checks[code] = {"error": type(exc).__name__}
             continue
-        grounded, check = ground(out, by_n)
-        check["attempts"] = attempts
         checks[code] = check
         if grounded:
-            payload[code] = georgian_quotes(grounded) if code == "ka" else grounded
+            payload[code] = grounded
         else:
             error = f"{code}: no grounded overview"
 

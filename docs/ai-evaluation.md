@@ -224,7 +224,7 @@ spread between rows is a measure of how uncertain these numbers are.
 
 Multi-source analysis runs only for stories with 2+ articles from 2+ publishers, when
 the member set changed (fingerprint), up to 4 stories per run within a 300 s budget.
-The model returns structured JSON (`story_analysis_v1`); then each claim is checked:
+The model returns structured JSON (`story_analysis_v2` since 13 Dec 2026; the results below were measured with v1); then each claim is checked:
 
 1. every sentence or item cites valid source numbers `[n]`;
 2. every number in it appears in a cited source (publisher name and time included);
@@ -267,7 +267,7 @@ How to read it:
   500 Global demo day, one is only that the two outlets named the event differently.
 - 5 stories is a small sample; the figures describe this run, not a general error rate.
 
-## Prompt v2 for better Georgian (not the default)
+## Prompt v2 for better Georgian (the default)
 
 `story_analysis_v2` adds Georgian style rules aimed at errors seen in v1's output: wrong
 subject case („მონაწილეები მოითხოვეს“ instead of „მონაწილეებმა მოითხოვეს“), calques
@@ -276,29 +276,36 @@ information), „იქნა“ passives and filler openings. `eval/stories/com
 runs both prompts on the same sources through the same checks and counts these errors
 with simple patterns; the outputs were also read side by side.
 
-Two problems were fixed in code for every prompt, since a prompt rule did not stop them:
-truncated publisher excerpts are cut to their last whole sentence before the model sees
-them (it copied fragments such as „კიბერი…“), and straight quotes in Georgian output
-become „…“.
+Three changes in code apply to every prompt:
 
-Result on the 5 local stories, one sample per prompt (Qwen3.5-4B, 13 Dec 2026,
-`eval/results/story_prompts_story_analysis_v1_vs_story_analysis_v2_qwen3.5-4b.json`):
+- truncated publisher excerpts are cut to their last whole sentence before the model
+  sees them (it copied fragments such as „კიბერი…“);
+- straight quotes in Georgian output become „…“;
+- **citation repair**: when sentences come back without `[n]`, the model gets its answer
+  back with those sentences listed and is asked to add the supporting source numbers or
+  delete them. The repaired answer passes the same checks (a citation added here must
+  still contain the claim's numbers and names) and is used only if it keeps more
+  grounded claims. One extra call, only when needed; `checks` records it.
 
-| | v1 Georgian | v2 Georgian | v1 English | v2 English |
+Results on the 5 local stories, one sample per prompt and run (Qwen3.5-4B, 13 Dec 2026):
+
+| Run | v1 Georgian kept | v2 Georgian kept | v1 Georgian flags | v2 Georgian flags |
 |---|---|---|---|---|
-| Analyses kept | 4/5 | 3/5 | 2/5 | 5/5 |
-| Flagged Georgian errors | 4 | 0 | – | – |
+| First v2 draft, no repair | 5/5 | 4/5 | 9 | 8 |
+| Shorter v2, no repair | 4/5 | 3/5 | 4 | 0 |
+| Shorter v2, with citation repair | 5/5 | 5/5 | 1 | 0 |
 
-- **v2 writes better Georgian**: no calques flagged, correct subject case, and sentences
-  such as „ორი ადამიანი დაიღუპა და ხუთი დაშავდა“.
-- **v2 drops citations more often**: in both runs it wrote the overview of the largest
-  story (14 articles) without source numbers, so the checks removed it and the Georgian
-  analysis failed. A first draft with longer Georgian guidance did this more; the
-  shortened version repeats the citation rule at the end.
-- **Decision: v1 stays the default.** A failed Georgian analysis means Georgian readers
-  get the English one, which is worse than awkward Georgian. v2 should be reconsidered
-  with a larger model or a repair step for missing citations.
-- One story failed in Georgian with both prompts: the model opened „ and never closed
-  it, which the schema treats as truncated output.
-- English results vary a lot between runs (v1 kept 5/5 in the earlier run and 2/5 here),
-  so differences of one or two stories are within noise.
+With the repair both prompts kept 5/5 English analyses too
+(`eval/results/story_prompts_story_analysis_v1_vs_story_analysis_v2_qwen3.5-4b.json`).
+The repair was used for 3 of 5 Georgian outputs with v1 and 3 of 5 with v2.
+
+- **v2 writes better Georgian**: correct subject case and plain news sentences, e.g.
+  „ქედაში კომერციული ობიექტის სახურავის ჩამონგრევის შედეგად დაიღუპა ორი ადამიანი და
+  დაშავდა ხუთი პირი [10].“ Without the repair it lost the largest story twice by
+  leaving its overview uncited; with the repair it kept every story.
+- **Decision: v2 is the default.**
+- **Errors the checks cannot catch remain.** In one v2 analysis the protesters became
+  „მოსამართლეებმა“ (judges); the checks verify numbers and Latin-script names, not the
+  meaning of Georgian words. Georgian text is AI-generated and labelled as such.
+- One sample per prompt: English results varied from 2/5 to 5/5 kept between runs
+  before the repair, so small differences are within noise.

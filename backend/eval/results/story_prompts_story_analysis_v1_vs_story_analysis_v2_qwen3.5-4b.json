@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:48:16+00:00",
+  "generated_at": "2026-12-13T12:10:25+00:00",
   "model": "qwen3.5-4b",
   "a": "story-v1",
   "b": "story-v2",
@@ -8,52 +8,66 @@
     "a": {
       "ka": {
         "outputs": 5,
-        "valid": 4,
-        "attempts_1": 4,
-        "kept": 4,
-        "claims": 49,
-        "claims_removed": 10,
+        "valid": 5,
+        "attempts_1": 5,
+        "citation_repair": {
+          "used": 3,
+          "not_better": 2
+        },
+        "kept": 5,
+        "claims": 54,
+        "claims_removed": 11,
         "removed_share": 0.204,
         "removed_by_reason": {
-          "no_citation": 4,
-          "unsupported_number": 6
+          "no_citation": 7,
+          "single_publisher": 1,
+          "unsupported_number": 3
         },
         "style_flags": {
-          "moiqvana_for_reported": 3,
-          "iqna_passive": 1
+          "moiqvana_for_reported": 1
         },
-        "style_flags_total": 4
+        "style_flags_total": 1
       },
       "en": {
         "outputs": 5,
         "valid": 5,
         "attempts_1": 5,
-        "kept": 2,
-        "claims": 26,
-        "claims_removed": 8,
-        "removed_share": 0.308,
-        "removed_by_reason": {
-          "no_citation": 7,
-          "unsupported_number": 1
+        "citation_repair": {
+          "used": 4,
+          "not_better": 1
         },
-        "style_flags": {},
-        "style_flags_total": 0
+        "kept": 5,
+        "claims": 65,
+        "claims_removed": 15,
+        "removed_share": 0.231,
+        "removed_by_reason": {
+          "no_citation": 6,
+          "unsupported_number": 8,
+          "unsupported_name": 1
+        },
+        "style_flags": {
+          "latest_not_one_short_sentence": 1
+        },
+        "style_flags_total": 1
       }
     },
     "b": {
       "ka": {
         "outputs": 5,
-        "valid": 4,
-        "attempts_1": 4,
-        "kept": 3,
-        "claims": 32,
-        "claims_removed": 8,
-        "removed_share": 0.25,
+        "valid": 5,
+        "attempts_1": 5,
+        "citation_repair": {
+          "used": 3
+        },
+        "kept": 5,
+        "claims": 50,
+        "claims_removed": 11,
+        "removed_share": 0.22,
         "removed_by_reason": {
-          "no_citation": 5,
           "no_text": 1,
-          "single_publisher": 1,
-          "unsupported_number": 1
+          "single_publisher": 3,
+          "no_citation": 4,
+          "unsupported_number": 3
         },
         "style_flags": {},
         "style_flags_total": 0
@@ -62,16 +76,17 @@
         "outputs": 5,
         "valid": 5,
         "attempts_1": 5,
+        "citation_repair": {
+          "used": 1
+        },
         "kept": 5,
-        "claims": 57,
-        "claims_removed": 14,
-        "removed_share": 0.246,
+        "claims": 46,
+        "claims_removed": 9,
+        "removed_share": 0.196,
         "removed_by_reason": {
-          "unsupported_name": 2,
-          "unsupported_number": 1,
-          "no_citation": 9,
-          "no_text": 1,
-          "single_publisher": 1
+          "unsupported_number": 5,
+          "single_publisher": 3,
+          "unsupported_name": 1
         },
         "style_flags": {},
         "style_flags_total": 0
@@ -84,82 +99,212 @@
       "articles": 5,
       "a": {
         "ka": {
-          "error": "ValueError: story analysis failed validation: 1 validation error for StoryAnalysisOutput\noverview\n  Value error, overview is truncated (unbalanced quotation) [type=value_error, input_value='ქართულ პ...ენოციდს', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/valu"
+          "attempts": 1,
+          "citation_repair": "used",
+          "claims": 8,
+          "dropped": {
+            "no_citation": 5
+          },
+          "removed": [
+            {
+              "field": "coverage_differences",
+              "reason": "no_citation",
+              "text": "Interpressnews-მა აქციის ლოზუნგი „თქვენ არ დააჯილდოებთ სხვადასხვა ცხოველების სხვადასხვა გენოციდს"
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "no_citation",
+              "text": "Interpressnews-მა აქციის ლოზუნგი „არა! მიუსაფარი ცხოველების გენოციდს"
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "no_citation",
+              "text": "Business Media Georgia-მ ლოზუნგის ფორმულირება არ დააფიქსირა"
+            },
+            {
+              "field": "key_developments",
+              "reason": "no_citation",
+              "text": "2026 წლის 8 დეკემბერს პარლამენტთან გაიმართა საპროტესტო აქცია ლოზუნგით „თქვენ არ დააჯილდოებთ სხვადასხვა ცხოველების სხვადასხვა გენოციდს"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "პროტესტის ლოზუნგი: „თქვენ არ დააჯილდოებთ სხვადასხვა ცხოველების სხვადასხვა გენოციდს"
+            }
+          ],
+          "grounded": {
+            "title": "ქართულ პარლამენტთან მიუსაფარი ცხოველების კანონის შესახებ საპროტესტო აქციები",
+            "overview": "ქართულ პარლამენტთან მოქალაქეები და ცხოველთა უფლებადამცველები მიუსაფარი ცხოველების კანონპროექტის განხილვისას საპროტესტო აქციებს გაიმართეს. [1, 2, 3, 4, 5] აქციებზე მონაწილეები კანონის გაწვევის მოთხოვნით და მისი გააქტიურების წინააღმდეგ გამოვიდნენ. [1, 2, 3, 4, 5]",
+            "key_developments": [],
+            "main_topics": [],
+            "key_facts": [],
+            "coverage_differences": [],
+            "conflicts": [],
+            "uncertain": [],
+            "latest_development": "2026 წლის 12 დეკემბერს Business Media Georgia-მ დააფიქსირა, რომ პარლამენტთან მიუსაფარი ცხოველების დასაცავად აქცია მიმდინარეობს. [5]"
+          },
+          "style_flags": {}
         },
         "en": {
           "attempts": 1,
-          "claims": 0,
+          "citation_repair": "used",
+          "claims": 12,
           "dropped": {
-            "no_citation": 1,
-            "unsupported_number": 1
+            "no_citation": 5,
+            "unsupported_number": 2,
+            "unsupported_name": 1
           },
           "removed": [
             {
               "field": "overview",
               "reason": "no_citation",
-              "text": "Citizens and animal rights defenders have been holding protests outside the Parliament of Georgia regarding a draft law on stray animals."
+              "text": "Citizens and animal rights defenders have held repeated protests outside the Parliament of Georgia regarding a draft law on stray animals, using slogans such as 'You will not legalize slaughter' and 'No!"
             },
             {
               "field": "overview",
               "reason": "unsupported_number",
-              "text": "The demonstrations, featuring slogans against the legalization of slaughter, continued through December 8, 9, and 10, with discussions on the amendments set to continue in parliament [1, 2, 3]."
+              "text": "The demonstrations occurred on December 8, 10, and 11, 2026, with discussions on the amendments scheduled to continue in parliament. [2, 4]"
+            },
+            {
+              "field": "key_developments",
+              "reason": "unsupported_number",
+              "text": "On December 8, 2026, citizens and animal rights defenders gathered outside the Parliament with the slogan 'You will not legalize slaughter' to protest the draft law. [1]"
+            },
+            {
+              "field": "key_developments",
+              "reason": "unsupported_name",
+              "text": "On December 10, 2026, the protest continued outside the Parliament as discussions on the stray animal amendments were set to resume in parliament. [2]"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "Date of first protest: December 8, 2026"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "Date of second protest: December 10, 2026"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "Date of third protest: December 11, 2026"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "Location: Outside the Parliament of Georgia"
             }
           ],
-          "grounded": null,
+          "grounded": {
+            "title": "Protests against stray animal draft law continue outside Georgia's Parliament",
+            "overview": "Genocide of stray animals'. [1, 3]",
+            "key_developments": [
+              "On December 10, 2026, a new protest was held outside the Parliament with the Georgian slogan 'No! Genocide of stray animals'. [3]",
+              "On December 11, 2026, citizens and animal rights defenders protested the law again and demanded its cancellation. [4]"
+            ],
+            "main_topics": [
+              "Stray animal law",
+              "Animal rights",
+              "Parliamentary protests",
+              "Georgia"
+            ],
+            "key_facts": [],
+            "coverage_differences": [],
+            "conflicts": [],
+            "uncertain": [],
+            "latest_development": "On December 12, 2026, Business Media Georgia reported that a protest for the protection of stray animals was ongoing outside the Parliament. [5]"
+          },
           "style_flags": {}
         }
       },
       "b": {
         "ka": {
-          "error": "ValueError: story analysis failed validation: 1 validation error for StoryAnalysisOutput\noverview\n  Value error, overview is truncated (unbalanced quotation) [type=value_error, input_value='მოქალაქე...ენოციდს', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/valu"
+          "attempts": 1,
+          "citation_repair": "used",
+          "claims": 2,
+          "dropped": {},
+          "removed": [],
+          "grounded": {
+            "title": "პარლამენტთან მიუსაფარი ცხოველების კანონის წინააღმდეგ აქციები",
+            "overview": "მოქალაქეები და ცხოველთა უფლებადამცველებმა პარლამენტთან აქციები გაიმართეს მიუსაფარი ცხოველების კანონპროექტის წინააღმდეგ. [1, 2, 3, 4, 5] აქციების დროს მოსამართლეებმა მოითხოვეს კანონპროექტის გაწვევა და მიუსაფარი ცხოველების გენოციდის დასაბუთებლად შეწყვეტა. [1, 2, 3, 4, 5]",
+            "key_developments": [],
+            "main_topics": [],
+            "key_facts": [],
+            "coverage_differences": [],
+            "conflicts": [],
+            "uncertain": [],
+            "latest_development": null
+          },
+          "style_flags": {}
         },
         "en": {
           "attempts": 1,
-          "claims": 13,
+          "citation_repair": null,
+          "claims": 15,
           "dropped": {
-            "unsupported_name": 2,
-            "unsupported_number": 1
+            "unsupported_number": 4,
+            "single_publisher": 1,
+            "unsupported_name": 1
           },
           "removed": [
             {
+              "field": "overview",
+              "reason": "unsupported_number",
+              "text": "The protests continued on December 8, 9, and 10, with discussions on the amendments set to continue inside the parliament [1, 2]."
+            },
+            {
               "field": "coverage_differences",
-              "reason": "unsupported_name",
-              "text": "Interpressnews reported the English slogan 'You will not legalize slaughter' [1], while Interpressnews later reported the Georgian slogan 'No! Genocide of stray animals' [3]."
+              "reason": "single_publisher",
+              "text": "Interpressnews reported the slogan 'You will not legalize slaughter' [1], while another report on the same day used the Georgian slogan 'No! Genocide of stray animals' [3]."
             },
             {
               "field": "coverage_differences",
               "reason": "unsupported_name",
-              "text": "Interpressnews mentioned animal rights defenders and citizens [1, 4], whereas Business Media Georgia simply stated that an event was taking place [5]."
+              "text": "Interpressnews mentioned 'animal rights defenders and citizens' [1], whereas Business Media Georgia simply noted that a protest was underway [5]."
+            },
+            {
+              "field": "key_developments",
+              "reason": "unsupported_number",
+              "text": "A rally titled 'You will not legalize slaughter' took place outside the Parliament on December 8 [1]."
+            },
+            {
+              "field": "key_developments",
+              "reason": "unsupported_number",
+              "text": "Protests continued on December 9 with discussions on amendments scheduled for the day [2]."
             },
             {
               "field": "key_facts",
               "reason": "unsupported_number",
-              "text": "Date: December 8-12, 2026 [1, 2, 3, 4, 5]"
+              "text": "Dates: December 8-11, 2026 [1, 2, 3, 4]"
             }
           ],
           "grounded": {
-            "title": "Citizens protest draft law on stray animals outside Georgian Parliament",
-            "overview": "Animal rights defenders and citizens gathered outside the Parliament of Georgia to protest a draft law on stray animals [1, 3, 4]. The discussion on the amendments to this law is set to continue in parliament while protests persist [2].",
+            "title": "Citizens protest draft law on stray animals outside Parliament",
+            "overview": "Citizens and animal rights defenders gathered outside the Parliament of Georgia to protest a draft law on stray animals [1, 3, 4]. Participants demanded the cancellation of the draft law [4].",
             "key_developments": [
-              "Citizens and animal rights defenders held a rally outside the Parliament with the slogan 'You will not legalize slaughter' [1].",
-              "The protest continued with the Georgian slogan 'No! Genocide of stray animals' [3].",
-              "Participants demanded the cancellation of the draft law regarding stray animals [4].",
-              "An event to protect stray animals was ongoing outside the Parliament [5]."
+              "On December 10, citizens renewed the protest with the slogan 'No! Genocide of stray animals' [3].",
+              "Participants demanded the cancellation of the draft law on December 11 [4]."
             ],
             "main_topics": [
-              "Stray animals",
-              "Draft law",
-              "Parliament protest"
+              "Stray animals law",
+              "Parliament protest",
+              "Animal rights"
             ],
             "key_facts": [
               "Slogan: 'You will not legalize slaughter' [1]",
               "Slogan: 'No! Genocide of stray animals' [3]",
-              "Location: Parliament of Georgia [1, 3, 4]"
+              "Location: Parliament of Georgia [1, 2, 3, 4]"
             ],
-            "coverage_differences": [],
+            "coverage_differences": [
+              {
+                "aspect": "Demands stated",
+                "detail": "Interpressnews explicitly stated that citizens demanded the cancellation of the draft law [4], while other sources focused on the presence of the protest [1, 2, 5]."
+              }
+            ],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "Business Media Georgia reported that an event to protect stray animals was ongoing outside the Parliament on December 12, 2026 [5]."
+            "latest_development": "Business Media Georgia reported that a protest for the protection of stray animals was ongoing on December 12 [5]."
           },
           "style_flags": {}
         }
@@ -171,90 +316,67 @@
       "a": {
         "ka": {
           "attempts": 1,
-          "claims": 12,
-          "dropped": {
-            "no_citation": 1
-          },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე."
-            }
-          ],
+          "citation_repair": "used",
+          "claims": 10,
+          "dropped": {},
+          "removed": [],
           "grounded": {
             "title": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე",
-            "overview": "მოვლენაში მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი, საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1, 2].",
+            "overview": "საქართველოს ბანკის მხარდაჭერით, ევროპა-აზიის რეგიონში 500 Global-ის მე-11 ნაკადის დემო დღე გაიმართა [1, 2]. მოვლენაში მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი, საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1].",
             "key_developments": [
               "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2].",
               "მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი [1].",
-              "დღესთან ერთად მონაწილეობდნენ საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1].",
-              "მოვლენა გაიმართა 2026 წლის 11 დეკემბერს [1, 2]."
+              "მონაწილეობდნენ საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1]."
             ],
             "main_topics": [
               "ტექნოლოგიური სტარტაპები",
               "ინვესტიციები",
-              "500 Global in Eurasia",
+              "500 Global",
               "საქართველოს ბანკი"
             ],
             "key_facts": [
-              "მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი [1].",
-              "მონაწილეობდნენ საერთაშორისო ვენჩურული ინვესტორები [1].",
-              "მონაწილეობდნენ საინვესტიციო ფონდების წარმომადგენლები [1].",
-              "მოვლენა გაიმართა 2026 წლის 11 დეკემბერს [1, 2]."
-            ],
-            "coverage_differences": [
-              {
-                "aspect": "მონაწილეების სრული სია",
-                "detail": "Interpressnews-მა მოიყვანა სრული სია, რომელიც შედგებოდა 9 ქვეყნის 11 სტარტაპიდან, საერთაშორისო ვენჩურული ინვესტორებიდან, საინვესტიციო ფონდების წარმომადგენლებიდან და საქართველოს ბანკიდან [1]. Forbes Georgia-მა კი მოიყვანა მხოლოდ საერთაშორისო ვენჩურული ინვესტორები და საქართველოს ბანკი [2]."
-              }
-            ],
-            "conflicts": [],
-            "uncertain": [],
-            "latest_development": "მოვლენა გაიმართა 2026 წლის 11 დეკემბერს და მიმდინარეობდა 17:44-დან 17:55-მდე [1, 2]."
-          },
-          "style_flags": {
-            "moiqvana_for_reported": 1
-          }
-        },
-        "en": {
-          "attempts": 1,
-          "claims": 11,
-          "dropped": {
-            "no_citation": 1
-          },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "The 11th Stream Demo Day for 500 Global in Eurasia took place with support from the Bank of Georgia, featuring technological startups, venture capital investors, and investment fund representatives from nine countries."
-            }
-          ],
-          "grounded": {
-            "title": "500 Global in Eurasia 11th Stream Demo Day held with Bank of Georgia support",
-            "overview": "The event was covered by Interpressnews and Forbes Georgia on December 11, 2026. [1, 2]",
-            "key_developments": [
-              "The 11th Stream Demo Day for 500 Global in Eurasia was held with the support of the Bank of Georgia. [1, 2]",
-              "Participants included 11 technological startups from nine countries. [1]",
-              "International venture capital investors and representatives of investment funds were present at the event. [1]",
-              "The event took place on December 11, 2026. [1, 2]"
-            ],
-            "main_topics": [
-              "500 Global in Eurasia",
-              "Bank of Georgia",
-              "Tech startups",
-              "Demo Day"
-            ],
-            "key_facts": [
-              "11 technological startups participated. [1]",
-              "Representatives from nine countries attended. [1]",
-              "The event was supported by the Bank of Georgia. [1, 2]",
-              "The event occurred on December 11, 2026. [1, 2]"
+              "მონაწილეობდა 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი [1]",
+              "მონაწილეობდა საერთაშორისო ვენჩურული ინვესტორები [1]",
+              "მონაწილეობდა საინვესტიციო ფონდების წარმომადგენლები [1]",
+              "მოვლენა გაიმართა საქართველოს ბანკის მხარდაჭერით [1, 2]"
             ],
             "coverage_differences": [],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "The most recent coverage from both outlets reports the event details as occurring on December 11, 2026. [1, 2]"
+            "latest_development": "მონაცემები მიღებულია 2026 წლის 11 დეკემბერს 17:55-ზე [2]."
+          },
+          "style_flags": {}
+        },
+        "en": {
+          "attempts": 1,
+          "citation_repair": "used",
+          "claims": 10,
+          "dropped": {},
+          "removed": [],
+          "grounded": {
+            "title": "500 Global in Eurasia 11th Wave Demo Day held with Bank of Georgia support",
+            "overview": "The 11th Wave Demo Day for the 500 Global in Eurasia program was held with support from the Bank of Georgia [1, 2]. The event featured 11 technological startups from 9 countries, international venture investors, and investment fund representatives [1, 2].",
+            "key_developments": [
+              "The 11th Wave Demo Day for the 500 Global in Eurasia program took place with support from the Bank of Georgia [1, 2].",
+              "The event included 11 technological startups representing 9 countries [1].",
+              "International venture investors and representatives from investment funds attended the event [1]."
+            ],
+            "main_topics": [
+              "500 Global in Eurasia",
+              "Startup Demo Day",
+              "Bank of Georgia",
+              "Venture Capital"
+            ],
+            "key_facts": [
+              "11 technological startups participated [1].",
+              "9 countries were represented [1].",
+              "Bank of Georgia provided support [1, 2].",
+              "Event date: 2026-12-11 [1, 2]."
+            ],
+            "coverage_differences": [],
+            "conflicts": [],
+            "uncertain": [],
+            "latest_development": "The event details were reported on 2026-12-11 by both Interpressnews and Forbes Georgia [1, 2]."
           },
           "style_flags": {}
         }
@@ -262,119 +384,59 @@
       "b": {
         "ka": {
           "attempts": 1,
-          "claims": 8,
+          "citation_repair": "used",
+          "claims": 10,
           "dropped": {
-            "no_citation": 3,
             "no_text": 1
           },
           "removed": [
             {
               "field": "key_facts",
-              "reason": "no_citation",
-              "text": "საქართველოს ბანკი"
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "500 Global in Eurasia"
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "მე-11 ნაკადი"
-            },
-            {
-              "field": "key_facts",
               "reason": "no_text",
-              "text": "9 ქვეყანა"
+              "text": "9 ქვეყანა [1, 2]."
             }
           ],
           "grounded": {
             "title": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე",
-            "overview": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2]. მოვლენაში მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი, საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1].",
+            "overview": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2]. მოვლენაში მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი, საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1, 2].",
             "key_developments": [
-              "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2]."
+              "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2].",
+              "მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი [1, 2].",
+              "მონაწილეობდნენ საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1, 2]."
             ],
             "main_topics": [
               "ტექნოლოგიური სტარტაპები",
-              "ვენჩურული ინვესტიციები",
-              "ინვესტიციო ფონდები"
+              "ინვესტიციები",
+              "დემო დღე"
             ],
-            "key_facts": [],
+            "key_facts": [
+              "საქართველოს ბანკი [1, 2].",
+              "500 Global in Eurasia [1, 2].",
+              "მე-11 ნაკადი [1, 2]."
+            ],
             "coverage_differences": [],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "ინფორმაცია მოცემულია 2026 წლის 11 დეკემბერს 17:55-ს [2]."
+            "latest_development": "ინფორმაცია მიღებულია 2026 წლის 11 დეკემბერს [1, 2]."
           },
           "style_flags": {}
         },
         "en": {
           "attempts": 1,
-          "claims": 14,
-          "dropped": {
-            "no_citation": 4,
-            "no_text": 1
-          },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე."
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე"
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "9 ქვეყნის 11 ტექნოლოგიური სტარტაპი"
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "საქართველოს ბანკი"
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_text",
-              "text": "2026-12-11"
-            }
-          ],
+          "citation_repair": null,
+          "claims": 3,
+          "dropped": {},
+          "removed": [],
           "grounded": {
             "title": "500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე გაიმართა",
-            "overview": "მოვლენაში მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი, საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1, 2].",
-            "key_developments": [
-              "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2].",
-              "მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი [1, 2].",
-              "დაესწრნენ საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1, 2].",
-              "მოვლენა მიმდინარეობდა 2026 წლის 11 დეკემბერს [1, 2]."
-            ],
-            "main_topics": [
-              "ტექნოლოგიური სტარტაპები",
-              "ვენჩურული ინვესტიციები",
-              "საქართველოს ბანკი",
-              "500 Global in Eurasia"
-            ],
+            "overview": "საქართველოს ბანკის მხარდაჭერით გაიმართა 500 Global in Eurasia-ს მე-11 ნაკადის დემო დღე [1, 2]. დღეს მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი, საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1]. [2] აღნიშნული მოვლენა გაიმართა ბანკის მხარდაჭერით. [1, 2]",
+            "key_developments": [],
+            "main_topics": [],
             "key_facts": [],
-            "coverage_differences": [
-              {
-                "aspect": "საწყისი ინფორმაცია",
-                "detail": "Interpressnews-ისა და Forbes Georgia-ს თანახმად, მოვლენა საქართველოს ბანკის მხარდაჭერით გაიმართა [1, 2]."
-              },
-              {
-                "aspect": "მონაწილეების რაოდენობა",
-                "detail": "ორივე გამომცემელი აცხადებს, რომ მონაწილეობდნენ 9 ქვეყნის 11 ტექნოლოგიური სტარტაპი [1, 2]."
-              },
-              {
-                "aspect": "მონაწილეების სია",
-                "detail": "ორივე გამომცემელი აცხადებს, რომ მოვლენაში მონაწილეობდნენ საერთაშორისო ვენჩურული ინვესტორები და საინვესტიციო ფონდების წარმომადგენლები [1, 2]."
-              }
-            ],
+            "coverage_differences": [],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "მოვლენა მიმდინარეობდა 2026 წლის 11 დეკემბერს 17:44-დან 17:55-მდე [1, 2]."
+            "latest_development": null
           },
           "style_flags": {}
         }
@@ -386,81 +448,7 @@
       "a": {
         "ka": {
           "attempts": 1,
-          "claims": 14,
-          "dropped": {
-            "no_citation": 1,
-            "unsupported_number": 1
-          },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "სერბეთის დედაქალაქ ბელგრადის მახლობლად მდებარე საწარმოში (ქარხანაში) ძლიერი აფეთქება მოხდა, რის შედეგადაც დაშავებულთა რიცხვი დროთა განმავლობაში მუდმივად იზრდება და არის მსხვერპლიც."
-            },
-            {
-              "field": "coverage_differences",
-              "reason": "unsupported_number",
-              "text": "Interpressnews-მა 11:19 საათზე დაშავებულთა რიცხვი დაახლოებით 300-მდე დაადგინა, ხოლო 12:57 საათზე ეს რიცხვი 700-ს აღწევდა [2, 3]. 14:26 საათზე Interpressnews-მა დაშავებულთა რიცხვი 1000-ს გადააჭარბა, ხოლო 17:22 საათზე ეს რიცხვი 1642-მდე გაიზარდა [7, 8]. Business Media Georgia-მ 13:02 საათზე ასობით დაშ"
-            }
-          ],
-          "grounded": {
-            "title": "სერბეთში ქარხანაში მომხდარი აფეთქების შესახებ ინფორმაცია",
-            "overview": "ინფორმაციას ადგილობრივი და სერბული მედია ავრცელებს, ხოლო სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებელმა მიზეზის შესახებ ზოგიერთი ვერსია მოიყვანა [1, 5, 8].",
-            "key_developments": [
-              "აფეთქების შესახებ ინფორმაცია პირველად 10:10 საათზე გამოქვეყნდა და დაშავებულთა რიცხვი არ იყო ცხადი [1].",
-              "11:19 საათზე დაშავებულთა რიცხვი დაახლოებით 300-მდე დაფიქსირდა [2].",
-              "12:57 საათზე დაშავებულთა რიცხვი 700-ს აღწევდა და არის მსხვერპლიც [3].",
-              "17:22 საათზე სულ მცირე 11 ადამიანი დაიღუპა და 1642 დაშავდა [8]."
-            ],
-            "main_topics": [
-              "აფეთქება",
-              "დაშავებულები",
-              "მსხვერპლი",
-              "მიზეზი"
-            ],
-            "key_facts": [
-              "აფეთქება მოხდა ბელგრადის მახლობლად მდებარე საწარმოში [1].",
-              "17:22 საათზე დაშავებულთა რიცხვი 1642-ს შეადგენდა [8].",
-              "17:22 საათზე დაღუპულთა რიცხვი 11-ს შეადგენდა [8].",
-              "აფეთქების მიზეზი შესაძლოა, დივერსია იყოს [5]."
-            ],
-            "coverage_differences": [],
-            "conflicts": [],
-            "uncertain": [
-              "დაღუპულთა საბოლოო რაოდენობა უცნობია, თუმცა 17:22 საათზე სულ მცირე 11 ადამიანი დაიღუპა [8].",
-              "აფეთქების ზუსტი მიზეზი დადასტურებული არ არის, თუმცა შესაძლოა, დივერსია იყოს [5]."
-            ],
-            "latest_development": "18:42 საათზე დაშავებულთა რიცხვი 1600-მდე გაიზარდა და არის მსხვერპლიც [9]."
-          },
-          "style_flags": {
-            "moiqvana_for_reported": 1
-          }
-        },
-        "en": {
-          "attempts": 1,
-          "claims": 0,
-          "dropped": {
-            "no_citation": 2
-          },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "A powerful explosion occurred at a facility near Belgrade, Serbia, resulting in a rising number of injuries and at least one fatality."
-            },
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "Local media reported escalating casualty figures throughout the day, while the Interpressnews outlet tracked the developing situation and reported potential causes."
-            }
-          ],
-          "grounded": null,
-          "style_flags": {}
-        }
-      },
-      "b": {
-        "ka": {
-          "attempts": 1,
+          "citation_repair": "used",
           "claims": 16,
           "dropped": {
             "single_publisher": 1
@@ -469,17 +457,154 @@
             {
               "field": "coverage_differences",
               "reason": "single_publisher",
-              "text": "Interpressnews-ის მიერ სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებლის ინფორმაციით, აფეთქების მიზეზი შესაძლოა დივერსია იყოს [5], ხოლო სხვა წყაროები ამის შესახებ არ ამბობენ."
+              "text": "Interpressnews-ის მიერ გამოქვეყნებული ინფორმაციის თანახმად, სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებელმა მიზეზის შესახებ ზოგადი დაკვირვება გააკეთა და მიზეზი შესაძლოა დივერსია იყოს [5]. სხვა წყაროები აფეთქების მიზეზზე კონკრეტულ ინფორმაციას არ ავრცელებენ."
+            }
+          ],
+          "grounded": {
+            "title": "სერბეთში ქარხანაში მომხდარი აფეთქების შედეგად დაშავებულთა რიცხვი მუდმივად იზრდება",
+            "overview": "სერბეთის დედაქალაქ ბელგრადის მახლობლად მდებარე საწარმოში (ქარხანაში) ძლიერი აფეთქება მოხდა, რის შედეგადაც დაშავებულთა რიცხვი დღეის განმავლობაში მუდმივად იზრდება [1, 2, 3, 7, 8, 9]. ინფორმაციას ადგილობრივი და სერბული მედია ავრცელებს, ხოლო სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებელმა მიზეზის შესახებ ზოგადი დაკვირვება გააკეთა [5, 8].",
+            "key_developments": [
+              "საწარმოში ძლიერი აფეთქება მოხდა და დაშავებულთა რიცხვი დაახლოებით 300-ს შეადგენდა [2].",
+              "დაშავებულთა რიცხვი 700-ს აღწევს, რაც სერბული მედიის ინფორმაციით არის მსხვერპლიც [3].",
+              "დაშავებულთა რიცხვი 1000-ს გადააჭარბა, ხოლო დაღუპულთა რაოდენობა უცნობია [7].",
+              "ბელგრადის მახლობლად სულ მცირე 11 ადამიანი დაიღუპა და 1642 დაშავდა, ხოლო ხანძარი კიდევ ერთ თავდაცვის საწარმოს გაუჩნდა [6, 8]."
+            ],
+            "main_topics": [
+              "აფეთქება",
+              "დაშავებულები",
+              "მსხვერპლები",
+              "დივერსიის ჰიპოთეზა"
+            ],
+            "key_facts": [
+              "დაშავებულთა რიცხვი 1642-ს შეადგენს (სულ მცირე) [8].",
+              "დაღუპულთა რაოდენობა სულ მცირე 11 ადამიანია [8].",
+              "აფეთქება ბელგრადის მახლობლად, საწარმოში მოხდა [1].",
+              "სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებელმა მიზეზის შესახებ კომენტარი გააკეთა [5]."
+            ],
+            "coverage_differences": [
+              {
+                "aspect": "დაშავებულთა რიცხვის დინამიკა",
+                "detail": "Interpressnews-ის მიერ გამოქვეყნებული ინფორმაციის თანახმად, დაშავებულთა რიცხვი დღეის განმავლობაში 300-დან 700-მდე, შემდეგ კი 1000-ზე მეტამდე და 1642-მდე გაიზარდა [2, 3, 7, 8]. Business Media Georgia-ს კი ინფორმაციის თანახმად, დაშავებულთა რაოდენობა 1600-მდე გაიზარდა [9]. ეს განსხვავება შეიძლება გამოწვეული იყოს ინფორმაციის სხვადასხვა მომენტის ჩამონათვალად ან სხვადასხვა წყაროსგან მიღებული მონაცემების განსხვავებით."
+              },
+              {
+                "aspect": "მსხვერპლების დასაფასებელი",
+                "detail": "Interpressnews-ის მიერ გამოქვეყნებული ინფორმაციის თანახმად, დაშავებულთა რიცხვი 700-ს აღწევისას არის მსხვერპლიც [3]. Business Media Georgia-ს კი ინფორმაციის თანახმად, დაშავებულთა რაოდენობა 1600-მდე გაიზარდა და არის მსხვერპლიც [9]."
+              }
+            ],
+            "conflicts": [],
+            "uncertain": [
+              "დაღუპულთა სრული რაოდენობა უცნობია, რადგან დაშავებულთა რიცხვი 1000-ს გადააჭარბა, მაგრამ დაღუპულთა რაოდენობა უცნობია [7].",
+              "აფეთქების ზუსტი მიზეზი დადასტურებული არ არის, რადგან სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებელმა მხოლოდ ზოგადი დაკვირვება გააკეთა და მიზეზი შესაძლოა დივერსია იყოს [5]."
+            ],
+            "latest_development": "სერბეთში მომხდარი აფეთქების შედეგად დაშავებულთა რიცხვმა 1642-ს შეადგინა, ხოლო დაღუპულთა რაოდენობა სულ მცირე 11 ადამიანია [8]."
+          },
+          "style_flags": {}
+        },
+        "en": {
+          "attempts": 1,
+          "citation_repair": "used",
+          "claims": 18,
+          "dropped": {
+            "unsupported_number": 2
+          },
+          "removed": [
+            {
+              "field": "coverage_differences",
+              "reason": "unsupported_number",
+              "text": "[1, 3, 7, 8] Interpressnews reported the number of injured rising from 300 to 700, then to 1,642, while [4, 9] Business Media Georgia reported the figure reaching 1,600. Both outlets cited local media sources for these escalating numbers."
+            },
+            {
+              "field": "key_developments",
+              "reason": "unsupported_number",
+              "text": "[8] By 14:38, the number of injured reached 1,642, with at least 11 fatalities reported."
+            }
+          ],
+          "grounded": {
+            "title": "Explosion near Belgrade: Casualty numbers rise from dozens to over 1,600 injured",
+            "overview": "[1, 2, 3, 4, 5, 6, 7, 8, 9] An explosion occurred at a facility near Belgrade, Serbia, resulting in a rising number of injuries and at least one fatality. [1, 2, 3, 5, 6, 7, 8, 9] Local media reported escalating casualty figures throughout the day, while Serbian officials suggested the cause might be a diversion. [5] Business Media Georgia provided updates on the growing number of injured individuals. [4, 9]",
+            "key_developments": [
+              "[1] An explosion occurred at a facility near Belgrade, with initial reports of injuries but no specific casualty count.",
+              "[2] By 11:19, local media reported approximately 300 injured.",
+              "[3] By 12:57, the number of injured had risen to 700, with at least one fatality confirmed.",
+              "[9] By 18:42, the number of injured was reported to have reached 1,600, with at least one fatality."
+            ],
+            "main_topics": [
+              "Explosion",
+              "Casualties",
+              "Serbia",
+              "Investigation"
+            ],
+            "key_facts": [
+              "[1, 8] Location: Near Belgrade, Serbia",
+              "[2] Initial injury count: Approximately 300",
+              "[8] Later injury count: 1,642",
+              "[8] Fatality count: At least 11",
+              "[5] Reported cause: Possible diversion"
+            ],
+            "coverage_differences": [
+              {
+                "aspect": "Fatality confirmation",
+                "detail": "[3, 8, 9] Interpressnews initially did not mention fatalities but later reported at least 11 deaths. [4, 9] Business Media Georgia also reported at least one fatality in its update."
+              },
+              {
+                "aspect": "Cause of explosion",
+                "detail": "[5] Interpressnews reported that the Serbian Minister of Defense suggested the explosion might be a diversion, whereas [4, 9] Business Media Georgia did not mention the cause in its report."
+              }
+            ],
+            "conflicts": [],
+            "uncertain": [
+              "[1, 5] The exact cause of the explosion remains unconfirmed, with only a possibility of a diversion suggested by officials."
+            ],
+            "latest_development": "[9] By 18:42, Business Media Georgia reported that the number of injured had reached 1,600, with at least one fatality confirmed."
+          },
+          "style_flags": {}
+        }
+      },
+      "b": {
+        "ka": {
+          "attempts": 1,
+          "citation_repair": "used",
+          "claims": 16,
+          "dropped": {
+            "single_publisher": 1,
+            "no_citation": 4
+          },
+          "removed": [
+            {
+              "field": "coverage_differences",
+              "reason": "single_publisher",
+              "text": "Interpressnews-ის თანახმად, აფეთქების მიზეზი შესაძლოა დივერსია იყოს, ხოლო სხვა სურათები არ არის მოცემული [5]."
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "სერბეთის დედაქალაქ ბელგრადის მახლობლად"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "სულ მცირე 11 დაღუპული"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "1642 დაშავებული"
+            },
+            {
+              "field": "key_facts",
+              "reason": "no_citation",
+              "text": "სერბეთის თავდაცვის მინისტრის მოვალეობის შემსრულებელი"
             }
           ],
           "grounded": {
             "title": "სერბეთში ქარხანაში მომხდარი აფეთქების შედეგად დაშავებულთა რაოდენობა 1600-მდე გაიზარდა",
-            "overview": "სერბეთის დედაქალაქ ბელგრადის მახლობლად მდებარე საწარმოში მომხდარი აფეთქების შედეგად დაშავებულთა რაოდენობა 1600-მდე გაიზარდა [9]. აფეთქების მიზეზი შესაძლოა დივერსია იყოს [5]. დაღუპულთა რაოდენობა კი სხვადასხვა პარტიაში განსხვავებული ინფორმაციით ცნობილია [8].",
+            "overview": "სერბეთის დედაქალაქ ბელგრადის მახლობლად მდებარე საწარმოში მომხდარი აფეთქების შედეგად დაშავებულთა რაოდენობა 1600-მდე გაიზარდა [9]. აფეთქების მიზეზი შესაძლოა დივერსია იყოს, თუმცა დაღუპულთა რაოდენობა უცნობია [8].",
             "key_developments": [
-              "საწარმოში ძლიერი აფეთქება მოხდა და არიან დაშავებულები [1]",
-              "დაშავებულთა რაოდენობა 300-ს შეადგენდა [2]",
-              "დაშავებულთა რიცხვი 700-ს აღწევდა და არის მსხვერპლი [3]",
-              "დაშავებულთა რაოდენობა 1000-ს გადააჭარბა და დაღუპულთა რაოდენობა უცნობია [7]"
+              "საწარმოში მოხდა ძლიერი აფეთქება და არიან დაშავებულები [1].",
+              "დაშავებულთა რიცხვი 300-ს შეადგენდა [2].",
+              "დაშავებულთა რიცხვი 700-ს აღწევს და არის მსხვერპლი [3].",
+              "დაშავებულთა რიცხვმა 1000-ს გადააჭარბა და დაღუპულთა რაოდენობა უცნობია [7].",
+              "სულ მცირე, 11 ადამიანი დაიღუპა და 1642 დაშავდა [8]."
             ],
             "main_topics": [
               "აფეთქება",
@@ -487,46 +612,31 @@
               "მსხვერპლი",
               "დივერსია"
             ],
-            "key_facts": [
-              "დაშავებულთა რაოდენობა 1600-მდე გაიზარდა [9]",
-              "სულ მცირე 11 ადამიანი დაიღუპა [8]",
-              "1642 ადამიანი დაშავდა [8]",
-              "აფეთქება ბელგრადის მახლობლად მოხდა [1]"
-            ],
+            "key_facts": [],
             "coverage_differences": [
               {
                 "aspect": "დაშავებულთა რაოდენობა",
-                "detail": "Interpressnews-ის მიერ 1642 დაშავებული ადამიანის ცნობაა [8], ხოლო Business Media Georgia-მ 1600-მდე დაშავებულის ინფორმაცია ავრცელებს [9]."
-              },
-              {
-                "aspect": "მსხვერპლის არსებობა",
-                "detail": "Interpressnews-ის მიერ სერბული მედიის ინფორმაციით, აფეთქების შედეგად არის მსხვერპლი [3], ხოლო Business Media Georgia-მ მსხვერპლის არსებობას დაადასტურა [9]."
+                "detail": "Interpressnews-ის თანახმად, დაშავებულთა რიცხვმა 1000-ს გადააჭარბა, ხოლო Business Media Georgia-ს თანახმად, დაშავებულთა რაოდენობა 1600-მდე გაიზარდა [7, 9]."
               }
             ],
             "conflicts": [],
             "uncertain": [
-              "დაღუპულთა ზუსტი რაოდენობა სხვადასხვა წყაროში განსხვავებულია და სრულიად უცნობია [8, 9]"
+              "დაღუპულთა ზუსტი რაოდენობა უცნობია [7].",
+              "აფეთქების ზუსტი მიზეზი დადასტურებული არ არის [5]."
             ],
-            "latest_development": "სერბეთში აფეთქების შედეგად დაშავებულთა რაოდენობა 1600-მდე გაიზარდა [9]."
+            "latest_development": "სერბეთში ხანძარი კიდევ ერთ თავდაცვის საწარმოს გაუჩნდა [6]."
           },
           "style_flags": {}
         },
         "en": {
           "attempts": 1,
+          "citation_repair": "used",
           "claims": 2,
-          "dropped": {
-            "no_citation": 1
-          },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "A powerful explosion occurred near a factory in Belgrade, Serbia, resulting in injuries and fatalities."
-            }
-          ],
+          "dropped": {},
+          "removed": [],
           "grounded": {
-            "title": "Explosion near Belgrade factory causes rising casualties",
-            "overview": "Local media reported that the number of injured and deceased has increased over time. [1, 2, 3, 4, 5, 6, 7, 8, 9]",
+            "title": "Explosion near Belgrade factory causes injuries and deaths",
+            "overview": "A powerful explosion occurred near a factory in Belgrade, Serbia, resulting in injuries and fatalities. [1, 2, 3, 4, 5, 6, 7, 8, 9] Local media reported that the number of injured rose from approximately 300 to over 1,000, with at least 11 people killed and 1,642 injured. [2, 3, 7, 8, 9]",
             "key_developments": [],
             "main_topics": [],
             "key_facts": [],
@@ -545,7 +655,8 @@
       "a": {
         "ka": {
           "attempts": 1,
-          "claims": 10,
+          "citation_repair": "not_better",
+          "claims": 7,
           "dropped": {
             "no_citation": 1
           },
@@ -553,12 +664,12 @@
             {
               "field": "overview",
               "reason": "no_citation",
-              "text": "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა, რის შესახებაც ინფორმაციას Reuters-ი ავრცელებს."
+              "text": "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა, რის შესახებაც ინფორმაციას რეიტერს ავრცელებს."
             }
           ],
           "grounded": {
             "title": "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა",
-            "overview": "Wizz Air კიბერინციდენტზე განცხადებას ავრცელებს და საბანკო ინფორმაცია ხელუხლებელია. [1, 2]",
+            "overview": "ამ კიბერინციდენტზე განცხადებას ავრცელებს Wizz Air. [1, 2]",
             "key_developments": [
               "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა. [1]",
               "Wizz Air კიბერინციდენტზე განცხადებას ავრცელებს. [2]"
@@ -566,61 +677,65 @@
             "main_topics": [
               "კიბერშეტევები",
               "ავიაკომპანიები",
-              "Wizz Air",
-              "საბანკო ინფორმაცია"
+              "ევროპა"
             ],
             "key_facts": [
-              "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა. [1]",
-              "Wizz Air კიბერინციდენტზე განცხადებას ავრცელებს. [2]",
-              "საბანკო ინფორმაცია ხელუხლებელია. [2]",
-              "ინფორმაციას Reuters-ი ავრცელებს. [1]"
+              "რეიტერი ინფორმაციას ავრცელებს. [1]",
+              "Wizz Air განცხადებას ავრცელებს. [2]"
             ],
-            "coverage_differences": [
-              {
-                "aspect": "ინფორმაციის წყარო და დეტალები",
-                "detail": "Interpressnews-ის მიერ გამოქვეყნებული ინფორმაცია Reuters-ის სტატიაზეა დაფუძნებული, ხოლო Business Media Georgia-ს მიერ გამოქვეყნებული ინფორმაცია კი Wizz Air-ის განცხადებაზეა დაფუძნებული. [1, 2]"
-              }
-            ],
+            "coverage_differences": [],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა, რის შესახებაც ინფორმაციას Reuters-ი ავრცელებს. [1]"
+            "latest_development": "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა. [1]"
           },
           "style_flags": {}
         },
         "en": {
           "attempts": 1,
-          "claims": 0,
-          "dropped": {
-            "no_citation": 2
+          "citation_repair": "used",
+          "claims": 9,
+          "dropped": {},
+          "removed": [],
+          "grounded": {
+            "title": "Cyberattacks on European Airlines Reported by Georgian Outlets",
+            "overview": "Georgian news outlets reported that cyberattacks were carried out against European airlines [1], with Reuters providing the initial information [1] and Business Media Georgia noting a statement from Wizz Air regarding the incident [2]. The reports were published on December 12, 2026, in Tbilisi [1, 2].",
+            "key_developments": [
+              "Reuters reported that cyberattacks were carried out against European airlines [1].",
+              "Business Media Georgia reported that Wizz Air released a statement regarding the cyber incident [2]."
+            ],
+            "main_topics": [
+              "Cyberattacks",
+              "European Airlines",
+              "Wizz Air",
+              "Information Security"
+            ],
+            "key_facts": [
+              "The incident involved European airlines [1].",
+              "Wizz Air issued a statement regarding the cyber incident [2].",
+              "The reports were published on December 12, 2026 [1, 2].",
+              "The source of the initial information was Reuters [1]."
+            ],
+            "coverage_differences": [],
+            "conflicts": [],
+            "uncertain": [],
+            "latest_development": "Business Media Georgia reported Wizz Air's statement later in the day at 13:25 [2]."
           },
-          "removed": [
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "Georgian news outlets reported on cyberattacks targeting European airlines, citing information from Reuters and a statement from Wizz Air regarding the incident."
-            },
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "The reports were published on December 12, 2026, in Tbilisi."
-            }
-          ],
-          "grounded": null,
           "style_flags": {}
         }
       },
       "b": {
         "ka": {
           "attempts": 1,
-          "claims": 8,
+          "citation_repair": null,
+          "claims": 7,
           "dropped": {},
           "removed": [],
           "grounded": {
             "title": "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა",
-            "overview": "რეიტერს ინფორმაციის მიხედვით, ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა [1]. Wizz Air კომპანიამ კიბერინციდენტზე განცხადება ავრცელებს [2].",
+            "overview": "რეიტერს ინფორმაციის მიხედვით, ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა [1]. Wizz Air კომპანიამ კიბერინციდენტზე განცხადება ავრცელა [2].",
             "key_developments": [
-              "ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა [1].",
-              "Wizz Air კომპანიამ განცხადება ავრცელებს [2]."
+              "რეიტერს ინფორმაციის მიხედვით, ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა [1].",
+              "Wizz Air კომპანიამ კიბერინციდენტზე განცხადება ავრცელა [2]."
             ],
             "main_topics": [
               "კიბერშეტევები",
@@ -628,23 +743,19 @@
               "Wizz Air"
             ],
             "key_facts": [
-              "რეიტერი ინფორმაციას ავრცელებს [1].",
-              "Wizz Air კომპანიის განცხადებაა [2]."
+              "რეიტერს ინფორმაციის მიხედვით, ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა [1].",
+              "Wizz Air კომპანიამ კიბერინციდენტზე განცხადება ავრცელა [2]."
             ],
-            "coverage_differences": [
-              {
-                "aspect": "რეიტერი კიბერშეტევების ფაქტს ადასტურებს, ხოლო Business Media Georgia Wizz Air-ის",
-                "detail": "რეიტერს ინფორმაციის მიხედვით, ევროპულ ავიაკომპანიებზე კიბერშეტევები განხორციელდა [1], ხოლო Business Media Georgia Wizz Air კომპანიის განცხადებას ავრცელებს [2]."
-              }
-            ],
+            "coverage_differences": [],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "Wizz Air კომპანიამ განცხადება ავრცელებს [2]."
+            "latest_development": "Wizz Air კომპანიამ კიბერინციდენტზე განცხადება ავრცელა [2]."
           },
           "style_flags": {}
         },
         "en": {
           "attempts": 1,
+          "citation_repair": null,
           "claims": 8,
           "dropped": {},
           "removed": [],
@@ -666,13 +777,13 @@
             ],
             "coverage_differences": [
               {
-                "aspect": "Focus on the attackers",
-                "detail": "Reuters reported that cyberattacks were carried out against European airlines [1]. Business Media Georgia focused on Wizz Air's statement regarding the incident [2]."
+                "aspect": "Source of information",
+                "detail": "Reuters provided the initial information about the attacks [1], while Business Media Georgia reported on Wizz Air's statement [2]."
               }
             ],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "Wizz Air released a statement about the cyber incident [2]."
+            "latest_development": "Wizz Air released a statement regarding the cyber incident [2]."
           },
           "style_flags": {}
         }
@@ -684,222 +795,254 @@
       "a": {
         "ka": {
           "attempts": 1,
+          "citation_repair": "not_better",
           "claims": 13,
           "dropped": {
             "no_citation": 1,
-            "unsupported_number": 5
+            "unsupported_number": 3
           },
           "removed": [
             {
               "field": "overview",
               "reason": "no_citation",
-              "text": "ქედაში კომერციულ ობიექტზე (სუპერმარკეტი) ბეტონის ფილას ჩამოშლის შედეგად სახურავი და იატაკი ჩაინგრა, რის შედეგადაც რამდენიმე ადამიანი დაიღუპა და დაშავდა."
+              "text": "ქედაში კომერციული ობიექტის (სუპერმარკეტი) სახურავის ჩამონგრევის შედეგად დაშავდა რამდენიმე ადამიანი და გარდაიცვალა ერთი ადამიანი."
             },
             {
               "field": "coverage_differences",
               "reason": "unsupported_number",
-              "text": "Business Media Georgia-ს მიერ გამოქვეყნებულ ინფორმაციებში საწყის ეტაპზე დაშავებულთა რაოდენობა 4-ად ჩამოთვლილი იყო [1], ხოლო უფრო გვიანდელ ინფორმაციაში (22:21) 5-ად [4]. უფრო გვიანდელ ინფორმაციაში (10:33) კი 6 ადამიანი (5 დაშავებული და 1 გარდაცვლილი) ჩამოთვლილია [10]. Interpressnews-ის ინფორმაციებში "
-            },
-            {
-              "field": "coverage_differences",
-              "reason": "unsupported_number",
-              "text": "საწყის ეტაპზე (20:08) Business Media Georgia-ს ინფორმაციაში გარდაცვლილების შესახებ არასდროს იყო მითითებული [1]. Interpressnews-ის ინფორმაციებში (20:40, 22:07) კი გარდაცვლილების შესახებ არასდროს იყო მითითებული [2, 3]. უფრო გვიანდელ ეტაპზე (22:45) Interpressnews-მა დაადასტურა, რომ ნანგრევებში ერთი ადა"
-            },
-            {
-              "field": "coverage_differences",
-              "reason": "unsupported_number",
-              "text": "საწყის ეტაპზე (20:08) Business Media Georgia-ს ინფორმაციაში გარდაცვლილების შესახებ არასდროს იყო მითითებული [1]. Interpressnews-ის ინფორმაციებში (20:40, 22:07) კი გარდაცვლილების შესახებ არასდროს იყო მითითებული [2, 3]. უფრო გვიანდელ ეტაპზე (22:45) Interpressnews-მა დაადასტურა, რომ ნანგრევებში ერთი ადა"
+              "text": "Business Media Georgia-ს თანახმად, დაშავებული იყო 4 პირი, ხოლო Interpressnews-ის თანახმად, 5 ადამიანი დაშავდა (განსხვავება იმასთან დაკავშირებით, რომ მეხუთე პირი ცხედარად იქნა გამოყოფილი) [1, 3, 4]. დაშავებულთა მდგომარეობა ორივე პუბლიკაციის მიერ სტაბილურად მძიმეად ჩამოთვლილია [3, 4]."
             },
             {
               "field": "key_facts",
               "reason": "unsupported_number",
-              "text": "დაშავებულთა რაოდენობა საწყის ინფორმაციებში 4 იყო, ხოლო უფრო გვიანდელ ინფორმაციაში 5 და 6 ადამიანი ჩამოთვლილია [1, 10]."
+              "text": "დაშავებული იყო 5 ადამიანი, მათ შორის ორი არასრულწლოვანი [3, 4, 9]."
             },
             {
               "field": "key_facts",
               "reason": "unsupported_number",
-              "text": "გარდაცვლილთა რაოდენობა საწყის ინფორმაციებში 0 იყო, ხოლო უფრო გვიანდელ ინფორმაციაში 2 ადამიანი ჩამოთვლილია [1, 10]."
+              "text": "გარდაიცვალა 2 ადამიანი: 30 წლამდე ქალი და ახალგაზრდა მამაკაცი [5, 8]."
             }
           ],
           "grounded": {
             "title": "ქედაში მაღაზიის სახურავის ჩამონგრევა: დაშავებულები და გარდაცვლილები",
-            "overview": "მომხდარზე გამოძიება სისხლის სამართლის კოდექსის 240-ე მუხლით დაიწყო [3].",
+            "overview": "სამაშველო სამუშაოები გრძელდებოდა, ხოლო დაშავებულები სხვადასხვა სამედიცინო დაწესებულებებში მკურნალობდნენ [1, 3, 4].",
             "key_developments": [
-              "საწყისი ინფორმაციით, 4 პირი დაშავდა და სამედიცინო დაწესებულებებში გადაყვანილი იქნა [1].",
+              "საწყისი ინფორმაციით, დაშავებული იყო 4 პირი, მათ შორის არასრულწლოვანი, რომლის მდგომარეობა მძიმე იყო [1].",
               "ექიმის ინფორმაციით, 16 წლის მოზარდს ფეხის ტრავმული ამპუტაცია დასჭირდა და მან კონტაქტურ მდგომარეობაში იმყოფებოდა [2].",
-              "ნანგრევებიდან 12 წლის გოგონა ამოიყვანეს, ხოლო მისი მდგომარეობა სტაბილურად მძიმეა [3].",
-              "მაშველებმა ნანგრევებიდან ერთი ადამიანის ცხედარი (30 წლამდე ქალი) და ახალგაზრდა მამაკაცის ცხედარი ამოასვენეს [5, 8]."
+              "ნანგრევებიდან მეხუთე დაშავებული, 12 წლის გოგონა ამოიყვანეს, ხოლო დაშავებულთა ჯანმრთელობის მდგომარეობა სტაბილურად მძიმე იყო [3, 4].",
+              "ნანგრევებში ერთი ადამიანის ცხედარი (30 წლამდე ქალი) დაახლოებით 22:45 საათზე იპოვეს [5, 6].",
+              "ახალგაზრდა მამაკაცის ცხედარი შემდეგ, 04:10 საათზე ამოასვენეს [8]. ბოლოს, 10:33 საათზე დადგა, რომ ორი ადამიანი დაიღუპა და ხუთი დაშავდა [10]."
             ],
             "main_topics": [
-              "საგარეჯო აკიდების ჩამოშლა",
-              "დაშავებულების მდგომარეობა",
-              "გარდაცვლილების ამოძიება",
-              "გამოძიების დაწყება"
+              "საგარეჯო",
+              "სამაშველო სამუშაოები",
+              "გარდაცვლილები",
+              "დაშავებულები"
             ],
             "key_facts": [
-              "დაშავებული 16 წლის მოზარდს ტერფის ნაწილობრივი ამპუტაცია დასჭირდა [9].",
+              "16 წლის მოზარდს ტერფის ნაწილობრივი ამპუტაცია დასჭირდა [9].",
               "გამოძიება სისხლის სამართლის კოდექსის 240-ე მუხლით დაიწყო [3]."
             ],
             "coverage_differences": [],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": null
+            "latest_development": "10:33 საათზე დადგა, რომ ქედაში ბეტონის ჩამოშლის შედეგად ორი ადამიანი დაიღუპა და ხუთი დაშავდა [10]."
           },
           "style_flags": {
-            "iqna_passive": 1,
             "moiqvana_for_reported": 1
           }
         },
         "en": {
           "attempts": 1,
-          "claims": 15,
+          "citation_repair": "not_better",
+          "claims": 16,
           "dropped": {
-            "no_citation": 1
+            "no_citation": 1,
+            "unsupported_number": 4
           },
           "removed": [
             {
               "field": "overview",
               "reason": "no_citation",
               "text": "A concrete beam collapsed onto a supermarket in Keda, Georgia, causing a structural failure that injured several people and resulted in fatalities."
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "unsupported_number",
+              "text": "Business Media Georgia initially reported 4 injured people, while Interpressnews later confirmed 5 injured after the second body was found. [1, 8]"
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "unsupported_number",
+              "text": "Interpressnews provided updates at 20:40, 22:07, 22:45, 00:36, and 04:10, while Business Media Georgia updated at 20:08, 22:21, 23:17, and 10:33, showing different frequencies of reporting. [1, 2, 4, 5, 6, 7, 8, 9, 10]"
+            },
+            {
+              "field": "key_facts",
+              "reason": "unsupported_number",
+              "text": "Victims: 2 confirmed dead, 4 confirmed injured (initially). [1, 10]"
+            },
+            {
+              "field": "key_facts",
+              "reason": "unsupported_number",
+              "text": "Injured adults: 2 adults initially reported, later total reached 5 injured. [1, 4, 10]"
             }
           ],
           "grounded": {
-            "title": "Roof collapse at a supermarket in Keda, Georgia, results in multiple casualties and fatalities",
-            "overview": "Rescue operations continued throughout the day as authorities investigated the incident under the Criminal Code. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+            "title": "Roof collapse in Keda, Georgia: casualties and rescue efforts",
+            "overview": "Rescue teams worked through the night to recover bodies and treat the injured, with conditions at the scene deteriorating as more victims were found. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
             "key_developments": [
-              "Four people were initially reported injured after the roof collapsed, with one minor being in a critical condition. [1]",
-              "A 16-year-old boy suffered a traumatic amputation of his foot and was in a critical condition at Batumi Republican Hospital. [2]",
-              "A fifth victim, a 12-year-old girl, was rescued from the rubble with a stable but severe condition. [3, 4]",
-              "A body of a woman under 30 was found in the rubble, followed later by the recovery of a young man's body. [5, 8]",
-              "By the end of the day, the total count of fatalities reached two, with five injured individuals treated in various clinics. [10]"
+              "Four people were initially reported injured after the roof collapse in Keda, with one minor and three adults requiring medical attention. [1]",
+              "An 16-year-old boy suffered a traumatic amputation of his foot and was in critical condition at Batumi Republican Hospital. [2]",
+              "A 12-year-old girl was rescued from the rubble, and the overall condition of the injured was described as severely stable. [3]",
+              "A body of a woman under 30 years old was found in the debris, raising the death toll to one. [5]",
+              "A body of a young man was recovered from the rubble, bringing the confirmed death toll to two. [8]"
             ],
             "main_topics": [
               "Roof collapse",
-              "Injuries and amputations",
+              "Casualties",
               "Rescue operations",
-              "Investigation"
+              "Medical treatment"
             ],
             "key_facts": [
-              "Location: Keda municipality, Georgia. [1, 3, 4]",
-              "Victims: At least two adults and three minors (a 12-year-old girl and a 16-year-old boy) were among the injured or deceased. [2, 3, 9]",
-              "Injury details: One 16-year-old boy required partial amputation of his foot. [9]",
-              "Legal action: Investigation started under Article 240 of the Criminal Code. [3]"
+              "Location: Keda, Georgia (Kedai municipality). [1, 3, 4, 5, 6, 7, 8, 9, 10]",
+              "Injured minors: A 12-year-old girl and a 16-year-old boy. [2, 3, 9]",
+              "Investigation: Started under Article 240 of the Criminal Code. [3]"
             ],
             "coverage_differences": [
               {
-                "aspect": "Initial injury count",
-                "detail": "Business Media Georgia initially reported four injured people, while Interpressnews later confirmed five were rescued from the rubble. [1, 3, 4]"
-              },
-              {
-                "aspect": "Specific injury details",
-                "detail": "Interpressnews provided specific details about the 16-year-old boy's condition (foot amputation and critical state), whereas Business Media Georgia only noted his critical condition without specifying the injury type. [2, 1]"
-              },
-              {
-                "aspect": "Final casualty count timing",
-                "detail": "Business Media Georgia reported the final count of two dead and five injured at 10:33 on December 13, whereas earlier reports from Interpressnews only confirmed one death and five injuries before the second body was recovered. [10, 8]"
+                "aspect": "Description of the 16-year-old victim",
+                "detail": "Interpressnews specified the 16-year-old boy required partial amputation of his foot, whereas Business Media Georgia did not mention the specific type of injury in its later reports. [2, 10]"
               }
             ],
             "conflicts": [],
             "uncertain": [],
-            "latest_development": "By 10:33 on December 13, Business Media Georgia reported that two people had died and five were injured following the collapse. [10]"
+            "latest_development": "Interpressnews reported at 10:09 that the condition of the injured minors is stable, with one having a damaged hand but retaining his limbs, and confirmed the 16-year-old boy needed partial amputation of his foot. [9]"
           },
-          "style_flags": {}
+          "style_flags": {
+            "latest_not_one_short_sentence": 1
+          }
         }
       },
       "b": {
         "ka": {
           "attempts": 1,
-          "claims": 0,
+          "citation_repair": null,
+          "claims": 15,
           "dropped": {
-            "no_citation": 2,
-            "unsupported_number": 1
+            "unsupported_number": 3,
+            "single_publisher": 2
           },
           "removed": [
             {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "ქედაში კომერციული ობიექტის სახურავის ჩამოშლის შედეგად ორი ადამიანი დაიღუპა და ხუთი დაშავდა."
-            },
-            {
-              "field": "overview",
-              "reason": "no_citation",
-              "text": "დაშავებულები სხვადასხვა სამედიცინო დაწესებულებებში გადაყვანილია, ხოლო გარდაცვლილთა ცხედრები ნანგრევებიდან ამოასვენეს."
-            },
-            {
-              "field": "overview",
+              "field": "coverage_differences",
               "reason": "unsupported_number",
-              "text": "გამოძიება სისხლის სამართლის კოდექსის 240-ე მუხლით დაიწყო. [1, 10]"
+              "text": "Business Media Georgia-მ და Interpressnews-მა დაშავებულთა რაოდენობა 4-დან 5-მდე გააზარდეს დროთა განმავლობაში [1, 3, 4, 10]."
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "single_publisher",
+              "text": "საწყის ეტაპზე დაშავებულები იყვნენ, ხოლო შემდეგ დაიღუპა ორი ადამიანი [1, 10]."
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "single_publisher",
+              "text": "გამოძიება სისხლის სამართლის კოდექსის 240-ე მუხლით დაიწყო [3]."
+            },
+            {
+              "field": "key_facts",
+              "reason": "unsupported_number",
+              "text": "დაღუპულების რაოდენობა: 2 [10]"
+            },
+            {
+              "field": "key_facts",
+              "reason": "unsupported_number",
+              "text": "დაშავებულების რაოდენობა: 5 [10]"
             }
           ],
-          "grounded": null,
+          "grounded": {
+            "title": "ქედაში მაღაზიის სახურავის ჩამონგრევა",
+            "overview": "ქედაში კომერციული ობიექტის სახურავის ჩამონგრევის შედეგად დაიღუპა ორი ადამიანი და დაშავდა ხუთი პირი [10]. სამედიცინო დაწესებულებებში გადაყვანილთა შორის 16 წლის მოზარდს ტერფის ნაწილობრივი ამპუტაცია დასჭირდა [9]. გამოძიება სისხლის სამართლის კოდექსის 240-ე მუხლით დაიწყო [3].",
+            "key_developments": [
+              "საწყისი ინფორმაციით დაშავებული იყო 4 პირი [1].",
+              "გარდაცვლილი 30 წლამდე ქალი იპოვეს ნანგრევებში [5].",
+              "გარდაცვლილი ახალგაზრდა მამაკაცის ცხედარი ამოასვენეს [8].",
+              "ბოლო ინფორმაციით დაიღუპა ორი ადამიანი და დაშავდა ხუთი [10]."
+            ],
+            "main_topics": [
+              "სახურავის ჩამონგრევა",
+              "დაღუპულები",
+              "დაშავებულები",
+              "გამოძიება"
+            ],
+            "key_facts": [
+              "მდგომარეობა: სტაბილურად მძიმე [3]",
+              "გამოძიების მუხლი: 240-ე [3]"
+            ],
+            "coverage_differences": [],
+            "conflicts": [],
+            "uncertain": [],
+            "latest_development": "გამოძიება გრძელდება და ვეძებენ კიდევ ერთ ადამიანს [7]."
+          },
           "style_flags": {}
         },
         "en": {
           "attempts": 1,
-          "claims": 20,
+          "citation_repair": null,
+          "claims": 18,
           "dropped": {
-            "single_publisher": 1,
-            "no_citation": 4
+            "single_publisher": 2,
+            "unsupported_number": 1
           },
           "removed": [
             {
               "field": "coverage_differences",
               "reason": "single_publisher",
-              "text": "Interpressnews identified the first victim as a woman under 30, while later reports specified a young man was also found. [5] [8]"
+              "text": "Business Media Georgia initially reported four injured people, while later updates confirmed four injured and two deceased [1, 10]. "
+            },
+            {
+              "field": "coverage_differences",
+              "reason": "single_publisher",
+              "text": "Interpressnews described the incident as a roof collapse, whereas Business Media Georgia specified a falling concrete beam [2, 7]. "
             },
             {
               "field": "key_facts",
-              "reason": "no_citation",
-              "text": "Location: Keda municipality, Georgia."
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "Date: December 12-13, 2026."
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "Casualties: 2 dead, 4 injured initially, 5 rescued total."
-            },
-            {
-              "field": "key_facts",
-              "reason": "no_citation",
-              "text": "Victims: 16-year-old boy, 12-year-old girl, 30-year-old woman, young man."
+              "reason": "unsupported_number",
+              "text": "Victims: 2 deceased, 4 injured [10]."
             }
           ],
           "grounded": {
-            "title": "Roof collapse in Keda, Georgia: deaths and injuries reported",
-            "overview": "A concrete beam fell from a commercial building in Keda, causing a collapse that injured several people and killed two others. [10, 8] The incident occurred in the Keda municipality, where rescue teams worked to recover victims from the rubble. [7] Medical staff treated those injured, with one minor suffering a traumatic amputation. [2] By the end of the day, five people had been rescued from the debris. [3] Two individuals were confirmed dead, including a woman and a young man. [5, 8] The investigation has begun under the relevant criminal code article. [3]",
+            "title": "Roof collapse in Keda, Georgia: casualties and rescue efforts",
+            "overview": "A concrete beam collapsed on a supermarket in Keda, Georgia, causing structural damage and injuries [1, 3, 4]. Rescue teams extracted five people from the rubble, including two minors, while one person was later found deceased [2, 3, 5, 6, 8]. Medical teams treated four injured individuals, with one teenager requiring amputation [2, 9].",
             "key_developments": [
-              "A concrete beam fell from a commercial building in Keda, causing a collapse. [7]",
-              "Four people were injured and hospitalized in various clinics. [4]",
-              "A 12-year-old girl was rescued from the rubble with a critically heavy condition. [3]",
-              "A 16-year-old boy required partial amputation of his foot. [9]",
-              "A 30-year-old woman's body was found in the debris. [5, 6, 8]"
+              "Four people were injured and transferred to medical facilities following the initial collapse [1, 4].",
+              "A 12-year-old girl was extracted from the rubble with a seriously injured condition [3, 4].",
+              "The remains of a deceased woman under 30 were found in the debris [5, 6].",
+              "A young man's body was recovered from the rubble later in the day [8].",
+              "An additional person was reported missing, prompting a search for a fifth victim [7]."
             ],
             "main_topics": [
               "roof collapse",
-              "Keda",
+              "supermarket",
               "injuries",
-              "deaths"
+              "deceased"
             ],
-            "key_facts": [],
+            "key_facts": [
+              "Location: Keda municipality, Georgia [1, 3].",
+              "Date: December 12-13, 2026 [1, 10].",
+              "Minor victim: 16-year-old boy with amputation [2, 9]."
+            ],
             "coverage_differences": [
               {
-                "aspect": "Initial injury count",
-                "detail": "Business Media Georgia first reported four injured people, while later updates confirmed five were rescued. [4] [3]"
-              },
-              {
-                "aspect": "Investigation status",
-                "detail": "Interpressnews stated the investigation started under Article 240 of the Criminal Code, whereas Business Media Georgia focused on rescue efforts. [3] [4]"
+                "aspect": "Search status",
+                "detail": "Interpressnews stated a search for another person was ongoing, while Business Media Georgia did not mention an active search in its final report [7, 10]."
               }
             ],
             "conflicts": [],
             "uncertain": [
-              "The exact time of the collapse is not specified in the reports. [7]"
+              "The exact time of the collapse was not specified in the reports [1, 3].",
+              "The identity of the deceased woman was not provided in the sources [5, 6]."
             ],
-            "latest_development": "Interpressnews confirmed the recovery of a young man's body from the rubble in Keda. [8]"
+            "latest_development": "Business Media Georgia reported two deaths and four injuries in its final update [10]."
           },
           "style_flags": {}
         }
