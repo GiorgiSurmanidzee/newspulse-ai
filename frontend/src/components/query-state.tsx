@@ -45,7 +45,7 @@ export function LoadingBlock({ label, rows = 3 }: { label: string; rows?: number
 export function ColdStartNote() {
   return (
     <p className="text-sm text-muted-foreground">
-      {t('The API runs on a free plan and sleeps when idle. The first request can take up to a minute while it wakes up.')}
+      {t('The service is waking up after a quiet period. The first load can take up to a minute.')}
     </p>
   )
 }

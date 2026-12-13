@@ -47,7 +47,7 @@ export function ChartCard({
     <Card className="min-w-0">
       <CardHeader className="flex flex-row items-start justify-between gap-2">
         <div className="min-w-0">
-          <CardTitle className="text-base">{title}</CardTitle>
+          <CardTitle className="text-subsection">{title}</CardTitle>
           {description && <CardDescription>{description}</CardDescription>}
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -70,7 +70,7 @@ export function ChartCard({
           </Tooltip>
         </div>
       </CardHeader>
-      <CardContent id={id}>
+      <CardContent id={id} className="flex flex-1 flex-col">
         {showTable ? <DataTable caption={title} {...table} /> : children}
       </CardContent>
     </Card>
@@ -122,28 +122,23 @@ const dayLabel = (_: unknown, payload: readonly { payload?: { day?: string } }[]
 /** One series over time (magnitude): a single-hue area. */
 export function VolumeChart({ data, name, height = 220 }: { data: DailyCount[]; name?: string; height?: number }) {
   const seriesName = name ?? t('Articles')
-  const gradientId = useId().replace(/:/g, '')
   const config = { count: { label: seriesName, color: 'var(--chart-1)' } } satisfies ChartConfig
   return (
     <div role="img" aria-label={t('{name} per day, {days} days', { name: seriesName, days: data.length })}>
       <ChartContainer config={config} className="aspect-auto w-full" style={{ height }}>
         <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-          <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="var(--color-count)" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="var(--color-count)" stopOpacity={0.03} />
-            </linearGradient>
-          </defs>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="day" tickFormatter={formatDay} tickLine={false} axisLine={false} tickMargin={8} minTickGap={28} />
           <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} />
           <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" labelFormatter={dayLabel} />} />
           <Area
-            type="monotone"
+            type="linear"
             dataKey="count"
             stroke="var(--color-count)"
             strokeWidth={2}
-            fill={`url(#${gradientId})`}
+            fill="var(--color-count)"
+            fillOpacity={0.08}
+            isAnimationActive={false}
             activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--card)' }}
           />
         </AreaChart>
@@ -178,9 +173,9 @@ export function MultiLineChart({
             <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} />
             <ChartTooltip content={<ChartTooltipContent indicator="line" labelFormatter={dayLabel} />} />
             {keys.map((_, i) => (
-              <Line
+              <Line isAnimationActive={false}
                 key={i}
-                type="monotone"
+                type="linear"
                 dataKey={`s${i}`}
                 stroke={`var(--color-s${i})`}
                 strokeWidth={2}
@@ -286,7 +281,7 @@ export function HBarChart({
         <YAxis dataKey="label" type="category" tickLine={false} axisLine={false} width={150} tickMargin={6} />
         <XAxis type="number" dataKey="count" hide allowDecimals={false} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-        <Bar
+        <Bar isAnimationActive={false}
           dataKey="count"
           fill="var(--color-count)"
           radius={4}
@@ -326,8 +321,8 @@ export function StackedRunsChart({
               />
             }
           />
-          <Bar dataKey="inserted" stackId="a" fill="var(--color-inserted)" stroke="var(--card)" strokeWidth={1} radius={[0, 0, 4, 4]} maxBarSize={28} />
-          <Bar dataKey="duplicates" stackId="a" fill="var(--color-duplicates)" stroke="var(--card)" strokeWidth={1} radius={[4, 4, 0, 0]} maxBarSize={28} />
+          <Bar isAnimationActive={false} dataKey="inserted" stackId="a" fill="var(--color-inserted)" stroke="var(--card)" strokeWidth={1} radius={[0, 0, 4, 4]} maxBarSize={28} />
+          <Bar isAnimationActive={false} dataKey="duplicates" stackId="a" fill="var(--color-duplicates)" stroke="var(--card)" strokeWidth={1} radius={[4, 4, 0, 0]} maxBarSize={28} />
         </BarChart>
       </ChartContainer>
       <Legend items={[

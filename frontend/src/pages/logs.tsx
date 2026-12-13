@@ -1,9 +1,10 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpDown, CheckCircle2, CircleDashed, Loader2, MinusCircle, TriangleAlert, XCircle } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpDown, CircleAlert, CircleCheck } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { createColumnHelper, rowSortingFeature, tableFeatures, useTable, type SortingState } from '@tanstack/react-table'
 
 import { ChartCard, StackedRunsChart } from '@/components/charts'
+import { StatusBadge } from '@/components/badges'
 import { FilterSelect } from '@/components/filter-select'
 import { PageHeader } from '@/components/layout'
 import { Pagination } from '@/components/pagination'
@@ -17,22 +18,8 @@ import { formatDateTime, formatDuration, formatTime, formatNumber, formatRelativ
 import { t } from '@/lib/i18n'
 import type { Run, RunDetail } from '@/lib/types'
 
-const RUN_STATUS = {
-  running: { label: 'Running', icon: Loader2, cls: 'text-primary border-primary/30 bg-accent' },
-  success: { label: 'Success', icon: CheckCircle2, cls: 'text-success-ink border-success/30 bg-success/10' },
-  partial: { label: 'Partial', icon: TriangleAlert, cls: 'text-warning-ink border-amber-300 bg-amber-50' },
-  failed: { label: 'Failed', icon: XCircle, cls: 'text-destructive border-destructive/30 bg-destructive/10' },
-  skipped: { label: 'Skipped', icon: MinusCircle, cls: 'text-muted-foreground' },
-} as const
-
-export function RunStatusBadge({ status }: { status: string }) {
-  const s = RUN_STATUS[status as keyof typeof RUN_STATUS] ?? { label: status, icon: CircleDashed, cls: '' }
-  return (
-    <Badge variant="outline" className={`gap-1 ${s.cls}`}>
-      <s.icon aria-hidden="true" /> {t(s.label)}
-    </Badge>
-  )
-}
+/** Kept as a named export for other pages; the vocabulary lives in StatusBadge. */
+export const RunStatusBadge = StatusBadge
 
 export const JOB_LABEL: Record<string, string> = {
   pipeline: 'Collect + analyse',
@@ -40,7 +27,7 @@ export const JOB_LABEL: Record<string, string> = {
   process: 'Analyse backlog',
   report: 'Daily report',
 }
-const AI_MODE: Record<string, string> = { llm: 'Local LLM', 'embeddings-only': 'Embeddings only', 'no-llm': 'No LLM', 'not-run': 'Not run', skipped: 'Skipped' }
+const AI_MODE: Record<string, string> = { llm: 'Full AI analysis', 'embeddings-only': 'Topics only, no AI summaries', 'no-llm': 'No AI summaries', 'not-run': 'Not run', skipped: 'Skipped' }
 const TRIGGER_LABEL: Record<string, string> = { schedule: 'Scheduled', manual: 'Manual', local: 'Local', admin: 'Admin' }
 
 export function LogsPage() {
@@ -174,12 +161,12 @@ function RunList() {
       <PageHeader
         title={t('Automation Logs')}
         description={t(
-          'Every scheduled job run: collection and AI analysis every two hours, and the daily report. Jobs run on GitHub Actions; this page reads their records from the database.',
+          'When news was last collected and analysed, how many new articles each update found, and any problems.',
         )}
         actions={
           <FilterSelect
             id="job"
-            label={t('Job type')}
+            label={t('Update type')}
             value={job}
             onChange={(v) => update({ job: v })}
             options={Object.entries(JOB_LABEL).map(([value, label]) => ({ value, label: t(label) }))}
@@ -192,7 +179,7 @@ function RunList() {
         label={t('runs')}
         loading={<LoadingBlock label={t('runs')} rows={6} />}
         isEmpty={(d) => d.items.length === 0}
-        empty={<EmptyBlock title={t('No runs recorded')}>{job ? t('No runs of this job type yet.') : t('The first scheduled job has not run yet.')}</EmptyBlock>}
+        empty={<EmptyBlock title={t('No runs recorded')}>{job ? t('No updates of this type yet.') : t('No updates have run yet.')}</EmptyBlock>}
       >
         {(d) => (
           <RunsTable
@@ -247,9 +234,9 @@ function RunsTable({
   })
 
   return (
-    <div className="overflow-hidden rounded-lg border bg-card" aria-busy={busy}>
+    <div className="overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(16_24_40/0.04)]" aria-busy={busy}>
       <Table>
-        <TableHeader className="bg-muted/50">
+        <TableHeader>
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id}>
               {group.headers.map((header) => {
@@ -267,7 +254,7 @@ function RunsTable({
                       <Button
                         variant="ghost"
                         size="sm"
-                        className={`-mx-2 h-8 gap-1 px-2 font-medium ${numeric ? 'ml-auto flex' : ''} ${sorted ? 'text-foreground' : 'text-muted-foreground'}`}
+                        className={`-mx-2 h-8 gap-1 px-2 font-medium ${numeric ? 'ml-auto flex' : ''} ${sorted ? 'text-foreground' : 'text-text-secondary'}`}
                         onClick={() => header.column.toggleSorting(sorted === 'desc' ? false : true)}
                       >
                         <table.FlexRender header={header} />
@@ -319,6 +306,8 @@ function RunPage({ id }: { id: number }) {
 type SourceDetail = { status?: string; discovered?: number; inserted?: number; duplicates?: number; errors?: number }
 
 function RunDetailView({ r }: { r: RunDetail }) {
+  const sources = useQuery({ queryKey: ['sources'], queryFn: ({ signal }) => api.sources(signal) })
+  const sourceName = (slug: string) => sources.data?.find((s) => s.slug === slug)?.name ?? slug
   const sourceRows = Object.entries(r.details).filter(
     (e): e is [string, SourceDetail] => typeof e[1] === 'object' && e[1] !== null && 'discovered' in (e[1] as object),
   )
@@ -346,7 +335,7 @@ function RunDetailView({ r }: { r: RunDetail }) {
       {sourceRows.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">{t('Per source')}</CardTitle>
+            <CardTitle className="text-subsection">{t('Per source')}</CardTitle>
           </CardHeader>
           <CardContent className="overflow-x-auto">
             <Table>
@@ -363,7 +352,7 @@ function RunDetailView({ r }: { r: RunDetail }) {
               <TableBody>
                 {sourceRows.map(([slug, d]) => (
                   <TableRow key={slug}>
-                    <TableCell className="font-medium">{slug}</TableCell>
+                    <TableCell className="font-medium">{sourceName(slug)}</TableCell>
                     <TableCell>
                       <RunStatusBadge status={d.status === 'ok' ? 'success' : (d.status ?? 'skipped')} />
                     </TableCell>
@@ -378,34 +367,39 @@ function RunDetailView({ r }: { r: RunDetail }) {
           </CardContent>
         </Card>
       )}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t('Errors ({n})', { n: r.errors.length })}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {r.errors.length ? (
+      {r.errors.length === 0 ? (
+        <p className="flex items-center gap-2 text-sm text-text-secondary">
+          <CircleCheck className="size-4 text-success" aria-hidden="true" /> {t('No errors in this run.')}
+        </p>
+      ) : (
+        <Card className="border-destructive/30">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-subsection">
+              <CircleAlert className="size-4 text-destructive" aria-hidden="true" />
+              {t('Errors ({n})', { n: r.errors.length })}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
             <ul className="divide-y">
               {r.errors.map((e, i) => (
                 <li key={i} className="py-3 text-sm">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">{t(e.stage)}</Badge>
-                    {e.source_slug && <Badge variant="secondary">{e.source_slug}</Badge>}
-                    <span className="font-mono text-xs">{e.error_type}</span>
+                    {e.source_slug && <Badge variant="secondary">{sourceName(e.source_slug)}</Badge>}
+                    <span className="font-mono text-xs text-text-secondary">{e.error_type}</span>
                   </div>
                   <p className="mt-1 [overflow-wrap:anywhere]">{e.message}</p>
                   {e.url && (
-                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline [overflow-wrap:anywhere]">
+                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs text-link hover:underline [overflow-wrap:anywhere]">
                       {e.url}
                     </a>
                   )}
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t('No errors in this run.')}</p>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }

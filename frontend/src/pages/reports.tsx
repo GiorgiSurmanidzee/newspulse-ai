@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { Bot, CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Info } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, Info } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 
-import { CategoryBadge, MethodBadge, RuleBadge } from '@/components/badges'
+import { CategoryBadge, MethodBadge, RuleBadge, SummaryLabel } from '@/components/badges'
 import { BarList, SentimentBar } from '@/components/charts'
 import { PageHeader } from '@/components/layout'
 import { EmptyBlock, LoadingBlock, QueryState } from '@/components/query-state'
@@ -24,7 +24,7 @@ export function ReportsPage() {
       <PageHeader
         title={t('AI Reports')}
         description={t(
-          'A brief for each Tbilisi day. Stories and numbers are picked by fixed rules; the overview is written by a local open LLM and cites those stories.',
+          'A daily brief of the most important stories, with an AI summary that links every claim to its story.',
         )}
       />
       <QueryState
@@ -102,117 +102,143 @@ function ReportBody({ r, picker }: { r: Report; picker: React.ReactNode }) {
   const overview = georgian?.overview ?? r.summary
   const bullets = georgian?.developments ?? p.ai_developments ?? []
   const overviewLang = georgian ? 'ka' : 'en'
+  const facts = [
+    { label: t('Articles'), value: r.article_count },
+    { label: t('Key stories'), value: devs.length },
+    { label: t('Sources'), value: (p.sources ?? []).length },
+    { label: t('Categories'), value: (p.categories ?? []).length },
+  ]
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <h2 className="text-xl font-semibold">{t('Daily brief, {day}', { day: formatDate(`${r.report_date}T12:00:00Z`) })}</h2>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {t('{n} articles', { n: formatNumber(r.article_count) })}, {t('Generated {time}', { time: formatDateTime(r.generated_at) })}
-          </p>
+    <div className="space-y-8">
+      <header className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="text-section">{t('Daily brief, {day}', { day: formatDate(`${r.report_date}T12:00:00Z`) })}</h2>
+            <p className="mt-1 text-meta">{t('Generated {time}', { time: formatDateTime(r.generated_at) })}</p>
+          </div>
+          {picker}
         </div>
-        {picker}
-      </div>
+        <dl className="grid grid-cols-2 divide-border rounded-xl border bg-card sm:grid-cols-4 sm:divide-x">
+          {facts.map((f) => (
+            <div key={f.label} className="px-5 py-3.5">
+              <dt className="text-xs font-medium text-text-secondary">{f.label}</dt>
+              <dd className="mt-0.5 text-xl font-semibold text-foreground tabular-nums">{formatNumber(f.value)}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="min-w-0 space-y-6 lg:col-span-2">
-          <Card className={overview ? 'border-primary/30' : ''}>
-            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Bot className="size-4 text-primary" aria-hidden="true" /> {t('Overview')}
-              </CardTitle>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0 space-y-8">
+          <section aria-labelledby="exec-heading" className={overview ? 'rounded-xl border border-ai/15 bg-ai-bg/50 p-6' : 'rounded-xl border bg-card p-6'}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="exec-heading" className="text-subsection">
+                {t('Executive summary')}
+              </h3>
               {overview && <MethodBadge method="llm" modelVersion={r.model_version} />}
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {overview ? (
-                <>
-                  {getLang() === 'ka' && !georgian && (
-                    <p className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-                      {t('No Georgian overview was produced for this day, so the English one is shown.')}
-                    </p>
-                  )}
-                  <p lang={overviewLang} className="max-w-[72ch] text-[15px]">
-                    <CitedText text={overview} valid={storyNumbers} />
+            </div>
+            {overview ? (
+              <>
+                {getLang() === 'ka' && !georgian && (
+                  <p className="mt-3 rounded-md bg-card px-3 py-2 text-xs text-text-secondary">
+                    {t('No Georgian overview was produced for this day, so the English one is shown.')}
                   </p>
-                  {bullets.length > 0 && (
-                    <div className="rounded-lg bg-muted/50 p-4">
-                      <h3 className="mb-2 text-sm font-semibold">{t('Key points')}</h3>
-                      <ul className="max-w-[72ch] list-disc space-y-1.5 pl-5 text-sm marker:text-muted-foreground" lang={overviewLang}>
-                        {bullets.map((line, i) => (
-                          <li key={i}>
+                )}
+                <p lang={overviewLang} className="mt-3 max-w-[72ch] text-reading text-body">
+                  <CitedText text={overview} valid={storyNumbers} />
+                </p>
+                {bullets.length > 0 && (
+                  <div className="mt-6 border-t border-ai/15 pt-5">
+                    <h4 className="text-sm font-semibold text-foreground">{t('Key takeaways')}</h4>
+                    <ul className="mt-3 max-w-[72ch] space-y-2.5" lang={overviewLang}>
+                      {bullets.map((line, i) => (
+                        <li key={i} className="flex gap-3 text-[0.9375rem] leading-relaxed text-body">
+                          <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-ai/60" aria-hidden="true" />
+                          <span>
                             <CitedText text={line} valid={storyNumbers} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  <p className="flex gap-1.5 text-xs text-muted-foreground">
-                    <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                    {t(
-                      'Written by {model} using only the stories below; each [n] refers to a story. It was kept only because all its citations matched real stories. AI text can still contain errors.',
-                      { model: modelName(r.model_version) },
-                    )}
-                  </p>
-                </>
-              ) : (
-                <p className="text-sm text-muted-foreground">
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <p className="mt-6 flex gap-1.5 text-meta">
+                  <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                   {t(
-                    'No AI overview for this day: the model was unavailable or its answer did not cite the stories correctly, so it was not published. The rule-based sections below are complete.',
+                    'Written by AI ({model}) only from the stories below; each [n] links to its story. AI text can contain errors.',
+                    { model: modelName(r.model_version) },
                   )}
                 </p>
-              )}
-            </CardContent>
-          </Card>
+              </>
+            ) : (
+              <p className="mt-3 text-sm text-text-secondary">
+                {t(
+                  'There is no AI summary for this day. The key stories and statistics are complete.',
+                )}
+              </p>
+            )}
+          </section>
 
-          <Card>
-            <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
+          <section aria-labelledby="stories-heading">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b pb-3">
               <div>
-                <CardTitle className="text-base">{t('Key stories')}</CardTitle>
-                <CardDescription>{t('Ranked by monitored-keyword relevance, at most two per category')}</CardDescription>
+                <h3 id="stories-heading" className="text-subsection">
+                  {t('Key stories')}
+                </h3>
+                <p className="mt-0.5 text-meta">{t('Ranked by monitored-keyword relevance, at most two per category')}</p>
               </div>
               <RuleBadge>{t('Rule-selected')}</RuleBadge>
-            </CardHeader>
-            <CardContent>
-              {devs.length ? (
-                <ol className="divide-y">
-                  {devs.map((d) => (
-                    <li key={d.index} id={`story-${d.index}`} className="flex scroll-mt-20 gap-3 py-3.5 first:pt-0 last:pb-0 target:bg-accent/60">
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold tabular-nums" aria-hidden="true">
-                        {d.index}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <Link to={`/articles/${d.article_id}`} className="font-medium leading-snug hover:text-primary [overflow-wrap:anywhere]">
-                          <span className="sr-only">{t('Story {n}:', { n: d.index })} </span>
-                          {d.title}
-                        </Link>
-                        {d.summary && (
-                          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">{d.summary}</p>
-                        )}
-                        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground">
-                          <span className="font-medium text-foreground/75">{d.source}</span>
-                          {d.category && <CategoryBadge category={d.category} />}
-                          {d.summary_method && <MethodBadge method={d.summary_method} />}
-                          <a href={d.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 font-medium hover:text-primary hover:underline">
-                            {t('Original')} <ExternalLink className="size-3" aria-hidden="true" />
-                            <span className="sr-only">{t('(opens in a new tab)')}</span>
-                          </a>
+            </div>
+            {devs.length ? (
+              <ol className="divide-y">
+                {devs.map((d) => (
+                  <li key={d.index} id={`story-${d.index}`} className="flex scroll-mt-20 gap-4 py-4 target:bg-accent/60">
+                    <span
+                      className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md border bg-card text-xs font-semibold text-text-secondary tabular-nums"
+                      aria-hidden="true"
+                    >
+                      {d.index}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-meta">
+                        <span className="font-medium text-text-secondary">{d.source}</span>
+                      </p>
+                      <Link to={`/articles/${d.article_id}`} className="mt-0.5 block text-headline hover:text-primary [overflow-wrap:anywhere]">
+                        <span className="sr-only">{t('Story {n}:', { n: d.index })} </span>
+                        {d.title}
+                      </Link>
+                      {d.summary && (
+                        <div className="mt-1.5">
+                          {d.summary_method && <SummaryLabel method={d.summary_method} modelVersion={r.model_version} />}
+                          <p className="mt-0.5 line-clamp-2 text-sm leading-relaxed text-body [overflow-wrap:anywhere]">{d.summary}</p>
                         </div>
+                      )}
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                        {d.category && <CategoryBadge category={d.category} />}
+                        <a href={d.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-link hover:underline">
+                          {t('Original')} <ExternalLink className="size-3" aria-hidden="true" />
+                          <span className="sr-only">
+                            {d.source} {t('(opens in a new tab)')}
+                          </span>
+                        </a>
                       </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="text-sm text-muted-foreground">{t('No stories.')}</p>
-              )}
-            </CardContent>
-          </Card>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="py-4 text-sm text-text-secondary">{t('No stories.')}</p>
+            )}
+          </section>
         </div>
 
-        <aside className="min-w-0" aria-label={t('At a glance')}>
+        <aside className="min-w-0" aria-labelledby="stats-heading">
           <Card className="lg:sticky lg:top-20">
             <CardHeader>
-              <CardTitle className="text-base">{t('At a glance')}</CardTitle>
-              <CardDescription>{t('{n} articles', { n: formatNumber(r.article_count) })}</CardDescription>
+              <CardTitle id="stats-heading" className="text-subsection">
+                {t('Coverage statistics')}
+              </CardTitle>
+              <CardDescription>{t('Counted from this day’s articles. Tone and category cover only articles whose AI analysis finished.')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <GlanceSection title={t('Sentiment')}>
@@ -231,8 +257,8 @@ function ReportBody({ r, picker }: { r: Report; picker: React.ReactNode }) {
                 <GlanceSection title={t('Recurring AI keywords')}>
                   <div className="flex flex-wrap gap-1.5">
                     {p.ai_keywords.map((k) => (
-                      <Badge key={k.name} variant="outline" className="gap-1">
-                        {k.name} <span className="text-muted-foreground tabular-nums">{k.count}</span>
+                      <Badge key={k.name} variant="ai" className="gap-1">
+                        {k.name} <span className="tabular-nums opacity-75">{k.count}</span>
                       </Badge>
                     ))}
                   </div>
@@ -291,13 +317,17 @@ export function CitedText({ text, valid, hrefFor }: { text: string; valid: Set<n
         if (!m) return <span key={i}>{part}</span>
         const nums = m[1].split(',').map((n) => Number(n.trim()))
         return (
-          <sup key={i} className="mx-0.5 whitespace-nowrap">
+          <sup key={i} className="mx-0.5 whitespace-nowrap text-[0.7em]">
             [
             {nums.map((n, j) => (
               <span key={n}>
                 {j > 0 && ','}
                 {valid.has(n) ? (
-                  <a href={hrefFor ? hrefFor(n) : `#story-${n}`} className="font-medium text-primary hover:underline" aria-label={t('source {n}', { n })}>
+                  <a
+                    href={hrefFor ? hrefFor(n) : `#story-${n}`}
+                    className="rounded-sm px-0.5 font-semibold text-link underline decoration-link/30 underline-offset-2 hover:bg-accent hover:decoration-link"
+                    aria-label={t('source {n}', { n })}
+                  >
                     {n}
                   </a>
                 ) : (

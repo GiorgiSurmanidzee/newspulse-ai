@@ -3,7 +3,7 @@ import { AlertCircle, Bot, CalendarRange, ChevronDown, ExternalLink, Info, ListO
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 
-import { MethodBadge } from '@/components/badges'
+import { SummaryLabel } from '@/components/badges'
 import { PageHeader } from '@/components/layout'
 import { ColdStartNote, ErrorBlock, QueryState } from '@/components/query-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -152,17 +152,15 @@ function SearchResult({ r }: { r: AISearchResponse }) {
     <section aria-label={t('Search result')} className="space-y-4">
       <Interpretation r={r} />
       {r.mode === 'generative' && r.answer && (
-        <Card className="border-primary/40 bg-accent/40">
+        <Card className="border-ai/15 bg-ai-bg/50">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="size-4 text-primary" aria-hidden="true" /> {t('AI-generated answer')}
+            <CardTitle className="flex items-center gap-2 text-subsection">
+              <Sparkles className="size-4 text-ai" aria-hidden="true" /> {t('AI-generated answer')}
             </CardTitle>
-            <Badge variant="outline" className="border-primary/30 bg-card">
-              {modelName(r.model)}
-            </Badge>
+            <Badge variant="ai">{modelName(r.model)}</Badge>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="whitespace-pre-line">
+            <p className="max-w-[72ch] text-reading whitespace-pre-line text-body">
               <CitedText text={r.answer} valid={new Set(r.citations.map((c) => c.index))} hrefFor={(n) => `#cite-${n}`} />
             </p>
             <p className="flex gap-1.5 text-xs text-muted-foreground">
@@ -173,16 +171,16 @@ function SearchResult({ r }: { r: AISearchResponse }) {
         </Card>
       )}
       {r.mode === 'extractive' && (
-        <Alert>
+        <Alert className="border-info/25 bg-info-bg text-info [&_[data-slot=alert-description]]:text-body">
           <ListOrdered aria-hidden="true" />
           <AlertTitle>{t('Search results, no generated answer')}</AlertTitle>
           <AlertDescription>
-            {t('These are the most relevant collected articles, ranked by full-text relevance, with their stored AI summaries.')}
+            {t('The articles that best match your question, with their summaries.')}
           </AlertDescription>
         </Alert>
       )}
       {r.mode === 'insufficient' && (
-        <Alert>
+        <Alert className="border-warning/25 bg-warning-bg text-warning [&_[data-slot=alert-description]]:text-body">
           <AlertCircle aria-hidden="true" />
           <AlertTitle>{t('Not enough information')}</AlertTitle>
           <AlertDescription>
@@ -194,12 +192,14 @@ function SearchResult({ r }: { r: AISearchResponse }) {
       )}
       {r.citations.length > 0 && (
         <div>
-          <h2 className="mb-3 text-sm font-semibold">{r.mode === 'generative' ? t('Sources cited') : t('Most relevant articles')}</h2>
-          <ol className="space-y-3">
-            {r.citations.map((c) => (
-              <CitationItem key={c.index} c={c} />
-            ))}
-          </ol>
+          <h2 className="mb-2 text-subsection">{r.mode === 'generative' ? t('Sources cited') : t('Most relevant articles')}</h2>
+          <Card className="py-1">
+            <ol className="divide-y px-5">
+              {r.citations.map((c) => (
+                <CitationItem key={c.index} c={c} />
+              ))}
+            </ol>
+          </Card>
         </div>
       )}
     </section>
@@ -224,23 +224,29 @@ function Interpretation({ r }: { r: AISearchResponse }) {
 
 function CitationItem({ c }: { c: Citation }) {
   return (
-    <li id={`cite-${c.index}`} className="flex scroll-mt-20 gap-3 rounded-lg border bg-card p-3">
-      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">{c.index}</span>
-      <div className="min-w-0">
-        <Link to={`/articles/${c.article_id}`} className="font-medium hover:text-primary hover:underline [overflow-wrap:anywhere]">
+    <li id={`cite-${c.index}`} className="flex scroll-mt-20 gap-4 py-4">
+      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold text-text-secondary tabular-nums">
+        {c.index}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-meta">
+          <span className="font-medium text-text-secondary">{c.source}</span>, {formatRelative(c.published_at)}
+        </p>
+        <Link to={`/articles/${c.article_id}`} className="mt-0.5 block text-headline hover:text-primary [overflow-wrap:anywhere]">
           {c.title}
         </Link>
-        {c.summary && <p className="mt-1 text-sm text-foreground/80 [overflow-wrap:anywhere]">{c.summary}</p>}
-        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span>
-            {c.source} · {formatRelative(c.published_at)}
+        {c.summary && (
+          <div className="mt-1.5">
+            {c.summary_method && <SummaryLabel method={c.summary_method} />}
+            <p className="mt-0.5 line-clamp-3 text-sm leading-relaxed text-body [overflow-wrap:anywhere]">{c.summary}</p>
+          </div>
+        )}
+        <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-link hover:underline">
+          {t('Original')} <ExternalLink className="size-3" aria-hidden="true" />
+          <span className="sr-only">
+            {c.source} {t('(opens in a new tab)')}
           </span>
-          {c.summary && c.summary_method && <MethodBadge method={c.summary_method} />}
-          <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
-            {t('Original')} <ExternalLink className="size-3" aria-hidden="true" />
-            <span className="sr-only">{t('(opens in a new tab)')}</span>
-          </a>
-        </div>
+        </a>
       </div>
     </li>
   )
@@ -250,17 +256,17 @@ function Briefings() {
   const query = useQuery({ queryKey: ['briefings'], queryFn: ({ signal }) => api.briefings(signal) })
   return (
     <section aria-labelledby="briefings-heading">
-      <h2 id="briefings-heading" className="text-lg font-semibold">
+      <h2 id="briefings-heading" className="text-section">
         {t('Prepared briefings')}
       </h2>
       <p className="mt-1 mb-4 max-w-[68ch] text-sm text-muted-foreground">
-        {t('Written once a day by an open LLM from the articles they cite. Not live answers.')}
+        {t('Answers to common questions, written once a day by AI from the articles they cite.')}
       </p>
       <QueryState
         query={query}
         label={t('briefings')}
         isEmpty={(d) => d.length === 0}
-        empty={<p className="text-sm text-muted-foreground">{t('No briefings have been generated yet. They are created by the daily report job.')}</p>}
+        empty={<p className="text-sm text-muted-foreground">{t('No briefings yet. New ones appear once a day.')}</p>}
       >
         {(list) => {
           const answered = (b: Briefing) => b.mode === 'generative' && !!b.answer
@@ -295,15 +301,15 @@ function BriefingRow({ b, answered, defaultOpen }: { b: Briefing; answered: bool
           onClick={() => setOpen((v) => !v)}
           className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none"
         >
-          <span className={`min-w-0 flex-1 text-sm font-medium ${answered ? '' : 'text-muted-foreground'}`} lang={lang}>
+          <span className={`min-w-0 flex-1 text-[0.96875rem] font-semibold ${answered ? 'text-foreground' : 'font-medium text-text-secondary'}`} lang={lang}>
             {b.question}
           </span>
           {answered ? (
-            <Badge variant="outline" className="shrink-0 gap-1 border-primary/30 text-primary">
-              {t('{n} sources', { n: b.citations.length })}
+            <Badge variant="ai" className="shrink-0">
+              {t('Answered')}
             </Badge>
           ) : (
-            <Badge variant="outline" className="shrink-0 text-muted-foreground">
+            <Badge variant="neutral" className="shrink-0">
               {t('Not covered')}
             </Badge>
           )}
@@ -311,33 +317,39 @@ function BriefingRow({ b, answered, defaultOpen }: { b: Briefing; answered: bool
         </button>
       </h3>
       {open && (
-        <div id={panelId} className="space-y-4 px-5 pb-5 text-sm">
+        <div id={panelId} className="px-5 pb-5">
+          <p className="flex items-center gap-1.5 text-meta">
+            <Bot className="size-3.5 shrink-0 text-ai" aria-hidden="true" />
+            {t('Prepared briefing, generated {time} by {model}', { time: formatDateTime(b.generated_at), model: modelName(b.model_version) })}
+          </p>
           {answered ? (
-            <p className="max-w-[72ch] leading-relaxed whitespace-pre-line" lang={lang}>
+            <p className="mt-3 max-w-[72ch] border-l-2 border-ai/35 pl-4 text-reading whitespace-pre-line text-body" lang={lang}>
               <CitedText text={b.answer ?? ''} valid={valid} hrefFor={(n) => `#brief-${b.question_key}-${n}`} />
             </p>
           ) : (
-            <p className="text-muted-foreground">{t('The collected articles from this period did not cover this question.')}</p>
+            <p className="mt-3 text-sm text-text-secondary">{t('The collected articles from this period did not cover this question.')}</p>
           )}
           {b.citations.length > 0 && (
-            <ol className="space-y-1.5 rounded-lg bg-muted/50 p-3">
-              {b.citations.map((c) => (
-                <li key={c.index} id={`brief-${b.question_key}-${c.index}`} className="flex gap-2 scroll-mt-24">
-                  <span className="shrink-0 text-muted-foreground tabular-nums">[{c.index}]</span>
-                  <span className="min-w-0">
-                    <Link to={`/articles/${c.article_id}`} className="hover:text-primary hover:underline [overflow-wrap:anywhere]">
-                      {c.title}
-                    </Link>
-                    <span className="text-muted-foreground"> ({c.source})</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <details className="group mt-4" open={answered && b.citations.length <= 3}>
+              <summary className="inline-flex list-none items-center gap-1 text-sm font-medium text-link [&::-webkit-details-marker]:hidden">
+                <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                {t('Sources ({n})', { n: b.citations.length })}
+              </summary>
+              <ol className="mt-2 space-y-1.5 rounded-lg bg-muted/60 p-3 text-sm">
+                {b.citations.map((c) => (
+                  <li key={c.index} id={`brief-${b.question_key}-${c.index}`} className="flex scroll-mt-24 gap-2">
+                    <span className="shrink-0 font-medium text-text-secondary tabular-nums">[{c.index}]</span>
+                    <span className="min-w-0">
+                      <Link to={`/articles/${c.article_id}`} className="text-body hover:text-primary hover:underline [overflow-wrap:anywhere]">
+                        {c.title}
+                      </Link>
+                      <span className="text-muted-foreground"> ({c.source})</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </details>
           )}
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Bot className="size-3.5 shrink-0" aria-hidden="true" />
-            {t('Prepared briefing, generated {time} by {model}', { time: formatDateTime(b.generated_at), model: modelName(b.model_version) })}
-          </p>
         </div>
       )}
     </li>

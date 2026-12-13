@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { CheckCircle2, ChevronDown, CircleDashed, CircleSlash, ExternalLink, TriangleAlert, XCircle } from 'lucide-react'
+import { ChevronDown, ExternalLink } from 'lucide-react'
 
 import { ChartCard, HBarChart } from '@/components/charts'
+import { StatusBadge } from '@/components/badges'
 import { PageHeader } from '@/components/layout'
 import { LoadingBlock, QueryState } from '@/components/query-state'
 import { Badge } from '@/components/ui/badge'
@@ -9,15 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { api } from '@/lib/api'
 import { formatNumber, formatRelative, languageLabel } from '@/lib/format'
 import { t, tData } from '@/lib/i18n'
-import type { Source, SourceStatus } from '@/lib/types'
+import type { Source } from '@/lib/types'
 
-const STATUS: Record<SourceStatus, { label: string; icon: typeof CheckCircle2; cls: string }> = {
-  operational: { label: 'Operational', icon: CheckCircle2, cls: 'text-success-ink border-success/30 bg-success/10' },
-  degraded: { label: 'Degraded', icon: TriangleAlert, cls: 'text-warning-ink border-amber-300 bg-amber-50' },
-  failing: { label: 'Failing', icon: XCircle, cls: 'text-destructive border-destructive/30 bg-destructive/10' },
-  disabled: { label: 'Disabled', icon: CircleSlash, cls: 'text-muted-foreground' },
-  pending: { label: 'Not run yet', icon: CircleDashed, cls: 'text-muted-foreground' },
-}
 
 const METHOD_LABEL: Record<string, string> = { rss: 'RSS feed', html: 'Public listing page', sitemap: 'News sitemap' }
 
@@ -28,7 +22,7 @@ export function SourcesPage() {
       <PageHeader
         title={t('Sources')}
         description={t(
-          'Public Georgian news sources we monitor. Each was checked for robots.txt and its terms of use; we fetch politely (identified bot, at most one request per second per site) and store only headlines, links, dates and our own summaries.',
+          'The news sites we follow, how many articles each provides and whether collection is working. We show headlines, links and our own summaries, never full articles.',
         )}
       />
       <QueryState query={query} label={t('sources')} loading={<LoadingBlock label={t('sources')} />} isEmpty={(d) => d.length === 0}>
@@ -60,12 +54,11 @@ export function SourcesPage() {
 }
 
 function SourceCard({ s }: { s: Source }) {
-  const st = STATUS[s.status]
   return (
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-3">
         <div className="min-w-0">
-          <CardTitle className="text-base">{s.name}</CardTitle>
+          <CardTitle className="text-subsection">{s.name}</CardTitle>
           <CardDescription>
             <a href={s.homepage_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
               {new URL(s.homepage_url).host}
@@ -74,9 +67,7 @@ function SourceCard({ s }: { s: Source }) {
             </a>
           </CardDescription>
         </div>
-        <Badge variant="outline" className={`gap-1 ${st.cls}`}>
-          <st.icon aria-hidden="true" /> {t(st.label)}
-        </Badge>
+        <StatusBadge status={s.status} />
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">

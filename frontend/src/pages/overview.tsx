@@ -7,7 +7,7 @@ import { RuleBadge } from '@/components/badges'
 import { BarList, ChartCard, SentimentBar, SentimentLegend, VolumeChart } from '@/components/charts'
 import { PageHeader } from '@/components/layout'
 import { EmptyBlock, LoadingBlock, QueryState } from '@/components/query-state'
-import { StatTile } from '@/components/stat-tile'
+import { StatTile, type Tone } from '@/components/stat-tile'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { api } from '@/lib/api'
@@ -23,7 +23,7 @@ export function OverviewPage() {
       <PageHeader
         title={t('Overview')}
         description={t(
-          'What Georgian business and news media published recently, collected every two hours from public sources and analysed with open AI models.',
+          'The latest from Georgian news: what was published, which topics lead and the overall tone.',
         )}
       />
       <QueryState
@@ -48,6 +48,7 @@ export function OverviewPage() {
 
 function DashboardView({ d }: { d: Dashboard }) {
   const sentiment = Object.fromEntries(d.sentiment.map((s) => [s.name, s.count]))
+  const sentimentTotal = d.sentiment.reduce((sum, s) => sum + s.count, 0)
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -74,6 +75,7 @@ function DashboardView({ d }: { d: Dashboard }) {
           value={d.collection_success_rate === null ? '—' : `${d.collection_success_rate}%`}
           hint={t('Runs in the last 7 days')}
           icon={Activity}
+          {...collectionTone(d.collection_success_rate)}
         />
       </div>
 
@@ -89,10 +91,10 @@ function DashboardView({ d }: { d: Dashboard }) {
         </div>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-base">{t('Trending keywords')}</CardTitle>
+            <CardTitle className="text-subsection">{t('Trending keywords')}</CardTitle>
             <RuleBadge>{t('Keyword rules')}</RuleBadge>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex flex-1 flex-col">
             {d.trending_keywords.length ? (
               <ul className="divide-y">
                 {d.trending_keywords.map((k) => (
@@ -110,7 +112,14 @@ function DashboardView({ d }: { d: Dashboard }) {
             ) : (
               <p className="py-6 text-center text-sm text-muted-foreground">{t('No keyword mentions in the last 7 days.')}</p>
             )}
-            <p className="mt-2 text-xs text-muted-foreground">{t('Mentions in the last 7 days vs the 7 days before.')}</p>
+            <div className="mt-auto pt-4">
+              <div className="flex flex-wrap items-end justify-between gap-2 border-t border-divider pt-3">
+                <p className="text-meta">{t('Mentions in the last 7 days vs the 7 days before.')}</p>
+                <Link to="/keywords" className="text-sm font-medium text-link hover:underline">
+                  {t('All keywords')}
+                </Link>
+              </div>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -141,17 +150,25 @@ function DashboardView({ d }: { d: Dashboard }) {
             {(['positive', 'neutral', 'negative'] as const).map((tone) => (
               <div key={tone} className="rounded-md bg-muted/60 p-2">
                 <dt className="text-xs text-muted-foreground">{sentimentLabel(tone)}</dt>
-                <dd className="text-lg font-semibold tabular-nums">{formatNumber(sentiment[tone] ?? 0)}</dd>
+                <dd className="text-section tabular-nums">{formatNumber(sentiment[tone] ?? 0)}</dd>
+                {sentimentTotal > 0 && (
+                  <dd className="text-meta tabular-nums">{Math.round(((sentiment[tone] ?? 0) / sentimentTotal) * 100)}%</dd>
+                )}
               </div>
             ))}
           </dl>
+          <div className="mt-auto pt-4">
+            <p className="border-t border-divider pt-3 text-meta">
+              {t('Based on {n} articles with finished AI analysis.', { n: formatNumber(sentimentTotal) })}
+            </p>
+          </div>
         </ChartCard>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="min-w-0 lg:col-span-2" aria-labelledby="recent-heading">
           <div className="mb-3 flex items-center justify-between">
-            <h2 id="recent-heading" className="text-lg font-semibold">
+            <h2 id="recent-heading" className="text-section">
               {t('Latest articles')}
             </h2>
             <Link to="/news" className="text-sm font-medium text-primary hover:underline">
@@ -170,7 +187,7 @@ function DashboardView({ d }: { d: Dashboard }) {
         </section>
         <Card className="h-fit">
           <CardHeader>
-            <CardTitle className="text-base">{t('Latest automation run')}</CardTitle>
+            <CardTitle className="text-subsection">{t('Latest update')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             {d.latest_run ? (
@@ -200,6 +217,14 @@ function DashboardView({ d }: { d: Dashboard }) {
       </div>
     </div>
   )
+}
+
+/** Status from the real success rate; no rate means no claim. */
+function collectionTone(rate: number | null): { tone?: Tone; toneLabel?: string } {
+  if (rate === null) return {}
+  if (rate >= 95) return { tone: 'success', toneLabel: t('Healthy') }
+  if (rate >= 70) return { tone: 'warning', toneLabel: t('Some runs failed') }
+  return { tone: 'error', toneLabel: t('Failing') }
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

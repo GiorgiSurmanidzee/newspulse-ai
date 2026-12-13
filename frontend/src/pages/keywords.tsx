@@ -48,7 +48,7 @@ export function KeywordsPage() {
       <PageHeader
         title={t('Keyword Monitoring')}
         description={t(
-          'Shared keywords are matched in Georgian and English with fixed rules (word stems, aliases, case-sensitive acronyms), not AI. Add your own terms to a private watchlist stored only in this browser.',
+          'Follow how often companies, topics and industries are mentioned, spot rising ones and keep a private watchlist of your own terms.',
         )}
         actions={
           <PeriodToggle value={String(days)} onChange={(v) => set({ days: v })} />
@@ -58,7 +58,7 @@ export function KeywordsPage() {
         <div className="min-w-0 xl:col-span-2">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-base">{t('Monitored keywords')}</CardTitle>
+              <CardTitle className="text-subsection">{t('Monitored keywords')}</CardTitle>
               <RuleBadge>{t('Rule matching')}</RuleBadge>
             </CardHeader>
             <CardContent>
@@ -141,7 +141,7 @@ function KeywordDetailView({ slug, days }: { slug: string; days: number }) {
           </ChartCard>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">{t('Related keywords')}</CardTitle>
+              <CardTitle className="text-subsection">{t('Related keywords')}</CardTitle>
               <CardDescription>{t('Terms that appear in the same articles')}</CardDescription>
             </CardHeader>
             <CardContent>
@@ -164,7 +164,7 @@ function KeywordDetailView({ slug, days }: { slug: string; days: number }) {
           </Card>
           <section aria-labelledby="kw-articles">
             <div className="mb-3 flex items-center justify-between">
-              <h2 id="kw-articles" className="text-lg font-semibold">
+              <h2 id="kw-articles" className="text-section">
                 {t('Latest articles')}
               </h2>
               <Link to={`/news?keyword=${encodeURIComponent(k.slug)}`} className="text-sm font-medium text-primary hover:underline">
@@ -226,7 +226,7 @@ function Watchlist({ days }: { days: number }) {
             {t('My watchlist')}
           </CardTitle>
           <CardDescription>
-            {t('Up to {max} personal terms, searched across all collected articles. Saved only in this browser, never sent to our database.', {
+            {t('Up to {max} personal terms, searched across all articles. Your list is saved only in this browser.', {
               max: MAX_TERMS,
             })}
           </CardDescription>
@@ -254,7 +254,7 @@ function Watchlist({ days }: { days: number }) {
               <Plus aria-hidden="true" /> {t('Add term')}
             </Button>
           </form>
-          <div aria-live="polite" className="min-h-5 text-sm">
+          <div aria-live="polite" className="text-sm empty:-mt-4">
             {error && (
               <p id="watch-error" className="text-destructive">
                 {error}

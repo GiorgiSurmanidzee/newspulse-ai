@@ -1,7 +1,7 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Tag } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { CategoryBadge, MethodBadge, SentimentBadge } from '@/components/badges'
+import { CategoryBadge, SentimentBadge, SummaryLabel } from '@/components/badges'
 import { Badge } from '@/components/ui/badge'
 import { formatDateTime, formatRelative } from '@/lib/format'
 import { t, tData } from '@/lib/i18n'
@@ -28,7 +28,7 @@ function OriginalLink({ article }: { article: Article }) {
       target="_blank"
       rel="noopener noreferrer"
       title={t('Read at {source}', { source: article.source.name })}
-      className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary hover:underline"
+      className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-link hover:underline"
     >
       {t('Original')}
       <ExternalLink className="size-3" aria-hidden="true" />
@@ -39,32 +39,37 @@ function OriginalLink({ article }: { article: Article }) {
   )
 }
 
-/** Feed card: headline, a two-line summary (full text on the article page), and a few tags. */
+/** Feed card: source and time, headline, a labelled two-line summary, tags, original link. */
 export function ArticleCard({ article }: { article: Article }) {
   const a = article.analysis
   const lang = langOf(article)
-  const text = a?.summary ?? article.excerpt
+  const summary = a?.summary
+  const text = summary ?? article.excerpt
+  const method = summary ? a!.summary_method : 'extractive'
   return (
-    <article className="rounded-xl border bg-card px-5 py-4 shadow-xs transition-colors hover:border-primary/30">
+    <article className="rounded-xl border bg-card px-5 py-4 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-colors hover:border-primary/30">
       <Meta article={article} />
-      <h3 className="mt-1.5 text-base leading-snug font-semibold [overflow-wrap:anywhere]" lang={lang}>
+      <h3 className="mt-1.5 text-headline [overflow-wrap:anywhere]" lang={lang}>
         <Link to={`/articles/${article.id}`} className="hover:text-primary focus-visible:underline">
           {article.title}
         </Link>
       </h3>
       {text && (
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]" lang={lang}>
-          {text}
-        </p>
+        <div className={`mt-3 border-l-2 pl-3 ${method === 'llm' ? 'border-ai/35' : 'border-border'}`}>
+          <SummaryLabel method={method} modelVersion={a?.model_version} />
+          <p className="mt-0.5 line-clamp-2 text-sm leading-relaxed text-body [overflow-wrap:anywhere]" lang={lang}>
+            {text}
+          </p>
+        </div>
       )}
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3.5 flex items-center gap-3">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
           {a && <CategoryBadge category={a.category} />}
           {a && <SentimentBadge sentiment={a.sentiment} />}
-          {a?.summary && <MethodBadge method={a.summary_method} modelVersion={a.model_version} />}
-          {!a && <Badge variant="outline">{t('Awaiting analysis')}</Badge>}
+          {!a && <Badge variant="warning">{t('Awaiting analysis')}</Badge>}
           {article.matched_keywords.slice(0, 2).map((k) => (
-            <Badge key={k} variant="outline" className="border-primary/20 text-primary">
+            <Badge key={k} variant="outline" className="text-text-secondary">
+              <Tag aria-hidden="true" />
               {tData(k)}
             </Badge>
           ))}

@@ -21,7 +21,7 @@ export function AnalyticsPage() {
       <PageHeader
         title={t('Analytics')}
         description={t(
-          'Publication volume, sources, topics and tone. Counts are computed directly from the database; categories, sentiment and AI keywords come from the AI analysis.',
+          'How coverage changes over time: publication volume, the most active sources, leading topics and tone.',
         )}
         actions={
           <PeriodToggle value={String(days)} onChange={(v) => setParams({ days: v }, { replace: true })} />
@@ -100,7 +100,7 @@ function AnalyticsView({ d }: { d: Analytics }) {
         <ChartCard title={t('Categories')} description={t('AI-assigned')} table={{ columns: [t('Category'), t('Articles')], rows: d.categories.map((s) => [categoryLabel(s.name), s.count]) }}>
           <BarList items={d.categories} format={categoryLabel} />
         </ChartCard>
-        <ChartCard title={t('Languages')} description={t('Detected from the script')} table={{ columns: [t('Language'), t('Articles')], rows: d.languages.map((s) => [languageLabel(s.name), s.count]) }}>
+        <ChartCard title={t('Languages')} description={t('Detected automatically')} table={{ columns: [t('Language'), t('Articles')], rows: d.languages.map((s) => [languageLabel(s.name), s.count]) }}>
           <BarList items={d.languages} format={languageLabel} />
         </ChartCard>
       </div>
@@ -139,7 +139,7 @@ function AnalyticsView({ d }: { d: Analytics }) {
           >
             <BarList items={d.top_keywords.slice(0, 8)} format={tData} />
           </ChartCard>
-          <ChartCard title={t('Top AI keywords')} description={t('Extracted by the LLM')} table={{ columns: [t('Keyword'), t('Articles')], rows: d.top_ai_keywords.map((s) => [s.name, s.count]) }}>
+          <ChartCard title={t('Top AI keywords')} description={t('Extracted by AI')} table={{ columns: [t('Keyword'), t('Articles')], rows: d.top_ai_keywords.map((s) => [s.name, s.count]) }}>
             <BarList items={d.top_ai_keywords.slice(0, 8)} />
           </ChartCard>
         </div>

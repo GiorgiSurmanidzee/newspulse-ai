@@ -22,6 +22,21 @@
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar: var(--sidebar);
     --color-chart-5: var(--chart-5);
+    --color-body: var(--body);
+    --color-text-secondary: var(--text-secondary);
+    --color-divider: var(--divider);
+    --color-primary-hover: var(--primary-hover);
+    --color-link: var(--link);
+    --color-success-bg: var(--success-bg);
+    --color-warning: var(--warning);
+    --color-warning-bg: var(--warning-bg);
+    --color-error-bg: var(--error-bg);
+    --color-info: var(--info);
+    --color-info-bg: var(--info-bg);
+    --color-ai: var(--ai);
+    --color-ai-bg: var(--ai-bg);
+    --color-neutral: var(--neutral);
+    --color-neutral-bg: var(--neutral-bg);
     --color-chart-6: var(--chart-6);
     --color-chart-7: var(--chart-7);
     --color-chart-8: var(--chart-8);
@@ -65,53 +80,73 @@
 }
 
 :root {
-    /* NewsPulse palette: slate surfaces, navy sidebar, blue primary */
-    --background: #f8fafc;
-    --foreground: #0f172a;
+    /* NewsPulse design tokens. Surfaces */
+    --background: #f4f6f9;          /* app background */
     --card: #ffffff;
-    --card-foreground: #0f172a;
     --popover: #ffffff;
-    --popover-foreground: #0f172a;
-    --primary: #2563eb;
-    --primary-foreground: #ffffff;
-    --secondary: #f1f5f9;
-    --secondary-foreground: #0f172a;
-    --muted: #f1f5f9;
-    --muted-foreground: #526075;
-    --accent: #eff6ff;
-    --accent-foreground: #1e3a8a;
-    --destructive: #dc2626;
-    --success: #059669;
-    --border: #e2e8f0;
-    --input: #cbd5e1;
+    --secondary: #edf2f7;           /* secondary surface */
+    --muted: #edf2f7;
+    --accent: #eef2fd;              /* hover / selected tint of the primary */
+    --border: #dfe4ec;
+    --divider: #e5eaf1;
+    --input: #cfd6e1;
     --ring: #2563eb;
-    /* Categorical series (dataviz reference order: validated for CVD, fixed order) */
-    --chart-1: #257de0;
-    --chart-2: #f47230;
-    --chart-3: #00b894;
-    --chart-4: #f2a600;
-    --chart-5: #ee7fac;
-    --chart-6: #008a17;
-    --chart-7: #6a4ce2;
-    --chart-8: #ec4647;
-    /* Sentiment: diverging pair with a gray midpoint, always shown with labels */
-    --positive: #059669;
+
+    /* Text: heading / body / secondary / metadata */
+    --foreground: #111827;
+    --card-foreground: #334155;
+    --popover-foreground: #111827;
+    --secondary-foreground: #111827;
+    --body: #334155;
+    --text-secondary: #475569;
+    --muted-foreground: #5b6b80;    /* metadata; #64748B darkened a step to keep 4.5:1 on the app background */
+    --accent-foreground: #1e3a8a;
+
+    /* Brand */
+    --primary: #2855d9;
+    --primary-hover: #1e40af;
+    --primary-foreground: #ffffff;
+    --link: #2855d9;
+
+    /* Semantic pairs (foreground on its own background >= 4.5:1). Never colour alone. */
+    --success: #15803d;  --success-bg: #f0fdf4;
+    --warning: #b45309;  --warning-bg: #fffbeb;
+    --destructive: #b91c1c; --error-bg: #fef2f2;
+    --info: #0369a1;     --info-bg: #f0f9ff;
+    --ai: #6d28d9;       --ai-bg: #f5f3ff;
+    --neutral: #475569;  --neutral-bg: #f1f5f9;
+    /* legacy aliases used by existing components */
+    --success-ink: #15803d;
+    --warning-ink: #b45309;
+    --positive-ink: #15803d;
+    --negative-ink: #b91c1c;
+
+    /* Categorical series, fixed order, never cycled (validated: slots 1-5 pass CVD
+       separation; slot 6 slate is for a sixth series and always has legend + table). */
+    --chart-1: #2855d9;
+    --chart-2: #0d9488;
+    --chart-3: #7c6bc4;
+    --chart-4: #d97706;
+    --chart-5: #0e7490;
+    --chart-6: #64748b;
+    --chart-7: #94a3b8;
+    --chart-8: #94a3b8;
+    /* Sentiment: diverging pair with a grey midpoint, always shown with labels */
+    --positive: #15803d;
     --neutral-tone: #94a3b8;
     --negative: #dc2626;
-    /* Text versions (>= 4.5:1 on their tinted badge backgrounds) */
-    --positive-ink: #047857;
-    --negative-ink: #b91c1c;
-    --success-ink: #047857;
-    --warning-ink: #92400e;
-    --radius: 0.625rem;
-    --sidebar: #0f172a;
-    --sidebar-foreground: #cbd5e1;
-    --sidebar-primary: #2563eb;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #1e293b;
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #1e293b;
-    --sidebar-ring: #60a5fa;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar: #142033;
+    --sidebar-foreground: #a8b5c8;
+    --sidebar-primary: #2855d9;
+    --sidebar-primary-foreground: #f8fafc;
+    --sidebar-accent: #243249;
+    --sidebar-accent-foreground: #f8fafc;
+    --sidebar-border: #243249;
+    --sidebar-ring: #93b4ff;
 }
 
 @layer base {
@@ -119,8 +154,11 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-body;
     }
+  h1, h2, h3, h4, [data-slot='card-title'] {
+    color: var(--foreground);
+  }
   html {
     @apply font-sans;
     }
@@ -161,4 +199,45 @@
   [aria-disabled='true'] {
     cursor: not-allowed;
   }
+}
+
+/* Type scale. Page 27 / section 20 / subsection 16.5 / article 17 / report 15.5 / body 14.5 / meta 12.5. */
+@utility text-page-title {
+  font-size: 1.6875rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@utility text-section {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility text-subsection {
+  font-size: 1.03125rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@utility text-headline {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@utility text-reading {
+  font-size: 0.96875rem;
+  line-height: 1.75;
+}
+@utility text-meta {
+  font-size: 0.78125rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+@utility text-kpi {
+  font-size: 1.875rem;
+  line-height: 1.1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
 }

@@ -59,7 +59,7 @@ export function NewsPage() {
       <PageHeader
         title={t('News Feed')}
         description={t(
-          'Every collected article with its AI analysis. Headlines link to the original publisher; we store only short metadata, never full articles.',
+          'Browse and filter articles by source, topic, tone, language and date. Every headline opens the original publisher.',
         )}
       />
       <Card className="mb-6 gap-5 py-5 shadow-xs">

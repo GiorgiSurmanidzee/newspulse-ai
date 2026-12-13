@@ -127,8 +127,8 @@ function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <p className="px-2 text-xs text-sidebar-foreground/70 group-data-[collapsible=icon]:hidden">
-          {t('Georgian media monitoring with open, locally run AI models.')}
+        <p className="px-2 text-xs leading-relaxed text-sidebar-foreground group-data-[collapsible=icon]:hidden">
+          {t('Monitoring Georgian news media.')}
         </p>
       </SidebarFooter>
       <SidebarRail />
@@ -230,7 +230,7 @@ export function AppLayout() {
         {t('Skip to content')}
       </a>
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <SiteHeader />
         <div id="main" ref={mainRef} tabIndex={-1} className="outline-none">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
@@ -250,8 +250,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">{description}</p>}
+        <h1 className="text-page-title">{title}</h1>
+        {description && <p className="mt-2 max-w-[70ch] text-[0.90625rem] leading-relaxed text-text-secondary">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
     </div>
