@@ -213,9 +213,37 @@ def _when(m: dict) -> str:
     return m["published_at"].astimezone(TBILISI).strftime("%Y-%m-%d %H:%M")
 
 
+_CUT = re.compile(r"\s*(?:…|\.\.\.)\s*$")
+_LAST_SENTENCE_END = re.compile(r"^(.*[.!?])(?:\s|$)", re.S)
+
+
+def complete_text(body: str | None) -> str:
+    """Drop the cut-off tail of a truncated excerpt ("... ანგარიშებზე კიბერი…"), so the
+    model never sees, and copies, half a sentence. Keeps whole sentences only."""
+    if not body or not _CUT.search(body):
+        return body or ""
+    head = _CUT.sub("", body)
+    m = _LAST_SENTENCE_END.match(head)
+    return m.group(1).strip() if m else ""
+
+
 def source_text(m: dict) -> str:
     body = m["summary"] if m.get("summary_method") == "llm" and m.get("summary") else m["excerpt"]
-    return f"{m['title']}. {body or ''}".strip()
+    return f"{m['title']}. {complete_text(body)}".strip()
+
+
+_STRAIGHT_QUOTED = re.compile(r'"([^"\n]{1,300})"')
+
+
+def georgian_quotes(value):
+    """Georgian typography: "x" -> „x“, in every string of a grounded payload."""
+    if isinstance(value, str):
+        return _STRAIGHT_QUOTED.sub(r"„\1“", value)
+    if isinstance(value, list):
+        return [georgian_quotes(v) for v in value]
+    if isinstance(value, dict):
+        return {k: georgian_quotes(v) for k, v in value.items()}
+    return value
 
 
 def format_sources(sources: list[dict]) -> str:
@@ -248,10 +276,15 @@ def needs_analysis(
 
 
 async def generate(
-    llm: LLMProvider, sources: list[dict], language: str, code: str
+    llm: LLMProvider,
+    sources: list[dict],
+    language: str,
+    code: str,
+    prompt_name: str | None = None,
 ) -> tuple[StoryAnalysisOutput, int]:
-    """One structured call plus one targeted repair retry. Returns (output, attempts)."""
-    prompt = load_prompt(PROMPT)
+    """One structured call plus one targeted repair retry. Returns (output, attempts).
+    `prompt_name` overrides the default prompt (used by the prompt comparison eval)."""
+    prompt = load_prompt(prompt_name or PROMPT)
     messages = prompt.build_messages(language=language, sources=format_sources(sources))
     schema = StoryAnalysisOutput.model_json_schema()
     last_error: Exception | None = None
@@ -377,7 +410,7 @@ async def analyse_story(
         check["attempts"] = attempts
         checks[code] = check
         if grounded:
-            payload[code] = grounded
+            payload[code] = georgian_quotes(grounded) if code == "ka" else grounded
         else:
             error = f"{code}: no grounded overview"
 

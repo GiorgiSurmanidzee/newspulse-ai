@@ -267,3 +267,38 @@ How to read it:
   500 Global demo day, one is only that the two outlets named the event differently.
 - 5 stories is a small sample; the figures describe this run, not a general error rate.
 
+## Prompt v2 for better Georgian (not the default)
+
+`story_analysis_v2` adds Georgian style rules aimed at errors seen in v1's output: wrong
+subject case („მონაწილეები მოითხოვეს“ instead of „მონაწილეებმა მოითხოვეს“), calques
+(„დაკარგული ცხოვრება“ for lives lost, „თანამედროვე ინფორმაციით“ for current
+information), „იქნა“ passives and filler openings. `eval/stories/compare_prompts.py`
+runs both prompts on the same sources through the same checks and counts these errors
+with simple patterns; the outputs were also read side by side.
+
+Two problems were fixed in code for every prompt, since a prompt rule did not stop them:
+truncated publisher excerpts are cut to their last whole sentence before the model sees
+them (it copied fragments such as „კიბერი…“), and straight quotes in Georgian output
+become „…“.
+
+Result on the 5 local stories, one sample per prompt (Qwen3.5-4B, 13 Dec 2026,
+`eval/results/story_prompts_story_analysis_v1_vs_story_analysis_v2_qwen3.5-4b.json`):
+
+| | v1 Georgian | v2 Georgian | v1 English | v2 English |
+|---|---|---|---|---|
+| Analyses kept | 4/5 | 3/5 | 2/5 | 5/5 |
+| Flagged Georgian errors | 4 | 0 | – | – |
+
+- **v2 writes better Georgian**: no calques flagged, correct subject case, and sentences
+  such as „ორი ადამიანი დაიღუპა და ხუთი დაშავდა“.
+- **v2 drops citations more often**: in both runs it wrote the overview of the largest
+  story (14 articles) without source numbers, so the checks removed it and the Georgian
+  analysis failed. A first draft with longer Georgian guidance did this more; the
+  shortened version repeats the citation rule at the end.
+- **Decision: v1 stays the default.** A failed Georgian analysis means Georgian readers
+  get the English one, which is worse than awkward Georgian. v2 should be reconsidered
+  with a larger model or a repair step for missing citations.
+- One story failed in Georgian with both prompts: the model opened „ and never closed
+  it, which the schema treats as truncated output.
+- English results vary a lot between runs (v1 kept 5/5 in the earlier run and 2/5 here),
+  so differences of one or two stories are within noise.
